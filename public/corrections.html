@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scholarly corrections · Fiqh Reference – South Africa</title>
+<meta name="description" content="Report an error in a Fiqh Reference answer for scholarly review."><meta name="theme-color" content="#0f3f39">
+<link rel="canonical" href="https://fiqhreference.org/corrections"><meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Fiqh Reference – South Africa">
+<meta property="og:title" content="Scholarly corrections · Fiqh Reference – South Africa"><meta property="og:description" content="Report an error in a Fiqh Reference answer for scholarly review.">
+<meta property="og:url" content="https://fiqhreference.org/corrections"><meta property="og:image" content="https://fiqhreference.org/assets/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_ZA">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Scholarly corrections · Fiqh Reference – South Africa">
+<meta name="twitter:description" content="Report an error in a Fiqh Reference answer for scholarly review."><meta name="twitter:image" content="https://fiqhreference.org/assets/og-image.png">
+
+<link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css"></head><body>
+<header><div class="bar"><a class="brand" href="/"><img src="/assets/icon-512.png" alt=""><span><b>Fiqh Reference – South Africa</b><small>Four Sunni Madhhabs</small></span></a>
+<nav aria-label="Main"><a href="/">Home</a><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/sources">Sources</a><a href="/claude">Claude</a><a href="/chatgpt">ChatGPT</a><a href="/corrections" aria-current=page>Corrections</a><a href="/support">Support</a></nav></div></header>
+<main>
+<h1>Scholarly corrections</h1>
+<p class="lead">Found an error in a quotation, reference, translation or explanation? Qualified Ulama and students are warmly invited to report it.</p>
+<p>This form prepares an email in your own email app. Nothing is sent or stored until you press send there.</p>
+<form id="f">
+<label>AI platform<select name="platform"><option>Claude</option><option>ChatGPT</option></select></label>
+<label>Madhhab<select name="madhhab"><option>Hanafi</option><option>Maliki</option><option>Shafi‘i</option><option>Hanbali</option><option>Several / comparison</option></select></label>
+<label>Issue type<select name="issue"><option>Arabic quotation wrong or altered</option><option>Wrong book or page reference</option><option>Translation error</option><option>Ruling misrepresented / condition missing</option><option>Not the relied-upon position</option><option>Other</option></select></label>
+<label>Source link (ketabonline or encyclopaedia URL)<input name="url" type="url" placeholder="https://ketabonline.com/ar/books/..."></label>
+<label>Short excerpt of the answer (remove any personal details)<textarea name="excerpt" maxlength="2000"></textarea></label>
+<label>Proposed correction, with your evidence<textarea name="fix" maxlength="3000"></textarea></label>
+<label>Your name and qualification (optional)<input name="who" maxlength="200"></label>
+<button type="submit">Prepare email</button></form>
+<h2>What happens next</h2><p>Report received → reviewed by a qualified scholar → technical correction if needed → regression test → release noted in the <a href="/releases">release history</a>. Reports are not published, and personal details are never shared.</p>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var body=['Fiqh Reference correction report','Version: 0.2.0','Platform: '+d.get('platform'),'Madhhab: '+d.get('madhhab'),'Issue: '+d.get('issue'),'Source: '+d.get('url'),'','Excerpt:',d.get('excerpt'),'','Proposed correction:',d.get('fix'),'','Reviewer: '+(d.get('who')||'(not given)')].join('\n');
+location.href='mailto:support@fiqhreference.org?subject='+encodeURIComponent('Correction: '+d.get('madhhab')+' – '+d.get('issue'))+'&body='+encodeURIComponent(body);});
+</script>
+</main>
+<footer><div class="bar"><span>A free South African Islamic educational initiative · Research beta v0.2.0</span>
+<span class="foot-links"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/releases">Release history</a><a href="mailto:support@fiqhreference.org">support@fiqhreference.org</a></span></div></footer>
+</body></html>

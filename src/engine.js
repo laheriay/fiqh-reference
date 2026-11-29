@@ -1,0 +1,270 @@
+// Port of skills/fiqh-reference/scripts/retrieve.py (v0.1.4) to a Worker-safe
+// module. Behaviour is kept identical where possible; see test/parity.test.js.
+
+import { SourceError } from "./net.js";
+
+export const SCHOOLS = ["hanafi", "maliki", "shafii", "hanbali"];
+export const SCHOOL_NAMES = { hanafi: "Hanafi", maliki: "Maliki", shafii: "Shafi‘i", hanbali: "Hanbali" };
+const ENTRY = /^b(\d+)_r(\d+)$/;
+const ASSET_PATH = /^data\/[\w/.-]+\.json$/;
+
+export class InputError extends Error {
+  constructor(message) { super(message); this.code = "invalid_input"; }
+}
+
+// Python str.isalnum() on Arabic text ≈ Unicode letters and numbers. Tatweel excluded.
+const ALNUM = /[\p{L}\p{N}]/u;
+const ALNUM_OR_MARK = /[\p{L}\p{N}\p{M}]/u;
+
+export function normalize(value) {
+  let out = "";
+  for (const ch of value.normalize("NFC")) if (ch !== "ـ" && ALNUM.test(ch)) out += ch;
+  return out;
+}
+
+const FOLD = { "أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي" };
+export function searchKey(value) {
+  return normalize(value).replace(/[أإآٱى]/g, (c) => FOLD[c]);
+}
+
+export function quoteText(value) {
+  // Collapse layout whitespace only. Letters, diacritics and punctuation retained.
+  return value.split(/\s+/u).filter(Boolean).join(" ");
+}
+
+export function containsQuote(quote, text) {
+  // Reject mid-word matches, including cut-off combining marks.
+  if (!quote) return false;
+  let i = text.indexOf(quote);
+  while (i !== -1) {
+    const before = i > 0 ? text[i - 1] : "";
+    const after = text[i + quote.length] || "";
+    if (!ALNUM_OR_MARK.test(before + after)) return true;
+    i = text.indexOf(quote, i + 1);
+  }
+  return false;
+}
+
+function siteUrl(school, path) {
+  if (!SCHOOLS.includes(school) || !ASSET_PATH.test(path) || path.includes("..")) {
+    throw new SourceError("Unexpected encyclopaedia asset path", "bad_asset");
+  }
+  return `https://${school}-fiqh-ar.pages.dev/${path}`;
+}
+
+const data = (net, school, path) => net.json(siteUrl(school, path));
+const manifest = (net, school) => data(net, school, "data/manifest.json");
+
+function indexPaths(m) {
+  const p = m && m.search_index_paths;
+  if (!Array.isArray(p) || p.length === 0) throw new SourceError("Encyclopaedia manifest has no search index", "malformed");
+  return p;
+}
+
+export async function search(net, school, query, { start = 1, count = 1, limit = 8 } = {}) {
+  const terms = query.split(/\s+/u).map(searchKey).filter(Boolean);
+  if (!terms.length) throw new InputError("Supply a searchable Arabic query (Arabic letters required)");
+  const paths = indexPaths(await manifest(net, school));
+  if (!(start >= 1 && start <= paths.length) || !(count >= 1 && count <= 8)) {
+    throw new InputError(`Choose start_shard between 1 and ${paths.length} and shard_count between 1 and 8`);
+  }
+  const batch = paths.slice(start - 1, start - 1 + count);
+  const shards = await Promise.all(batch.map((p) => data(net, school, p)));
+  const results = new Map();
+  shards.forEach((rows, idx) => {
+    const shard = start + idx;
+    for (const row of Array.isArray(rows) ? rows : []) {
+      if (!row || typeof row.label !== "string" || !ENTRY.test(row.entry_id || "")) continue;
+      const label = searchKey(row.label);
+      if (terms.every((t) => label.includes(t)) && !results.has(row.entry_id)) {
+        results.set(row.entry_id, { shard, ...row });
+      }
+    }
+  });
+  const phrase = terms.join("");
+  const ranked = [...results.values()].sort((a, b) => {
+    const pa = searchKey(a.label).includes(phrase) ? 0 : 1;
+    const pb = searchKey(b.label).includes(phrase) ? 0 : 1;
+    return pa - pb || a.label.length - b.label.length;
+  });
+  const end = start + batch.length - 1;
+  return {
+    madhhab: school,
+    total_shards: paths.length,
+    searched_shards: [start, end],
+    coverage_complete: start === 1 && end === paths.length,
+    match_count: ranked.length,
+    matches: ranked.slice(0, limit),
+  };
+}
+
+export async function searchSchools(net, schools, query, opts) {
+  const settled = await Promise.allSettled(schools.map((s) => search(net, s, query, opts)));
+  const out = {};
+  settled.forEach((r, i) => {
+    out[schools[i]] = r.status === "fulfilled" ? r.value : { madhhab: schools[i], error: r.reason.message };
+    if (r.status === "rejected" && r.reason instanceof InputError) throw r.reason;
+  });
+  return out;
+}
+
+export async function passage(net, school, shard, entryId) {
+  const m = ENTRY.exec(entryId || "");
+  const paths = indexPaths(await manifest(net, school));
+  if (!m || !(Number.isInteger(shard) && shard >= 1 && shard <= paths.length)) {
+    throw new InputError(`Invalid entry_id (expected form b1887_r102) or shard (1-${paths.length})`);
+  }
+  const rows = await data(net, school, paths[shard - 1]);
+  const matching = (Array.isArray(rows) ? rows : []).filter((r) => r && r.entry_id === entryId);
+  if (!matching.length) throw new InputError("This entry is absent from the selected index shard; use the shard returned by search");
+  if (new Set(matching.map((r) => r.url)).size !== 1) throw new SourceError("The selected entry has conflicting source URLs", "conflict");
+  const [, book, position] = m;
+  const mf = await manifest(net, school);
+  const texts = await data(net, school, mf.texts_manifest_path);
+  for (const chunk of (texts && texts[book]) || []) {
+    if (chunk.start <= Number(position) && Number(position) <= chunk.end) {
+      const arabic = (await data(net, school, chunk.path))[entryId];
+      if (typeof arabic === "string" && normalize(arabic).length >= 12) {
+        return { madhhab: school, ...matching[0], arabic };
+      }
+    }
+  }
+  throw new SourceError("No substantive Arabic text for this entry", "no_text");
+}
+
+// ---- Ketabonline page parsing (replaces Python HTMLParser) ----
+
+const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+export function decodeEntities(s) {
+  return s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (all, e) => {
+    if (e[0] === "#") {
+      const cp = e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+      return Number.isFinite(cp) && cp <= 0x10ffff ? String.fromCodePoint(cp) : all;
+    }
+    return ENTITIES[e.toLowerCase()] ?? all;
+  });
+}
+
+function parseAttrs(tag) {
+  const attrs = {};
+  const re = /([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g;
+  const body = tag.replace(/^<\s*[\w-]+/, "").replace(/\/?>$/, "");
+  let m;
+  while ((m = re.exec(body))) {
+    const name = m[1].toLowerCase();
+    if (!(name in attrs)) attrs[name] = decodeEntities(m[2] ?? m[3] ?? m[4] ?? "");
+  }
+  return attrs;
+}
+
+export function canonicalLinks(html) {
+  const head = html.split("</head>")[0];
+  const urls = [];
+  for (const m of head.matchAll(/<link\b[^>]*>/gi)) {
+    const a = parseAttrs(m[0]);
+    if (a.rel === "canonical") urls.push(a.href || "");
+  }
+  return urls;
+}
+
+// Find `pageInView:{ ... content:"..."` and return the decoded JSON string,
+// scanning manually instead of a backtracking regex over a large payload.
+export function pageContent(html) {
+  const at = html.indexOf("pageInView:{");
+  if (at === -1) return null;
+  const window = html.slice(at + 12, at + 12 + 500 + 9);
+  const rel = window.indexOf('content:"');
+  if (rel === -1) return null;
+  let i = at + 12 + rel + 8;               // index of opening quote
+  let j = i + 1;
+  while (j < html.length) {
+    const c = html[j];
+    if (c === "\\") { j += 2; continue; }
+    if (c === '"') break;
+    j++;
+  }
+  if (j >= html.length) return null;
+  try { return JSON.parse(html.slice(i, j + 1)); } catch { return null; }
+}
+
+export function bookParagraphs(content) {
+  const out = [];
+  const re = /<p\b[^>]*>/gi;
+  let m;
+  while ((m = re.exec(content))) {
+    const attrs = parseAttrs(m[0]);
+    if (!(attrs.class || "").split(/\s+/).includes("g-paragraph")) continue;
+    const close = content.indexOf("</p>", re.lastIndex);
+    const inner = content.slice(re.lastIndex, close === -1 ? content.length : close);
+    const markers = [];
+    for (const a of inner.matchAll(/<a\b[^>]*>/gi)) {
+      const aa = parseAttrs(a[0]);
+      if ((aa.class || "").split(/\s+/).includes("g-copy")) markers.push(aa);
+    }
+    const text = decodeEntities(inner.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]*>/g, ""));
+    out.push({ id: attrs.id || null, text, markers });
+    if (close !== -1) re.lastIndex = close + 4;
+  }
+  return out;
+}
+
+export async function verify(net, row, rawQuote, now = () => new Date()) {
+  const quote = quoteText(rawQuote);
+  if (normalize(quote).length < 12 || !containsQuote(quote, quoteText(row.arabic))) {
+    throw new InputError("Quote must occur exactly (letters, diacritics and punctuation) in the encyclopaedia passage, and contain at least 12 letters");
+  }
+  const entry = ENTRY.exec(row.entry_id || "");
+  if (!entry) throw new InputError("Invalid encyclopaedia entry");
+  const book = entry[1];
+  let link;
+  try { link = new URL(row.url); } catch { throw new SourceError("Invalid or unsupported linked book page", "bad_link"); }
+  const keys = [...link.searchParams.keys()];
+  const part = link.searchParams.getAll("part");
+  const page = link.searchParams.getAll("page");
+  if (link.protocol !== "https:" || link.host !== "ketabonline.com" || link.pathname !== `/ar/books/${book}/read`
+      || link.hash || keys.length !== 2 || new Set(keys).size !== 2 || part.length !== 1 || page.length !== 1
+      || !/^[1-9][0-9]*$/.test(part[0]) || !/^[1-9][0-9]*$/.test(page[0])) {
+    throw new SourceError("Invalid or unsupported linked book page", "bad_link");
+  }
+  const html = await net.text(row.url);
+  const canon = canonicalLinks(html);
+  if (canon.length !== 1) throw new SourceError("The reader did not identify a unique canonical book page", "identity");
+  let actual;
+  try { actual = new URL(canon[0]); } catch { throw new SourceError("The reader returned a different book, digital part or page", "identity"); }
+  if (actual.protocol !== link.protocol || actual.host !== link.host || actual.pathname !== link.pathname
+      || JSON.stringify(actual.searchParams.getAll("part")) !== JSON.stringify(part)
+      || JSON.stringify(actual.searchParams.getAll("page")) !== JSON.stringify(page)) {
+    throw new SourceError("The reader returned a different book, digital part or page", "identity");
+  }
+  const content = pageContent(html);
+  if (content === null) throw new SourceError("The cited page did not expose readable book text", "no_text");
+  const anchorRe = new RegExp(`^p-${book}-${page[0]}-[0-9]+$`);
+  const refs = new Map();
+  for (const p of bookParagraphs(content)) {
+    if (!p.id || !anchorRe.test(p.id)) continue;
+    for (const mk of p.markers) {
+      if (mk["data-id"] === p.id && mk.href === "#" + p.id && mk["data-book-id"] === book
+          && mk["data-page-id"] === page[0] && containsQuote(quote, quoteText(p.text))) {
+        const v = mk["data-part-name"] || null, n = mk["data-number"] || null;
+        refs.set(`${v}|${n}`, [v, n]);
+      }
+    }
+  }
+  if (refs.size === 0) throw new SourceError("Quote does not occur exactly on the linked book page", "not_on_page");
+  if (refs.size !== 1) throw new SourceError("The quote has ambiguous printed-page metadata", "ambiguous");
+  const [[printedVolume, printedPage]] = refs.values();
+  return {
+    verified: true,
+    madhhab: row.madhhab,
+    book: row.book ?? null,
+    entry_id: row.entry_id,
+    quote,
+    url: row.url,
+    printed_volume: printedVolume,
+    printed_page: printedPage,
+    digital_part: Number(part[0]),
+    digital_page_index: Number(page[0]),
+    retrieved_at: now().toISOString(),
+    method: "exact match after collapsing layout whitespace; letters, diacritics and punctuation must match",
+  };
+}

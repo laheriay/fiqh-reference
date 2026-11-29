@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "fiqh-reference": {
+      "type": "http",
+      "url": "https://fiqhreference.org/mcp"
+    }
+  }
+}

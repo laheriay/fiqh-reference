@@ -1,0 +1,10 @@
+# Fiqh Reference – South Africa
+
+> Free South African Islamic educational research tool for the four Sunni madhhabs (Hanafi, Maliki, Shafi‘i, Hanbali). Searches four Arabic encyclopaedias of fiqh and verifies quotations against linked classical book pages, reporting printed and digital page numbers. Not a fatwa service.
+
+- MCP server (read-only, no auth): https://fiqhreference.org/mcp
+- [Methodology](https://fiqhreference.org/methodology)
+- [Sources and attribution](https://fiqhreference.org/sources)
+- [Use with Claude](https://fiqhreference.org/claude)
+- [Privacy](https://fiqhreference.org/privacy)
+- Contact: support@fiqhreference.org

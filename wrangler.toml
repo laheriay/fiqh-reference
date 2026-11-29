@@ -1,0 +1,24 @@
+name = "fiqh-reference"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# Attaches fiqhreference.org to this Worker on first deploy (domain is in the same Cloudflare account).
+routes = [
+  { pattern = "fiqhreference.org", custom_domain = true },
+]
+
+# Website (public/) and MCP server (/mcp) share one Worker on the project's own domain.
+# Requests matching a file in public/ are served as static pages; everything else
+# (POST /mcp, /health, unknown paths) runs src/index.js.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "404-page"
+
+[vars]
+# Emergency shutdown: set to "true" and redeploy (or edit under Settings > Variables) to pause all tools.
+SERVICE_DISABLED = "false"
+
+[observability]
+enabled = false   # no request logging (POPIA data minimisation)

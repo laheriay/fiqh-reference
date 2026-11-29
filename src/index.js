@@ -1,0 +1,61 @@
+// Worker entry point. Only the default handler may be exported from this module.
+import { createNet } from "./net.js";
+import { handleRpc, rpcError, VERSION, SERVER_INFO } from "./mcp.js";
+
+const MAX_BODY = 64 * 1024;
+const RATE = { perMinute: 60 };
+let sharedNet = null;               // one per isolate, so caches survive between requests
+const buckets = new Map();          // best-effort per-isolate rate limiting
+
+function getNet(env) {
+  if (!sharedNet) {
+    const edgeCache = typeof caches !== "undefined" && caches.default ? caches.default : null;
+    sharedNet = createNet({ edgeCache });
+  }
+  return sharedNet;
+}
+
+function rateLimited(ip, now = Date.now()) {
+  if (!ip) return false;
+  const b = buckets.get(ip);
+  if (!b || now - b.start > 60_000) { buckets.set(ip, { start: now, n: 1 }); if (buckets.size > 10_000) buckets.clear(); return false; }
+  b.n++;
+  return b.n > RATE.perMinute;
+}
+
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Protocol-Version, Mcp-Session-Id",
+};
+const json = (body, status = 200, extra = {}) =>
+  new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...CORS, ...extra } });
+
+export default {
+  async fetch(request, env = {}) {
+    const url = new URL(request.url);
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+    if (url.pathname === "/health") return json({ ok: true, version: VERSION, paused: env.SERVICE_DISABLED === "true" });
+    if (url.pathname !== "/mcp") {
+      // Unknown website path: serve the site's 404 page when assets are bound.
+      if (env.ASSETS && request.method === "GET") {
+        const page = await env.ASSETS.fetch(new URL("/404.html", url));
+        return new Response(page.body, { status: 404, headers: { "Content-Type": "text/html; charset=utf-8" } });
+      }
+      return json({ error: "not_found" }, 404);
+    }
+    if (request.method !== "POST") return json({ error: "method_not_allowed", message: "Use POST for MCP requests" }, 405, { Allow: "POST, OPTIONS" });
+    if (rateLimited(request.headers.get("CF-Connecting-IP"))) return json(rpcError(null, -32000, "Rate limit exceeded; please retry in a minute"), 429, { "Retry-After": "60" });
+    const len = Number(request.headers.get("content-length") || 0);
+    if (len > MAX_BODY) return json(rpcError(null, -32600, "Request too large"), 413);
+    let text;
+    try { text = await request.text(); } catch { return json(rpcError(null, -32700, "Unreadable body"), 400); }
+    if (text.length > MAX_BODY) return json(rpcError(null, -32600, "Request too large"), 413);
+    let msg;
+    try { msg = JSON.parse(text); } catch { return json(rpcError(null, -32700, "Parse error"), 400); }
+    if (Array.isArray(msg)) return json(rpcError(null, -32600, "JSON-RPC batching is not supported"), 400);
+    const reply = await handleRpc(msg, { net: getNet(env), disabled: env.SERVICE_DISABLED === "true" });
+    if (reply === null) return new Response(null, { status: 202, headers: CORS });
+    return json(reply);
+  },
+};
