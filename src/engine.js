@@ -2,6 +2,7 @@
 // module. Behaviour is kept identical where possible; see test/parity.test.js.
 
 import { SourceError } from "./net.js";
+import { englishToArabic, hasLatin, hasArabic } from "./glossary.js";
 
 export const SCHOOLS = ["hanafi", "maliki", "shafii", "hanbali"];
 export const SCHOOL_NAMES = { hanafi: "Hanafi", maliki: "Maliki", shafii: "Shafi‘i", hanbali: "Hanbali" };
@@ -107,9 +108,17 @@ export function wordMatches(term, words) {
 
 export async function search(net, school, query, { start = 1, count = 1, limit = 8 } = {}) {
   const rawTerms = query.split(/\s+/u).filter(Boolean);
-  const terms = rawTerms.map(searchKey).filter(Boolean);
-  const wordTerms = rawTerms.map(wordKey).filter(Boolean);
-  if (!terms.length) throw new InputError("Supply a searchable Arabic query (Arabic letters required)");
+  const arabicTokens = rawTerms.filter(hasArabic);
+  const terms = arabicTokens.map(searchKey).filter(Boolean);           // fragment fallback (Arabic only)
+  let groups = arabicTokens.map(wordKey).filter(Boolean).map((t) => [t]);
+  let english = null;
+  if (hasLatin(query)) {
+    english = englishToArabic(rawTerms.filter((t) => !hasArabic(t)).join(" "));
+    groups = groups.concat(english.groups.map((alts) => alts.map(wordKey).filter(Boolean)));
+  }
+  if (!groups.length && !(english && english.englishWords.length)) {
+    throw new InputError("Supply a searchable query: Arabic words, or English fiqh terms such as 'wudu touching wife'");
+  }
   const paths = indexPaths(await manifest(net, school));
   if (!(start >= 1 && start <= paths.length) || !(count >= 1 && count <= 8)) {
     throw new InputError(`Choose start_shard between 1 and ${paths.length} and shard_count between 1 and 8`);
@@ -122,22 +131,28 @@ export async function search(net, school, query, { start = 1, count = 1, limit =
       const shard = start + idx;
       for (const row of Array.isArray(rows) ? rows : []) {
         if (!row || typeof row.label !== "string" || !ENTRY.test(row.entry_id || "")) continue;
-        if (!found.has(row.entry_id) && matcher(row.label)) found.set(row.entry_id, { shard, ...row });
+        if (!found.has(row.entry_id) && matcher(row)) found.set(row.entry_id, { shard, ...row });
       }
     });
     return found;
   };
-  // Whole words first; fall back to v0.1.4 fragment matching only if nothing matches.
+  // 1. Whole words (Arabic words and glossary translations of English terms)
   let matchMode = "whole_words";
-  let results = collect((label) => {
-    const words = labelWords(label);
-    return wordTerms.every((t) => wordMatches(t, words));
-  });
-  if (results.size === 0) {
+  let results = groups.length
+    ? collect((row) => { const words = labelWords(row.label); return groups.every((alts) => alts.some((t) => wordMatches(t, words))); })
+    : new Map();
+  // 2. Arabic-only fallback: v0.1.4 letter-fragment matching
+  if (results.size === 0 && terms.length && !english) {
     matchMode = "fragments";
-    results = collect((label) => {
-      const key = searchKey(label);
-      return terms.every((t) => key.includes(t));
+    results = collect((row) => { const key = searchKey(row.label); return terms.every((t) => key.includes(t)); });
+  }
+  // 3. English fallback: match the encyclopaedias' English book/chapter names
+  if (results.size === 0 && english && english.englishWords.length) {
+    matchMode = "english_chapters";
+    const res = english.englishWords.map((w) => new RegExp("\\b" + w.replace(/[^a-z']/g, "").replace(/s$/, "") , "i"));
+    results = collect((row) => {
+      const text = `${row.kitab_en || ""} ${row.bab_en || ""}`;
+      return text.trim() !== "" && res.every((re) => re.test(text));
     });
   }
   const phrase = terms.join("");
@@ -153,6 +168,8 @@ export async function search(net, school, query, { start = 1, count = 1, limit =
     searched_shards: [start, end],
     coverage_complete: start === 1 && end === paths.length,
     match_mode: matchMode,
+    query_language: english ? (arabicTokens.length ? "mixed" : "english") : "arabic",
+    ...(english ? { searched_for_arabic: english.groups, english_terms_recognised: english.recognised, english_terms_not_recognised: english.unrecognised } : {}),
     match_count: ranked.length,
     matches: ranked.slice(0, limit),
   };

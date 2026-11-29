@@ -46,7 +46,7 @@ export function buildSources(overrides = {}) {
     });
     const pos = Number(c.entry.split("_r")[1]);
     map[`${base}/search/search_index_001.json`] = JSON.stringify([
-      { entry_id: c.entry, label: c.label, book: c.title, url: ketabUrl(c) },
+      { entry_id: c.entry, label: c.label, book: c.title, url: ketabUrl(c), kitab_en: "Kitab al-Taharah (Purification)", bab_en: "The Chapter on Nullifiers of Ablution" },
       { entry_id: `b${c.book}_r${pos + 1}`, label: "باب المياه وأحكامها", book: c.title, url: ketabUrl(c, c.page + 1) },
       { entry_id: `b${c.book}_r${pos + 2}`, label: "لمس المصحف للمحدث وهو باب طويل في أحكام الطهارة", book: c.title, url: ketabUrl(c, c.page + 2) },
       { entry_id: "not-an-id", label: "لمس المرأة", book: c.title, url: ketabUrl(c) },

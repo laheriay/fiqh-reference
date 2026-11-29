@@ -16,14 +16,15 @@
 <nav aria-label="Main"><a href="/">Home</a><a href="/search" aria-current=page>Search</a><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/sources">Sources</a><a href="/claude">Claude</a><a href="/chatgpt">ChatGPT</a><a href="/corrections">Corrections</a><a href="/support">Support</a></nav></div></header>
 <main>
 <h1>Search the sources</h1>
-<p class="lead">Search the four Arabic encyclopaedias of fiqh directly. Results show the encyclopaedia's question, the classical book, and a link to the original page.</p>
+<p class="lead">Search the four Arabic encyclopaedias of fiqh directly, in English or Arabic. Results show the encyclopaedia's question, the classical book, and a link to the original page.</p>
 <form id="sf" autocomplete="off">
-<div class="searchbox"><input id="q" name="q" lang="ar" dir="rtl" maxlength="200" placeholder="اكتب كلمات البحث بالعربية، مثل: مس المرأة وضوء" aria-label="Arabic search terms" required><button type="submit">Search</button></div>
+<div class="searchbox"><input id="q" name="q" dir="auto" maxlength="200" placeholder="English or Arabic, e.g. touching wife wudu · مس المرأة وضوء" aria-label="Search terms in English or Arabic" required><button type="submit">Search</button></div>
 <div class="searchrow"><label for="m" style="margin:0;font-weight:600">Madhhab</label>
 <select id="m" name="m"><option value="all">All four</option><option value="hanafi">Hanafi</option><option value="maliki">Maliki</option><option value="shafii">Shafi‘i</option><option value="hanbali">Hanbali</option></select></div>
 </form>
-<p style="margin:4px 0 0;font-size:15px;color:var(--muted)">Search in Arabic with two or three key words. Try:</p>
+<p style="margin:4px 0 0;font-size:15px;color:var(--muted)">Type two or three key words in English or Arabic. Try:</p>
 <div class="chips" id="chips"></div>
+<div id="interp" class="interp"></div>
 <div id="status" class="status" role="status" aria-live="polite"></div>
 <div id="results"></div>
 <div id="morewrap" style="display:none"><button id="more" class="more" type="button">Search further sections</button></div>
@@ -31,13 +32,13 @@
 <script>
 (function(){
 var NAMES={hanafi:"Hanafi",maliki:"Maliki",shafii:"Shafi‘i",hanbali:"Hanbali"};
-var EX=["مس المرأة وضوء","زكاة عروض التجارة","الجمع بين الصلاتين","المسح على الخفين","صلاة المسافر","طلاق الثلاث"];
+var EX=["touching wife wudu","zakat business stock","combining prayers travel","مس المرأة وضوء","زكاة عروض التجارة","الجمع بين الصلاتين","المسح على الخفين","صلاة المسافر","طلاق الثلاث"];
 var form=document.getElementById("sf"),q=document.getElementById("q"),m=document.getElementById("m");
 var st=document.getElementById("status"),out=document.getElementById("results"),mw=document.getElementById("morewrap"),more=document.getElementById("more");
 var state={q:"",m:"all",start:1,count:4};
 function el(tag,attrs,text){var e=document.createElement(tag);if(attrs)for(var k in attrs){if(k==="class")e.className=attrs[k];else e.setAttribute(k,attrs[k]);}if(text!=null)e.textContent=text;return e;}
 function safeUrl(u){return typeof u==="string"&&u.indexOf("https://ketabonline.com/")===0?u:null;}
-EX.forEach(function(t){var b=el("button",{type:"button","class":"chip",lang:"ar",dir:"rtl"},t);b.onclick=function(){q.value=t;run(true);};document.getElementById("chips").appendChild(b);});
+EX.forEach(function(t){var b=el("button",/[؀-ۿ]/.test(t)?{type:"button","class":"chip",lang:"ar",dir:"rtl"}:{type:"button","class":"chip"},t);b.onclick=function(){q.value=t;run(true);};document.getElementById("chips").appendChild(b);});
 function showPassage(btn,box,school,shard,entry){
   if(box.dataset.loaded){box.hidden=!box.hidden;btn.textContent=box.hidden?"Show Arabic passage":"Hide passage";return;}
   btn.disabled=true;btn.textContent="Loading…";
@@ -51,7 +52,7 @@ function showPassage(btn,box,school,shard,entry){
 }
 function render(data,append){
   if(!append)out.textContent="";
-  var any=false,canMore=false;
+  var any=false,canMore=false;var first=null;Object.keys(data.results||{}).forEach(function(s){var r=data.results[s];if(!first&&r&&r.query_language&&r.query_language!=="arabic")first=r;});var ip=document.getElementById("interp");if(!append){ip.textContent="";if(first){ip.appendChild(el("span",null,"English search. Looking for these Arabic words: "));(first.searched_for_arabic||[]).forEach(function(g,i){if(i)ip.appendChild(el("span",null," + "));ip.appendChild(el("span",{"class":"ar-term",lang:"ar",dir:"rtl"},g.slice(0,3).join(" / ")));});if(first.english_terms_not_recognised&&first.english_terms_not_recognised.length){ip.appendChild(el("div",{"class":"cov"},"Not recognised: "+first.english_terms_not_recognised.join(", ")+". Try other words, or Arabic."));}}}
   Object.keys(data.results||{}).forEach(function(s){
     var r=data.results[s];var sec=document.getElementById("sch-"+s);
     if(!sec){sec=el("section",{"class":"school",id:"sch-"+s});sec.appendChild(el("h2",null,NAMES[s]||s));sec.appendChild(el("div",{"class":"cov"}));out.appendChild(sec);}
@@ -59,7 +60,7 @@ function render(data,append){
     if(r.error){cov.textContent="Could not search this encyclopaedia right now: "+r.error;cov.className="cov err";return;}
     if(r.exhausted){cov.textContent="All sections of this encyclopaedia have been searched.";return;}
     var a=r.searched_shards||[0,0];
-    cov.textContent="Searched sections 1–"+a[1]+" of "+r.total_shards+(r.match_mode==="fragments"?" · partial-word matches":"");
+    cov.textContent="Searched sections 1–"+a[1]+" of "+r.total_shards+(r.match_mode==="fragments"?" · partial-word matches":r.match_mode==="english_chapters"?" · matched by English chapter names":"");
     if(a[1]<r.total_shards)canMore=true;
     if(!(r.matches||[]).length&&!sec.querySelector(".res")&&!sec.querySelector(".none")){sec.appendChild(el("p",{"class":"none cov"},"No matches in the sections searched yet. Try other words, or search further sections."));}
     if((r.matches||[]).length){var n=sec.querySelector(".none");if(n)n.remove();}
@@ -95,6 +96,6 @@ var pre=new URLSearchParams(location.search);if(pre.get("q")){q.value=pre.get("q
 })();
 </script>
 </main>
-<footer><div class="bar"><span>A free South African Islamic educational initiative · Research beta v0.2.2</span>
+<footer><div class="bar"><span>A free South African Islamic educational initiative · Research beta v0.2.3</span>
 <span class="foot-links"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/releases">Release history</a><a href="mailto:support@fiqhreference.org">support@fiqhreference.org</a></span></div></footer>
 </body></html>

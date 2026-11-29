@@ -95,7 +95,7 @@ test("non-Arabic or empty query gives an actionable error", async () => {
   const { net } = fresh();
   const r = await call(net, "search_fiqh", { madhhab: "hanafi", query: "!! ??" });
   assert.equal(r.isError, true);
-  assert.match(r.structuredContent.message, /searchable Arabic query/);
+  assert.match(r.structuredContent.message, /searchable query/);
 });
 
 // ---------- passage + verify: regression inputs ----------

@@ -1,6 +1,6 @@
 {
   "name": "fiqh-reference",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "private": true,
   "type": "module",
   "description": "Fiqh Reference \u2013 South Africa: shared read-only remote MCP server for Claude and ChatGPT",
