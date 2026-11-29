@@ -61,8 +61,54 @@ function indexPaths(m) {
   return p;
 }
 
+// ---- Whole-word Arabic matching (v0.2.1) ----
+// v0.1.4 matched raw letter fragments, so "لمس" also hit "المستترة". Words now
+// match whole label words, allowing common attached prefixes (و ف ب ك ل ال …)
+// and pronoun/feminine endings (ه ها هم ة ات …). Search only; verification is unchanged.
+const WORD_FOLD = { "ؤ": "ء", "ئ": "ء" };
+const wordKey = (w) => searchKey(w).replace(/[ؤئ]/g, (c) => WORD_FOLD[c]);
+const PREFIXES = ["وبال", "فبال", "وال", "فال", "بال", "كال", "لل", "ال", "وب", "ول", "فب", "فل", "و", "ف", "ب", "ك", "ل"];
+const SUFFIXES = new Set(["", "ه", "ها", "هما", "هم", "هن", "ك", "كم", "ي", "نا", "ة", "ات", "ان", "ين", "ون", "ته", "تها", "يه", "ا"]);
+
+export function labelWords(label) {
+  return label.split(/[^\p{L}\p{M}\p{N}]+/u).map(wordKey).filter(Boolean);
+}
+
+function wordStems(word) {
+  const out = new Set([word]);
+  for (const p of PREFIXES) {
+    if (word.startsWith(p) && word.length - p.length >= 2) {
+      const rest = word.slice(p.length);
+      out.add(rest);
+      if (p.endsWith("ال") || p === "لل") out.add("ا" + rest); // المرأة ↔ امرأة
+    }
+  }
+  return out;
+}
+
+function termForms(term) {
+  const out = new Set([term]);
+  if (term.startsWith("ال") && term.length >= 4) {
+    out.add(term.slice(2));
+    out.add("ا" + term.slice(2)); // المرأة ↔ امرأة
+  }
+  return out;
+}
+
+export function wordMatches(term, words) {
+  const forms = termForms(term);
+  return words.some((w) => {
+    for (const stem of wordStems(w)) for (const f of forms) {
+      if (stem.startsWith(f) && SUFFIXES.has(stem.slice(f.length))) return true;
+    }
+    return false;
+  });
+}
+
 export async function search(net, school, query, { start = 1, count = 1, limit = 8 } = {}) {
-  const terms = query.split(/\s+/u).map(searchKey).filter(Boolean);
+  const rawTerms = query.split(/\s+/u).filter(Boolean);
+  const terms = rawTerms.map(searchKey).filter(Boolean);
+  const wordTerms = rawTerms.map(wordKey).filter(Boolean);
   if (!terms.length) throw new InputError("Supply a searchable Arabic query (Arabic letters required)");
   const paths = indexPaths(await manifest(net, school));
   if (!(start >= 1 && start <= paths.length) || !(count >= 1 && count <= 8)) {
@@ -70,17 +116,30 @@ export async function search(net, school, query, { start = 1, count = 1, limit =
   }
   const batch = paths.slice(start - 1, start - 1 + count);
   const shards = await Promise.all(batch.map((p) => data(net, school, p)));
-  const results = new Map();
-  shards.forEach((rows, idx) => {
-    const shard = start + idx;
-    for (const row of Array.isArray(rows) ? rows : []) {
-      if (!row || typeof row.label !== "string" || !ENTRY.test(row.entry_id || "")) continue;
-      const label = searchKey(row.label);
-      if (terms.every((t) => label.includes(t)) && !results.has(row.entry_id)) {
-        results.set(row.entry_id, { shard, ...row });
+  const collect = (matcher) => {
+    const found = new Map();
+    shards.forEach((rows, idx) => {
+      const shard = start + idx;
+      for (const row of Array.isArray(rows) ? rows : []) {
+        if (!row || typeof row.label !== "string" || !ENTRY.test(row.entry_id || "")) continue;
+        if (!found.has(row.entry_id) && matcher(row.label)) found.set(row.entry_id, { shard, ...row });
       }
-    }
+    });
+    return found;
+  };
+  // Whole words first; fall back to v0.1.4 fragment matching only if nothing matches.
+  let matchMode = "whole_words";
+  let results = collect((label) => {
+    const words = labelWords(label);
+    return wordTerms.every((t) => wordMatches(t, words));
   });
+  if (results.size === 0) {
+    matchMode = "fragments";
+    results = collect((label) => {
+      const key = searchKey(label);
+      return terms.every((t) => key.includes(t));
+    });
+  }
   const phrase = terms.join("");
   const ranked = [...results.values()].sort((a, b) => {
     const pa = searchKey(a.label).includes(phrase) ? 0 : 1;
@@ -93,6 +152,7 @@ export async function search(net, school, query, { start = 1, count = 1, limit =
     total_shards: paths.length,
     searched_shards: [start, end],
     coverage_complete: start === 1 && end === paths.length,
+    match_mode: matchMode,
     match_count: ranked.length,
     matches: ranked.slice(0, limit),
   };

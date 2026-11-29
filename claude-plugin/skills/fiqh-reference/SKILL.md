@@ -20,6 +20,12 @@ If the connector is not connected or its tools fail, say so, say which part coul
    - One school: `search_fiqh`. Several: `compare_madhhabs`.
    - Results report `searched_shards` and `total_shards`. Search starts with shard 1 (purification topics). If nothing relevant appears, widen with `start_shard`/`shard_count` in batches of up to 8. If coverage stays incomplete, say so: "not found in the shards searched" is not "not found in the madhhab".
    - Index labels are finding aids, not rulings.
+   - **Search tips.** Index labels are Arabic questions, e.g. «هل ينتقض الوضوء بمس المرأة في المذهب الشافعي؟». Search with the key words such a question would contain:
+     - Use base words without attached prefixes: «مس المرأة» finds «بمس المرأة»; «لمس» finds «باللمس» and «لمسها».
+     - Add one topic word to narrow results: «مس المرأة وضوء», «لمس لذة».
+     - Try the synonyms scholars use: مس / لمس / ملامسة; ينقض / ينتقض / نقض; زكاة / عروض التجارة.
+     - Two or three words work best. If a search returns nothing, drop a word or try a synonym before widening shards.
+     - `match_mode: "fragments"` means no whole-word match was found and looser matching was used; check those results more carefully.
 3. **Read the passage.** Call `retrieve_arabic_passage` with the `shard` and `entry_id` from the search result. Read the whole passage for conditions, exceptions and context before choosing a quotation.
 4. **Verify every quotation.** Choose a short exact excerpt (at least 12 Arabic letters) and call `verify_quotation`. Only quotations that come back `verified: true` may be presented as verified. Copy the returned `quote` and `url` exactly; never retype or "correct" the Arabic.
    - If verification fails, choose another excerpt or another entry. Never substitute a quotation silently. If nothing verifies, present the material as **unverified**, or withhold the conclusion.
@@ -48,4 +54,4 @@ Credit the original developers of the Arabic Encyclopaedias of Fiqh and link the
 
 ## Error reports
 
-If a user reports an error, help them draft a redacted correction containing: plugin version (0.2.0), AI platform, madhhab, issue type, a short excerpt, the exact source URL and the proposed correction. Leave out personal or case details. Point them to https://fiqhreference.org/corrections or support@fiqhreference.org. Do not claim the report was sent, logged or accepted.
+If a user reports an error, help them draft a redacted correction containing: plugin version (0.2.1), AI platform, madhhab, issue type, a short excerpt, the exact source URL and the proposed correction. Leave out personal or case details. Point them to https://fiqhreference.org/corrections or support@fiqhreference.org. Do not claim the report was sent, logged or accepted.
