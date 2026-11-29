@@ -45,6 +45,14 @@ textarea{min-height:110px}button{margin-top:18px;font:inherit;font-weight:600;pa
 .passage{margin-top:12px;padding:12px 14px;background:#fbf7ee;border-radius:10px;line-height:2;white-space:pre-wrap}
 .status{margin:14px 0;color:var(--muted)}.err{color:#9b2c2c}
 .more{background:var(--gold);color:#1b1a14}
+.herosearch{margin:22px 0 6px;background:rgba(255,255,255,.07);border:1px solid #c9a45c55;border-radius:14px;padding:16px}
+.hs-label{display:block;color:#f3ecd9;font-weight:600;margin:0 0 10px}
+.hs-row{display:grid;grid-template-columns:1fr auto auto;gap:8px}
+.hs-row input{font-size:19px;border:0}.hs-row select{width:auto;border:0}
+.hs-row button{margin:0;background:var(--gold);color:#1b1a14}
+.hs-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.hs-chips a{color:#f3ecd9;border:1px solid #c9a45c88;border-radius:999px;padding:4px 12px;text-decoration:none;font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;font-size:16px}
+@media (max-width:560px){.hs-row{grid-template-columns:1fr 1fr}.hs-row input{grid-column:1/-1}}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 footer .bar{justify-content:space-between}footer a{color:var(--muted)}
 .foot-links{display:flex;flex-wrap:wrap;gap:6px 16px}
