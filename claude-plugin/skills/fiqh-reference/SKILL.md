@@ -54,4 +54,4 @@ Credit the original developers of the Arabic Encyclopaedias of Fiqh and link the
 
 ## Error reports
 
-If a user reports an error, help them draft a redacted correction containing: plugin version (0.2.3), AI platform, madhhab, issue type, a short excerpt, the exact source URL and the proposed correction. Leave out personal or case details. Point them to https://fiqhreference.org/corrections or support@fiqhreference.org. Do not claim the report was sent, logged or accepted.
+If a user reports an error, help them draft a redacted correction containing: plugin version (0.2.4), AI platform, madhhab, issue type, a short excerpt, the exact source URL and the proposed correction. Leave out personal or case details. Point them to https://fiqhreference.org/corrections or support@fiqhreference.org. Do not claim the report was sent, logged or accepted.

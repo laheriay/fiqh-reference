@@ -7,4 +7,5 @@
 - [Sources and attribution](https://fiqhreference.org/sources)
 - [Use with Claude](https://fiqhreference.org/claude)
 - [Privacy](https://fiqhreference.org/privacy)
+- Urdu version: https://fiqhreference.org/ur/
 - Contact: support@fiqhreference.org

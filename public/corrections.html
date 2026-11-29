@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scholarly corrections · Fiqh Reference – South Africa</title>
 <meta name="description" content="Report an error in a Fiqh Reference answer for scholarly review."><meta name="theme-color" content="#0f3f39">
-<link rel="canonical" href="https://fiqhreference.org/corrections"><meta name="robots" content="index,follow">
+<link rel="canonical" href="https://fiqhreference.org/corrections"><meta name="robots" content="index,follow"><link rel="alternate" hreflang="en" href="https://fiqhreference.org/corrections"><link rel="alternate" hreflang="ur" href="https://fiqhreference.org/ur/corrections"><link rel="alternate" hreflang="x-default" href="https://fiqhreference.org/corrections">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Fiqh Reference – South Africa">
 <meta property="og:title" content="Scholarly corrections · Fiqh Reference – South Africa"><meta property="og:description" content="Report an error in a Fiqh Reference answer for scholarly review.">
 <meta property="og:url" content="https://fiqhreference.org/corrections"><meta property="og:image" content="https://fiqhreference.org/assets/og-image.png">
@@ -13,7 +13,7 @@
 <link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css"></head><body>
 <header><div class="bar"><a class="brand" href="/"><img src="/assets/icon-512.png" alt=""><span><b>Fiqh Reference – South Africa</b><small>Four Sunni Madhhabs</small></span></a>
-<nav aria-label="Main"><a href="/">Home</a><a href="/search">Search</a><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/sources">Sources</a><a href="/claude">Claude</a><a href="/chatgpt">ChatGPT</a><a href="/corrections" aria-current=page>Corrections</a><a href="/support">Support</a></nav></div></header>
+<a class="langsw" href="/ur/corrections" hreflang="ur" lang="ur">اردو</a><nav aria-label="Main"><a href="/">Home</a><a href="/search">Search</a><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/sources">Sources</a><a href="/claude">Claude</a><a href="/chatgpt">ChatGPT</a><a href="/corrections" aria-current=page>Corrections</a><a href="/support">Support</a></nav></div></header>
 <main>
 <h1>Scholarly corrections</h1>
 <p class="lead">Found an error in a quotation, reference, translation or explanation? Qualified Ulama and students are warmly invited to report it.</p>
@@ -30,10 +30,10 @@
 <h2>What happens next</h2><p>Report received → reviewed by a qualified scholar → technical correction if needed → regression test → release noted in the <a href="/releases">release history</a>. Reports are not published, and personal details are never shared.</p>
 <script>
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
-var body=['Fiqh Reference correction report','Version: 0.2.3','Platform: '+d.get('platform'),'Madhhab: '+d.get('madhhab'),'Issue: '+d.get('issue'),'Source: '+d.get('url'),'','Excerpt:',d.get('excerpt'),'','Proposed correction:',d.get('fix'),'','Reviewer: '+(d.get('who')||'(not given)')].join('\n');
+var body=['Fiqh Reference correction report','Version: 0.2.4','Platform: '+d.get('platform'),'Madhhab: '+d.get('madhhab'),'Issue: '+d.get('issue'),'Source: '+d.get('url'),'','Excerpt:',d.get('excerpt'),'','Proposed correction:',d.get('fix'),'','Reviewer: '+(d.get('who')||'(not given)')].join('\n');
 location.href='mailto:support@fiqhreference.org?subject='+encodeURIComponent('Correction: '+d.get('madhhab')+' – '+d.get('issue'))+'&body='+encodeURIComponent(body);});
 </script>
 </main>
-<footer><div class="bar"><span>A free South African Islamic educational initiative · Research beta v0.2.3</span>
-<span class="foot-links"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/releases">Release history</a><a href="mailto:support@fiqhreference.org">support@fiqhreference.org</a></span></div></footer>
+<footer><div class="bar"><span>A free South African Islamic educational initiative · Research beta v0.2.4</span>
+<span class="foot-links"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/releases">Release history</a><a href="mailto:support@fiqhreference.org" dir="ltr">support@fiqhreference.org</a></span></div></footer>
 </body></html>

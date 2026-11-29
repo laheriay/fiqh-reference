@@ -1,0 +1,122 @@
+// Fiqh Reference – website search (shared by all languages).
+// Strings come from window.FR_T, set by each language's page.
+// All source text is inserted with textContent; links are limited to ketabonline.com.
+(function () {
+  var T = window.FR_T || {};
+  var NAMES = T.names || { hanafi: "Hanafi", maliki: "Maliki", shafii: "Shafi‘i", hanbali: "Hanbali" };
+  var form = document.getElementById("sf"), q = document.getElementById("q"), m = document.getElementById("m");
+  var st = document.getElementById("status"), out = document.getElementById("results");
+  var ip = document.getElementById("interp"), mw = document.getElementById("morewrap"), more = document.getElementById("more");
+  if (!form) return;
+  var state = { q: "", m: "all", start: 1, count: 4 };
+  var AR = /[؀-ۿ]/;
+
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    if (attrs) for (var k in attrs) { if (k === "class") e.className = attrs[k]; else e.setAttribute(k, attrs[k]); }
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function fmt(s, v) { return String(s).replace(/\{(\w+)\}/g, function (_, k) { return v[k] != null ? v[k] : ""; }); }
+  function safeUrl(u) { return typeof u === "string" && u.indexOf("https://ketabonline.com/") === 0 ? u : null; }
+
+  (T.examples || []).forEach(function (t) {
+    var attrs = AR.test(t) ? { type: "button", "class": "chip", lang: T.exampleLang || "ar", dir: "rtl" } : { type: "button", "class": "chip" };
+    var b = el("button", attrs, t);
+    b.onclick = function () { q.value = t; run(true); };
+    document.getElementById("chips").appendChild(b);
+  });
+
+  function showPassage(btn, box, school, shard, entry) {
+    if (box.dataset.loaded) { box.hidden = !box.hidden; btn.textContent = box.hidden ? T.showPassage : T.hidePassage; return; }
+    btn.disabled = true; btn.textContent = T.loading;
+    fetch("/api/passage?madhhab=" + encodeURIComponent(school) + "&shard=" + encodeURIComponent(shard) + "&entry=" + encodeURIComponent(entry))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        btn.disabled = false;
+        if (d.error) { box.textContent = d.message || T.passageError; box.className = "passage err"; }
+        else { box.textContent = d.arabic; box.setAttribute("lang", "ar"); box.setAttribute("dir", "rtl"); box.className = "passage ar"; box.dataset.loaded = "1"; }
+        box.hidden = false; btn.textContent = T.hidePassage;
+      })
+      .catch(function () { btn.disabled = false; btn.textContent = T.showPassage; box.textContent = T.networkError; box.hidden = false; });
+  }
+
+  function interpret(data) {
+    ip.textContent = "";
+    var first = null;
+    Object.keys(data.results || {}).forEach(function (s) {
+      var r = data.results[s];
+      if (!first && r && r.query_language && r.query_language !== "arabic") first = r;
+    });
+    if (!first) return;
+    ip.appendChild(el("span", null, T.translatedTo + " "));
+    (first.searched_for_arabic || []).forEach(function (g, i) {
+      if (i) ip.appendChild(el("span", null, " + "));
+      ip.appendChild(el("span", { "class": "ar-term", lang: "ar", dir: "rtl" }, g.slice(0, 3).join(" / ")));
+    });
+    var nr = first.terms_not_recognised || first.english_terms_not_recognised || [];
+    if (nr.length) ip.appendChild(el("div", { "class": "cov" }, fmt(T.notRecognised, { words: nr.join("، ") })));
+    if (first.words_ignored_to_find_matches && first.words_ignored_to_find_matches.length)
+      ip.appendChild(el("div", { "class": "cov" }, fmt(T.ignored, { words: first.words_ignored_to_find_matches.join("، ") })));
+  }
+
+  function render(data, append) {
+    if (!append) { out.textContent = ""; interpret(data); }
+    var any = false, canMore = false;
+    Object.keys(data.results || {}).forEach(function (s) {
+      var r = data.results[s];
+      var sec = document.getElementById("sch-" + s);
+      if (!sec) {
+        sec = el("section", { "class": "school", id: "sch-" + s });
+        sec.appendChild(el("h2", null, NAMES[s] || s));
+        sec.appendChild(el("div", { "class": "cov" }));
+        out.appendChild(sec);
+      }
+      var cov = sec.querySelector(".cov");
+      if (r.error) { cov.textContent = fmt(T.schoolError, { error: r.error }); cov.className = "cov err"; return; }
+      if (r.exhausted) { cov.textContent = T.allSearched; return; }
+      var a = r.searched_shards || [0, 0];
+      var mode = r.match_mode === "fragments" ? T.modeFragments : r.match_mode === "english_chapters" ? T.modeChapters : r.match_mode === "relaxed" ? T.modeRelaxed : "";
+      cov.textContent = fmt(T.coverage, { end: a[1], total: r.total_shards }) + (mode ? " · " + mode : "");
+      if (a[1] < r.total_shards) canMore = true;
+      var matches = r.matches || [];
+      if (!matches.length && !sec.querySelector(".res") && !sec.querySelector(".none")) sec.appendChild(el("p", { "class": "none cov" }, T.noneYet));
+      if (matches.length) { var n = sec.querySelector(".none"); if (n) n.remove(); }
+      matches.forEach(function (x) {
+        any = true;
+        var card = el("div", { "class": "res" });
+        card.appendChild(el("p", { "class": "ar", lang: "ar", dir: "rtl" }, x.label));
+        card.appendChild(el("div", { "class": "meta", dir: "ltr" }, [x.book, x.kitab_en, x.bab_en].filter(Boolean).join(" · ")));
+        var acts = el("div", { "class": "acts" });
+        var btn = el("button", { type: "button" }, T.showPassage);
+        var box = el("div", { "class": "passage" }); box.hidden = true;
+        btn.onclick = function () { showPassage(btn, box, s, x.shard, x.entry_id); };
+        acts.appendChild(btn);
+        var u = safeUrl(x.url);
+        if (u) acts.appendChild(el("a", { href: u, target: "_blank", rel: "noopener" }, T.openPage));
+        card.appendChild(acts); card.appendChild(box); sec.appendChild(card);
+      });
+    });
+    mw.style.display = canMore ? "block" : "none";
+    return any;
+  }
+
+  function run(fresh) {
+    if (fresh) { state.q = q.value.trim(); state.m = m.value; state.start = 1; }
+    if (!state.q) { st.textContent = T.typeFirst; return; }
+    st.textContent = T.searching; st.className = "status"; more.disabled = true;
+    var url = "/api/search?q=" + encodeURIComponent(state.q) + "&madhhab=" + state.m + "&start=" + state.start + "&count=" + state.count;
+    fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+      more.disabled = false;
+      if (d.error) { st.textContent = d.message || T.failed; st.className = "status err"; if (fresh) { out.textContent = ""; ip.textContent = ""; } mw.style.display = "none"; return; }
+      var any = render(d, !fresh);
+      var shown = out.querySelectorAll(".res").length;
+      st.textContent = shown ? fmt(shown === 1 ? T.oneResult : T.manyResults, { n: shown }) : (any ? "" : T.noneAtAll);
+    }).catch(function () { more.disabled = false; st.textContent = T.networkError; st.className = "status err"; });
+  }
+
+  form.addEventListener("submit", function (e) { e.preventDefault(); run(true); });
+  more.addEventListener("click", function () { state.start += state.count; run(false); });
+  var pre = new URLSearchParams(location.search);
+  if (pre.get("q")) { q.value = pre.get("q").slice(0, 200); if (pre.get("m") && NAMES[pre.get("m")]) m.value = pre.get("m"); run(true); }
+})();

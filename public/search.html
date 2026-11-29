@@ -1,101 +1,37 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Search the sources · Fiqh Reference – South Africa</title>
-<meta name="description" content="Search the four Arabic encyclopaedias of fiqh (Hanafi, Maliki, Shafi‘i, Hanbali) directly, with links to the original classical book pages."><meta name="theme-color" content="#0f3f39">
-<link rel="canonical" href="https://fiqhreference.org/search"><meta name="robots" content="index,follow">
+<meta name="description" content="Search the four Arabic encyclopaedias of fiqh (Hanafi, Maliki, Shafi‘i, Hanbali) directly in English, Arabic or Urdu, with links to the original classical book pages."><meta name="theme-color" content="#0f3f39">
+<link rel="canonical" href="https://fiqhreference.org/search"><meta name="robots" content="index,follow"><link rel="alternate" hreflang="en" href="https://fiqhreference.org/search"><link rel="alternate" hreflang="ur" href="https://fiqhreference.org/ur/search"><link rel="alternate" hreflang="x-default" href="https://fiqhreference.org/search">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Fiqh Reference – South Africa">
-<meta property="og:title" content="Search the sources · Fiqh Reference – South Africa"><meta property="og:description" content="Search the four Arabic encyclopaedias of fiqh (Hanafi, Maliki, Shafi‘i, Hanbali) directly, with links to the original classical book pages.">
+<meta property="og:title" content="Search the sources · Fiqh Reference – South Africa"><meta property="og:description" content="Search the four Arabic encyclopaedias of fiqh (Hanafi, Maliki, Shafi‘i, Hanbali) directly in English, Arabic or Urdu, with links to the original classical book pages.">
 <meta property="og:url" content="https://fiqhreference.org/search"><meta property="og:image" content="https://fiqhreference.org/assets/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_ZA">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Search the sources · Fiqh Reference – South Africa">
-<meta name="twitter:description" content="Search the four Arabic encyclopaedias of fiqh (Hanafi, Maliki, Shafi‘i, Hanbali) directly, with links to the original classical book pages."><meta name="twitter:image" content="https://fiqhreference.org/assets/og-image.png">
+<meta name="twitter:description" content="Search the four Arabic encyclopaedias of fiqh (Hanafi, Maliki, Shafi‘i, Hanbali) directly in English, Arabic or Urdu, with links to the original classical book pages."><meta name="twitter:image" content="https://fiqhreference.org/assets/og-image.png">
 
 <link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css"></head><body>
 <header><div class="bar"><a class="brand" href="/"><img src="/assets/icon-512.png" alt=""><span><b>Fiqh Reference – South Africa</b><small>Four Sunni Madhhabs</small></span></a>
-<nav aria-label="Main"><a href="/">Home</a><a href="/search" aria-current=page>Search</a><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/sources">Sources</a><a href="/claude">Claude</a><a href="/chatgpt">ChatGPT</a><a href="/corrections">Corrections</a><a href="/support">Support</a></nav></div></header>
+<a class="langsw" href="/ur/search" hreflang="ur" lang="ur">اردو</a><nav aria-label="Main"><a href="/">Home</a><a href="/search" aria-current=page>Search</a><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/sources">Sources</a><a href="/claude">Claude</a><a href="/chatgpt">ChatGPT</a><a href="/corrections">Corrections</a><a href="/support">Support</a></nav></div></header>
 <main>
 <h1>Search the sources</h1>
-<p class="lead">Search the four Arabic encyclopaedias of fiqh directly, in English or Arabic. Results show the encyclopaedia's question, the classical book, and a link to the original page.</p>
+<p class="lead">Search the four Arabic encyclopaedias of fiqh directly, in English, Arabic or Urdu. Results show the encyclopaedia's question, the classical book, and a link to the original page.</p>
 <form id="sf" autocomplete="off">
-<div class="searchbox"><input id="q" name="q" dir="auto" maxlength="200" placeholder="English or Arabic, e.g. touching wife wudu · مس المرأة وضوء" aria-label="Search terms in English or Arabic" required><button type="submit">Search</button></div>
+<div class="searchbox"><input id="q" name="q" dir="auto" maxlength="200" placeholder="English, Arabic or Urdu, e.g. touching wife wudu · مس المرأة وضوء" aria-label="Search terms" required><button type="submit">Search</button></div>
 <div class="searchrow"><label for="m" style="margin:0;font-weight:600">Madhhab</label>
 <select id="m" name="m"><option value="all">All four</option><option value="hanafi">Hanafi</option><option value="maliki">Maliki</option><option value="shafii">Shafi‘i</option><option value="hanbali">Hanbali</option></select></div>
 </form>
-<p style="margin:4px 0 0;font-size:15px;color:var(--muted)">Type two or three key words in English or Arabic. Try:</p>
+<p style="margin:4px 0 0;font-size:15px;color:var(--muted)">Type two or three key words in English, Arabic or Urdu. Try:</p>
 <div class="chips" id="chips"></div>
 <div id="interp" class="interp"></div>
 <div id="status" class="status" role="status" aria-live="polite"></div>
 <div id="results"></div>
 <div id="morewrap" style="display:none"><button id="more" class="more" type="button">Search further sections</button></div>
 <div class="notice"><b>Search results are finding aids.</b> Each entry is the encyclopaedia's own question with a link to the original book page. Read the full passage before relying on it. This is not a fatwa; consult a qualified Mufti for personal rulings. For answers with verified quotations, use Fiqh Reference in <a href="/claude">Claude</a>.</div>
-<script>
-(function(){
-var NAMES={hanafi:"Hanafi",maliki:"Maliki",shafii:"Shafi‘i",hanbali:"Hanbali"};
-var EX=["touching wife wudu","zakat business stock","combining prayers travel","مس المرأة وضوء","زكاة عروض التجارة","الجمع بين الصلاتين","المسح على الخفين","صلاة المسافر","طلاق الثلاث"];
-var form=document.getElementById("sf"),q=document.getElementById("q"),m=document.getElementById("m");
-var st=document.getElementById("status"),out=document.getElementById("results"),mw=document.getElementById("morewrap"),more=document.getElementById("more");
-var state={q:"",m:"all",start:1,count:4};
-function el(tag,attrs,text){var e=document.createElement(tag);if(attrs)for(var k in attrs){if(k==="class")e.className=attrs[k];else e.setAttribute(k,attrs[k]);}if(text!=null)e.textContent=text;return e;}
-function safeUrl(u){return typeof u==="string"&&u.indexOf("https://ketabonline.com/")===0?u:null;}
-EX.forEach(function(t){var b=el("button",/[؀-ۿ]/.test(t)?{type:"button","class":"chip",lang:"ar",dir:"rtl"}:{type:"button","class":"chip"},t);b.onclick=function(){q.value=t;run(true);};document.getElementById("chips").appendChild(b);});
-function showPassage(btn,box,school,shard,entry){
-  if(box.dataset.loaded){box.hidden=!box.hidden;btn.textContent=box.hidden?"Show Arabic passage":"Hide passage";return;}
-  btn.disabled=true;btn.textContent="Loading…";
-  fetch("/api/passage?madhhab="+encodeURIComponent(school)+"&shard="+encodeURIComponent(shard)+"&entry="+encodeURIComponent(entry))
-  .then(function(r){return r.json();}).then(function(d){
-    btn.disabled=false;
-    if(d.error){box.textContent=d.message||"Could not load the passage.";box.className="passage err";}
-    else{box.textContent=d.arabic;box.setAttribute("lang","ar");box.setAttribute("dir","rtl");box.className="passage ar";box.dataset.loaded="1";}
-    box.hidden=false;btn.textContent="Hide passage";
-  }).catch(function(){btn.disabled=false;btn.textContent="Show Arabic passage";box.textContent="Network error.";box.hidden=false;});
-}
-function render(data,append){
-  if(!append)out.textContent="";
-  var any=false,canMore=false;var first=null;Object.keys(data.results||{}).forEach(function(s){var r=data.results[s];if(!first&&r&&r.query_language&&r.query_language!=="arabic")first=r;});var ip=document.getElementById("interp");if(!append){ip.textContent="";if(first){ip.appendChild(el("span",null,"English search. Looking for these Arabic words: "));(first.searched_for_arabic||[]).forEach(function(g,i){if(i)ip.appendChild(el("span",null," + "));ip.appendChild(el("span",{"class":"ar-term",lang:"ar",dir:"rtl"},g.slice(0,3).join(" / ")));});if(first.english_terms_not_recognised&&first.english_terms_not_recognised.length){ip.appendChild(el("div",{"class":"cov"},"Not recognised: "+first.english_terms_not_recognised.join(", ")+". Try other words, or Arabic."));}}}
-  Object.keys(data.results||{}).forEach(function(s){
-    var r=data.results[s];var sec=document.getElementById("sch-"+s);
-    if(!sec){sec=el("section",{"class":"school",id:"sch-"+s});sec.appendChild(el("h2",null,NAMES[s]||s));sec.appendChild(el("div",{"class":"cov"}));out.appendChild(sec);}
-    var cov=sec.querySelector(".cov");
-    if(r.error){cov.textContent="Could not search this encyclopaedia right now: "+r.error;cov.className="cov err";return;}
-    if(r.exhausted){cov.textContent="All sections of this encyclopaedia have been searched.";return;}
-    var a=r.searched_shards||[0,0];
-    cov.textContent="Searched sections 1–"+a[1]+" of "+r.total_shards+(r.match_mode==="fragments"?" · partial-word matches":r.match_mode==="english_chapters"?" · matched by English chapter names":"");
-    if(a[1]<r.total_shards)canMore=true;
-    if(!(r.matches||[]).length&&!sec.querySelector(".res")&&!sec.querySelector(".none")){sec.appendChild(el("p",{"class":"none cov"},"No matches in the sections searched yet. Try other words, or search further sections."));}
-    if((r.matches||[]).length){var n=sec.querySelector(".none");if(n)n.remove();}
-    (r.matches||[]).forEach(function(x){
-      any=true;var card=el("div",{"class":"res"});
-      card.appendChild(el("p",{"class":"ar",lang:"ar",dir:"rtl"},x.label));
-      var meta=[x.book,x.kitab_en,x.bab_en].filter(Boolean).join(" · ");card.appendChild(el("div",{"class":"meta"},meta));
-      var acts=el("div",{"class":"acts"});var btn=el("button",{type:"button"},"Show Arabic passage");var box=el("div",{"class":"passage"});box.hidden=true;
-      btn.onclick=function(){showPassage(btn,box,s,x.shard,x.entry_id);};acts.appendChild(btn);
-      var u=safeUrl(x.url);if(u){var l=el("a",{href:u,target:"_blank",rel:"noopener"},"Open original book page ↗");acts.appendChild(l);}
-      card.appendChild(acts);card.appendChild(box);sec.appendChild(card);
-    });
-  });
-  mw.style.display=canMore?"block":"none";
-  return any;
-}
-function run(fresh){
-  if(fresh){state.q=q.value.trim();state.m=m.value;state.start=1;}
-  if(!state.q){st.textContent="Type Arabic search terms first.";return;}
-  st.textContent="Searching…";st.className="status";more.disabled=true;
-  var url="/api/search?q="+encodeURIComponent(state.q)+"&madhhab="+state.m+"&start="+state.start+"&count="+state.count;
-  fetch(url).then(function(r){return r.json();}).then(function(d){
-    more.disabled=false;
-    if(d.error){st.textContent=d.message||"Search failed.";st.className="status err";if(fresh)out.textContent="";mw.style.display="none";return;}
-    var any=render(d,!fresh);
-    var shown=out.querySelectorAll(".res").length;
-    st.textContent=shown?shown+" result"+(shown===1?"":"s")+" shown.":(any?"":"No matches yet in the sections searched. Try different words or search further sections.");
-  }).catch(function(){more.disabled=false;st.textContent="Network error. Please try again.";st.className="status err";});
-}
-form.addEventListener("submit",function(e){e.preventDefault();run(true);});
-more.addEventListener("click",function(){state.start+=state.count;run(false);});
-var pre=new URLSearchParams(location.search);if(pre.get("q")){q.value=pre.get("q").slice(0,200);if(pre.get("m")&&NAMES[pre.get("m")])m.value=pre.get("m");run(true);}
-})();
-</script>
+<script>window.FR_T={"names": {"hanafi": "Hanafi", "maliki": "Maliki", "shafii": "Shafi‘i", "hanbali": "Hanbali"}, "examples": ["touching wife wudu", "zakat business stock", "combining prayers travel", "مس المرأة وضوء", "زكاة عروض التجارة", "الجمع بين الصلاتين", "بیوی کو چھونے سے وضو"], "showPassage": "Show Arabic passage", "hidePassage": "Hide passage", "loading": "Loading…", "passageError": "Could not load the passage.", "networkError": "Network error. Please try again.", "openPage": "Open original book page ↗", "translatedTo": "Your search was turned into these Arabic words:", "notRecognised": "Not recognised: {words}. Try other words, or Arabic.", "ignored": "Ignored to find matches: {words}.", "schoolError": "Could not search this encyclopaedia right now: {error}", "allSearched": "All sections of this encyclopaedia have been searched.", "coverage": "Searched sections 1–{end} of {total}", "modeFragments": "partial-word matches", "modeChapters": "matched by English chapter names", "modeRelaxed": "some words ignored", "noneYet": "No matches in the sections searched yet. Try other words, or search further sections.", "typeFirst": "Type search words first.", "searching": "Searching…", "failed": "Search failed.", "oneResult": "1 result shown.", "manyResults": "{n} results shown.", "noneAtAll": "No matches yet in the sections searched. Try different words or search further sections."};</script>
+<script src="/search.js" defer></script>
 </main>
-<footer><div class="bar"><span>A free South African Islamic educational initiative · Research beta v0.2.3</span>
-<span class="foot-links"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/releases">Release history</a><a href="mailto:support@fiqhreference.org">support@fiqhreference.org</a></span></div></footer>
+<footer><div class="bar"><span>A free South African Islamic educational initiative · Research beta v0.2.4</span>
+<span class="foot-links"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/releases">Release history</a><a href="mailto:support@fiqhreference.org" dir="ltr">support@fiqhreference.org</a></span></div></footer>
 </body></html>

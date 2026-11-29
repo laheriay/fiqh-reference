@@ -3,6 +3,7 @@
 
 import { SourceError } from "./net.js";
 import { englishToArabic, hasLatin, hasArabic } from "./glossary.js";
+import { URDU_GLOSSARY, URDU_STOP, ARABIC_STOP, hasUrduLetters } from "./urdu.js";
 
 export const SCHOOLS = ["hanafi", "maliki", "shafii", "hanbali"];
 export const SCHOOL_NAMES = { hanafi: "Hanafi", maliki: "Maliki", shafii: "Shafi‘i", hanbali: "Hanbali" };
@@ -23,9 +24,11 @@ export function normalize(value) {
   return out;
 }
 
-const FOLD = { "أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي" };
+// Search-only folding: hamza/alif forms, alif maqsura, and Urdu/Persian letter forms
+// (ی ے ې→ي, ک→ك, ہ ھ ۀ→ه, ۃ→ة, ں→ن). Verification uses normalize(), never this.
+const FOLD = { "أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي", "ی": "ي", "ے": "ي", "ې": "ي", "ک": "ك", "ہ": "ه", "ھ": "ه", "ۀ": "ه", "ۃ": "ة", "ں": "ن" };
 export function searchKey(value) {
-  return normalize(value).replace(/[أإآٱى]/g, (c) => FOLD[c]);
+  return normalize(value).replace(/[أإآٱىیےېکہھۀۃں]/g, (c) => FOLD[c]);
 }
 
 export function quoteText(value) {
@@ -66,8 +69,44 @@ function indexPaths(m) {
 // v0.1.4 matched raw letter fragments, so "لمس" also hit "المستترة". Words now
 // match whole label words, allowing common attached prefixes (و ف ب ك ل ال …)
 // and pronoun/feminine endings (ه ها هم ة ات …). Search only; verification is unchanged.
-const WORD_FOLD = { "ؤ": "ء", "ئ": "ء" };
-const wordKey = (w) => searchKey(w).replace(/[ؤئ]/g, (c) => WORD_FOLD[c]);
+const WORD_FOLD = { "ؤ": "ء", "ئ": "ء", "ة": "ه" };
+const wordKey = (w) => searchKey(w).replace(/[ؤئة]/g, (c) => WORD_FOLD[c]);
+
+// Urdu glossary and stopword lookups, normalised once at load time.
+const URDU_MAP = new Map(), URDU_PHRASES = new Map();
+for (const [keys, arabic] of URDU_GLOSSARY) {
+  for (const k of keys) {
+    const nk = k.split(/\s+/).map(wordKey).join(" ");
+    const target = nk.includes(" ") ? URDU_PHRASES : URDU_MAP;
+    target.set(nk, [...new Set([...(target.get(nk) || []), ...arabic])]);
+  }
+}
+const STOP_KEYS = new Set([...URDU_STOP, ...ARABIC_STOP].map(wordKey));
+
+// Turns Arabic-script tokens (Arabic or Urdu) into search groups.
+function arabicScriptGroups(tokens) {
+  const keys = tokens.map(wordKey);
+  const isUrdu = tokens.some(hasUrduLetters);
+  const groups = [];
+  for (let i = 0; i < tokens.length; ) {
+    let done = false;
+    for (const n of [3, 2]) {
+      const ph = keys.slice(i, i + n).join(" ");
+      if (keys.length - i >= n && URDU_PHRASES.has(ph)) {
+        groups.push({ alts: URDU_PHRASES.get(ph), glossary: true, typed: tokens.slice(i, i + n).join(" ") });
+        i += n; done = true; break;
+      }
+    }
+    if (done) continue;
+    const k = keys[i], typed = tokens[i]; i++;
+    if (!k || STOP_KEYS.has(k)) continue;
+    const alts = URDU_MAP.get(k);
+    // Apply an Urdu entry when the query is Urdu, or when the word is not itself Arabic (e.g. نماز، وضو).
+    if (alts && (isUrdu || !alts.map(wordKey).includes(k))) groups.push({ alts, glossary: true, typed });
+    else groups.push({ alts: [typed], glossary: false, typed });
+  }
+  return { groups, isUrdu: isUrdu || groups.some((g) => g.glossary) };
+}
 const PREFIXES = ["وبال", "فبال", "وال", "فال", "بال", "كال", "لل", "ال", "وب", "ول", "فب", "فل", "و", "ف", "ب", "ك", "ل"];
 const SUFFIXES = new Set(["", "ه", "ها", "هما", "هم", "هن", "ك", "كم", "ي", "نا", "ة", "ات", "ان", "ين", "ون", "ته", "تها", "يه", "ا"]);
 
@@ -109,15 +148,19 @@ export function wordMatches(term, words) {
 export async function search(net, school, query, { start = 1, count = 1, limit = 8 } = {}) {
   const rawTerms = query.split(/\s+/u).filter(Boolean);
   const arabicTokens = rawTerms.filter(hasArabic);
-  const terms = arabicTokens.map(searchKey).filter(Boolean);           // fragment fallback (Arabic only)
-  let groups = arabicTokens.map(wordKey).filter(Boolean).map((t) => [t]);
+  const script = arabicScriptGroups(arabicTokens);
+  const terms = script.groups.filter((g) => !g.glossary).map((g) => searchKey(g.typed)).filter(Boolean); // fragment fallback
+  let display = script.groups.map((g) => (g.glossary ? g.alts : [g.typed]));
+  let groups = script.groups.map((g) => g.alts.map(wordKey).filter(Boolean)).filter((a) => a.length);
+  const literalIdx = script.groups.map((g, i) => (g.glossary ? -1 : i)).filter((i) => i >= 0);
   let english = null;
   if (hasLatin(query)) {
     english = englishToArabic(rawTerms.filter((t) => !hasArabic(t)).join(" "));
     groups = groups.concat(english.groups.map((alts) => alts.map(wordKey).filter(Boolean)));
+    display = display.concat(english.groups);
   }
   if (!groups.length && !(english && english.englishWords.length)) {
-    throw new InputError("Supply a searchable query: Arabic words, or English fiqh terms such as 'wudu touching wife'");
+    throw new InputError("Supply a searchable query: Arabic or Urdu words, or English fiqh terms such as 'wudu touching wife'");
   }
   const paths = indexPaths(await manifest(net, school));
   if (!(start >= 1 && start <= paths.length) || !(count >= 1 && count <= 8)) {
@@ -141,8 +184,15 @@ export async function search(net, school, query, { start = 1, count = 1, limit =
   let results = groups.length
     ? collect((row) => { const words = labelWords(row.label); return groups.every((alts) => alts.some((t) => wordMatches(t, words))); })
     : new Map();
+  // 1b. Urdu: if unrecognised words prevented any match, retry with the glossary words only
+  let dropped = [];
+  if (results.size === 0 && script.isUrdu && literalIdx.length && literalIdx.length < script.groups.length) {
+    const keep = groups.filter((_, i) => !literalIdx.includes(i));
+    const r2 = collect((row) => { const words = labelWords(row.label); return keep.every((alts) => alts.some((t) => wordMatches(t, words))); });
+    if (r2.size) { results = r2; matchMode = "relaxed"; dropped = literalIdx.map((i) => script.groups[i].typed); }
+  }
   // 2. Arabic-only fallback: v0.1.4 letter-fragment matching
-  if (results.size === 0 && terms.length && !english) {
+  if (results.size === 0 && terms.length && !english && !script.isUrdu) {
     matchMode = "fragments";
     results = collect((row) => { const key = searchKey(row.label); return terms.every((t) => key.includes(t)); });
   }
@@ -168,8 +218,13 @@ export async function search(net, school, query, { start = 1, count = 1, limit =
     searched_shards: [start, end],
     coverage_complete: start === 1 && end === paths.length,
     match_mode: matchMode,
-    query_language: english ? (arabicTokens.length ? "mixed" : "english") : "arabic",
-    ...(english ? { searched_for_arabic: english.groups, english_terms_recognised: english.recognised, english_terms_not_recognised: english.unrecognised } : {}),
+    query_language: english ? (arabicTokens.length ? "mixed" : "english") : script.isUrdu ? "urdu" : "arabic",
+    ...(english || script.isUrdu ? {
+      searched_for_arabic: display,
+      terms_not_recognised: [...(english ? english.unrecognised : []), ...(script.isUrdu ? script.groups.filter((g) => !g.glossary).map((g) => g.typed) : [])],
+      ...(dropped.length ? { words_ignored_to_find_matches: dropped } : {}),
+    } : {}),
+    ...(english ? { english_terms_recognised: english.recognised, english_terms_not_recognised: english.unrecognised } : {}),
     match_count: ranked.length,
     matches: ranked.slice(0, limit),
   };
