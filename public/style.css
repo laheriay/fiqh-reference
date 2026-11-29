@@ -29,6 +29,22 @@ ol li,ul li{margin:.35em 0}
 form label{display:block;font-weight:600;margin-top:14px}
 input,select,textarea{width:100%;font:inherit;padding:10px;border:1px solid #cfc6b2;border-radius:8px;background:#fff}
 textarea{min-height:110px}button{margin-top:18px;font:inherit;font-weight:600;padding:11px 18px;border:0;border-radius:10px;background:var(--teal);color:#fff;cursor:pointer}
+.searchbox{display:grid;grid-template-columns:1fr auto;gap:10px;margin:16px 0 8px}
+.searchbox input{font-size:20px}
+.searchrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.searchrow select{width:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;cursor:pointer;font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;font-size:17px;color:var(--teal);margin:0}
+.school{margin-top:26px}.school h2{margin:0 0 4px}
+.cov{color:var(--muted);font-size:14px;margin-bottom:8px}
+.res{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.res .ar{font-size:20px;margin:0 0 6px}.res .meta{font-size:14px;color:var(--muted)}
+.res .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.res .acts a,.res .acts button{font-size:14px;margin:0;padding:7px 12px;border-radius:8px}
+.res .acts button{background:var(--teal);color:#fff}.res .acts a{border:1px solid var(--line);text-decoration:none}
+.passage{margin-top:12px;padding:12px 14px;background:#fbf7ee;border-radius:10px;line-height:2;white-space:pre-wrap}
+.status{margin:14px 0;color:var(--muted)}.err{color:#9b2c2c}
+.more{background:var(--gold);color:#1b1a14}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 footer .bar{justify-content:space-between}footer a{color:var(--muted)}
 .foot-links{display:flex;flex-wrap:wrap;gap:6px 16px}

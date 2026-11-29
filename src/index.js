@@ -1,6 +1,7 @@
 // Worker entry point. Only the default handler may be exported from this module.
 import { createNet } from "./net.js";
 import { handleRpc, rpcError, VERSION, SERVER_INFO } from "./mcp.js";
+import { handleApi } from "./api.js";
 
 const MAX_BODY = 64 * 1024;
 // Generous: Claude and ChatGPT traffic arrives from a few shared provider IPs, so a tight
@@ -18,12 +19,12 @@ function getNet(env) {
   return sharedNet;
 }
 
-function rateLimited(ip, now = Date.now()) {
-  if (!ip) return false;
+function rateLimited(ip, now = Date.now(), perMinute = RATE.perMinute) {
+  if (!ip || ip === "api:") return false;
   const b = buckets.get(ip);
   if (!b || now - b.start > 60_000) { buckets.set(ip, { start: now, n: 1 }); if (buckets.size > 10_000) buckets.clear(); return false; }
   b.n++;
-  return b.n > RATE.perMinute;
+  return b.n > perMinute;
 }
 
 const CORS = {
@@ -39,6 +40,16 @@ export default {
     const url = new URL(request.url);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
     if (url.pathname === "/health") return json({ ok: true, version: VERSION, paused: env.SERVICE_DISABLED === "true" });
+    if (url.pathname === "/api/search" || url.pathname === "/api/passage") {
+      if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405, { Allow: "GET" });
+      // Website visitors have their own IPs, so a tighter limit is appropriate here.
+      if (rateLimited("api:" + (request.headers.get("CF-Connecting-IP") || ""), Date.now(), 60)) {
+        return json({ error: "rate_limited", message: "Too many searches; please wait a minute." }, 429, { "Retry-After": "60" });
+      }
+      if (env.SERVICE_DISABLED === "true") return json({ error: "service_paused", message: "Search is temporarily paused for maintenance." }, 503);
+      const { status, body } = await handleApi(url, getNet(env));
+      return json(body, status, status === 200 ? { "Cache-Control": "public, max-age=300" } : {});
+    }
     if (url.pathname !== "/mcp") {
       // Unknown website path: serve the site's 404 page when assets are bound.
       if (env.ASSETS && request.method === "GET") {

@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /mcp
 Disallow: /health
+Disallow: /api/
 
 Sitemap: https://fiqhreference.org/sitemap.xml

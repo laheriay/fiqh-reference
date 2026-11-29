@@ -162,8 +162,15 @@ export async function searchSchools(net, schools, query, opts) {
   const settled = await Promise.allSettled(schools.map((s) => search(net, s, query, opts)));
   const out = {};
   settled.forEach((r, i) => {
-    out[schools[i]] = r.status === "fulfilled" ? r.value : { madhhab: schools[i], error: r.reason.message };
-    if (r.status === "rejected" && r.reason instanceof InputError) throw r.reason;
+    const s = schools[i];
+    if (r.status === "fulfilled") { out[s] = r.value; return; }
+    // A school with fewer shards than start_shard has simply been searched completely.
+    if (r.reason instanceof InputError && /start_shard/.test(r.reason.message) && opts && opts.start > 1) {
+      out[s] = { madhhab: s, exhausted: true, coverage_complete: true, match_count: 0, matches: [] };
+      return;
+    }
+    if (r.reason instanceof InputError) throw r.reason;
+    out[s] = { madhhab: s, error: r.reason.message };
   });
   return out;
 }
