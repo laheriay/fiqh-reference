@@ -61,6 +61,8 @@ function render(data,append){
     var a=r.searched_shards||[0,0];
     cov.textContent="Searched sections 1–"+a[1]+" of "+r.total_shards+(r.match_mode==="fragments"?" · partial-word matches":"");
     if(a[1]<r.total_shards)canMore=true;
+    if(!(r.matches||[]).length&&!sec.querySelector(".res")&&!sec.querySelector(".none")){sec.appendChild(el("p",{"class":"none cov"},"No matches in the sections searched yet. Try other words, or search further sections."));}
+    if((r.matches||[]).length){var n=sec.querySelector(".none");if(n)n.remove();}
     (r.matches||[]).forEach(function(x){
       any=true;var card=el("div",{"class":"res"});
       card.appendChild(el("p",{"class":"ar",lang:"ar",dir:"rtl"},x.label));
