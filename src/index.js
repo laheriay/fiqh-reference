@@ -3,7 +3,10 @@ import { createNet } from "./net.js";
 import { handleRpc, rpcError, VERSION, SERVER_INFO } from "./mcp.js";
 
 const MAX_BODY = 64 * 1024;
-const RATE = { perMinute: 60 };
+// Generous: Claude and ChatGPT traffic arrives from a few shared provider IPs, so a tight
+// per-IP limit would block many legitimate users at once. Abuse is also capped by the
+// Cloudflare WAF rule, edge caching and the per-host circuit breaker.
+const RATE = { perMinute: 1200 };
 let sharedNet = null;               // one per isolate, so caches survive between requests
 const buckets = new Map();          // best-effort per-isolate rate limiting
 
