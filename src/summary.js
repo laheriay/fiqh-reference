@@ -37,19 +37,43 @@ export class AiBudget {
       await this.ctx.storage.delete?.(old);
       return Response.json({ ok: true });
     }
-    if (op === "queue-add") {
-      // Permanent list of general-wording questions, to be turned into verified library answers.
-      const queue = (await this.ctx.storage.get("queue")) || [];
+    if (op === "review-add") {
+      // Every general-wording question keeps its latest AI summary for human review.
       const k = String(entry.q).toLowerCase();
-      const hit = queue.find((x) => x.k === k);
-      if (hit) { hit.n = (hit.n || 1) + 1; hit.last = entry.at; }
-      else if (queue.length < 5000) queue.push({ k, q: entry.q, lang: entry.lang, n: 1, first: entry.at, last: entry.at });
-      await this.ctx.storage.put("queue", queue);
+      const idx = (await this.ctx.storage.get("revidx")) || [];
+      const cur = await this.ctx.storage.get("rev:" + k);
+      if (cur) {
+        cur.n = (cur.n || 1) + 1; cur.last = entry.at;
+        if (cur.status === "pending") Object.assign(cur, { summary: entry.summary, schools: entry.schools, sources: entry.sources, lang: entry.lang });
+        await this.ctx.storage.put("rev:" + k, cur);
+      } else if (idx.length < 5000) {
+        idx.push(k);
+        await this.ctx.storage.put("revidx", idx);
+        await this.ctx.storage.put("rev:" + k, { k, slug: slugFor(entry.q), q: entry.q, lang: entry.lang, n: 1, first: entry.at, last: entry.at,
+          status: "pending", summary: entry.summary, schools: entry.schools, sources: entry.sources });
+      }
       return Response.json({ ok: true });
     }
-    if (op === "queue") {
-      const queue = (await this.ctx.storage.get("queue")) || [];
-      return Response.json({ count: queue.length, items: queue.map(({ q, lang, n, first, last }) => ({ q, lang, n, first, last })).sort((a, b) => b.n - a.n) });
+    if (op === "review-list" || op === "queue" || op === "approved") {
+      const idx = (await this.ctx.storage.get("revidx")) || [];
+      const items = [];
+      for (const k of idx) { const it = await this.ctx.storage.get("rev:" + k); if (it) items.push(it); }
+      if (op === "queue") return Response.json({ count: items.length, items: items.map(({ q, lang, n, first, last, status }) => ({ q, lang, n, first, last, status })).sort((a, b) => b.n - a.n) });
+      const want = op === "approved" ? "approved" : (entry.status || "pending");
+      return Response.json({ items: items.filter((i) => i.status === want).sort((a, b) => op === "approved" ? String(b.reviewed_at).localeCompare(String(a.reviewed_at)) : b.n - a.n).slice(0, 500) });
+    }
+    if (op === "review-decide") {
+      const it = await this.ctx.storage.get("rev:" + String(entry.k || "").toLowerCase());
+      if (!it) return Response.json({ ok: false, error: "not_found" });
+      if (entry.action === "approve") {
+        Object.assign(it, { status: "approved", summary: String(entry.summary || it.summary).slice(0, 1200),
+          schools: Array.isArray(entry.schools) ? entry.schools.map((x) => ({ school: x.school, text: String(x.text || "").slice(0, 400) })).filter((x) => x.text) : it.schools,
+          reviewer: String(entry.reviewer || "").slice(0, 80), reviewed_at: new Date().toISOString().slice(0, 10) });
+      } else if (entry.action === "reject") { Object.assign(it, { status: "rejected", reviewer: String(entry.reviewer || "").slice(0, 80), reviewed_at: new Date().toISOString().slice(0, 10) }); }
+      else if (entry.action === "reopen") { it.status = "pending"; }
+      else return Response.json({ ok: false, error: "bad_action" });
+      await this.ctx.storage.put("rev:" + it.k, it);
+      return Response.json({ ok: true, status: it.status, slug: it.slug });
     }
     if (op === "today") return Response.json({ date: today(), items: (await this.ctx.storage.get("today:" + today())) || [] });
     if (op === "adjust") {
@@ -78,6 +102,14 @@ export function shareable(q) {
   return p.script.isUrdu && p.script.groups.every((g) => g.glossary);
 }
 
+export function slugFor(q) {
+  const base = String(q).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60).replace(/-$/, "");
+  if (base.length >= 3) return base;
+  let h = 0; for (const c of String(q)) h = (h * 31 + c.codePointAt(0)) >>> 0;
+  return "q-" + h.toString(36);
+}
+export const reviewOp = (env, op, entry) => (env.AI_BUDGET ? budget(env, op, 0, entry) : Promise.resolve({ items: [] }));
+
 export async function questionQueue(env) {
   if (!env.AI_BUDGET) return { count: 0, items: [] };
   return budget(env, "queue", 0);
@@ -90,7 +122,9 @@ export async function todayList(env) {
 async function logToday(env, q, lang, out) {
   if (!shareable(q)) return;
   try {
-    await budget(env, "queue-add", 0, { q: q.replace(/\s+/g, " ").slice(0, 80), lang, at: new Date().toISOString().slice(0, 10) });
+    await budget(env, "review-add", 0, { q: q.replace(/\s+/g, " ").slice(0, 80), lang, at: new Date().toISOString().slice(0, 10),
+      summary: out.summary.slice(0, 700), schools: out.schools.filter((s) => s.text).map((s) => ({ school: s.school, text: s.text.slice(0, 400) })),
+      sources: (out.sources || []).map((x) => ({ school: x.school, book: x.book, label: x.label, url: x.url })) });
     await budget(env, "log", 0, { q: q.replace(/\s+/g, " ").slice(0, 80), lang, summary: out.summary.slice(0, 400),
       schools: out.schools.filter((s) => s.text).map((s) => ({ school: s.school, text: s.text.slice(0, 200) })), at: new Date().toISOString() });
   } catch { /* the list is optional */ }

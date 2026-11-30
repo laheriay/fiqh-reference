@@ -3,5 +3,7 @@ Allow: /
 Disallow: /mcp
 Disallow: /health
 Disallow: /api/
+Disallow: /review
 
 Sitemap: https://fiqhreference.org/sitemap.xml
+Sitemap: https://fiqhreference.org/library/sitemap.xml

@@ -24,8 +24,18 @@
   if (ip && ip.parentNode) ip.parentNode.insertBefore(abox, ip);
   function libLoad() {
     if (LIB) return Promise.resolve(LIB);
-    return fetch("/answers/index.json").then(function (r) { return r.ok ? r.json() : []; })
-      .then(function (d) { LIB = Array.isArray(d) ? d : []; return LIB; }).catch(function () { LIB = []; return LIB; });
+    var j = function (u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
+    return Promise.all([j("/answers/index.json"), j("/library/approved.json")]).then(function (res) {
+      LIB = Array.isArray(res[0]) ? res[0] : [];
+      var ap = res[1] && Array.isArray(res[1].items) ? res[1].items : [];
+      ap.forEach(function (a) {
+        var words = String(a.q || "").toLowerCase().replace(/[?؟.,]/g, "").split(/\s+/).filter(function (w) { return w.length > 3; });
+        if (!words.length) return;
+        LIB.push({ slug: a.slug, href: "/answers/q/" + a.slug, title: a.q, keys: [words.slice(0, 4).map(function (w) { return w.slice(0, 5); })],
+          summary: a.summary, lines: (a.schools || []).map(function (x) { return { school: x.school, text: x.text, verified: true }; }), reviewed: a.reviewer });
+      });
+      return LIB;
+    });
   }
   function norm(x) { return String(x).toLowerCase().replace(/[\u064B-\u0652\u0670]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه"); }
   function findAnswer(query) {
@@ -57,9 +67,9 @@
         ul.appendChild(li);
       });
       abox.appendChild(ul);
-      var link = el("a", { href: "/answers/" + a.slug }, T.fullAnswer || "Full answer with sources");
+      var link = el("a", { href: a.href || ("/answers/" + a.slug) }, T.fullAnswer || "Full answer with sources");
       abox.appendChild(link);
-      abox.appendChild(el("p", { "class": "small" }, T.aiNote || "Summarised by AI from verified quotations. Not a fatwa."));
+      abox.appendChild(el("p", { "class": "small" }, a.reviewed ? ("AI summary checked and approved by " + a.reviewed + ". Not a fatwa.") : (T.aiNote || "Summarised by AI from verified quotations. Not a fatwa.")));
       abox.hidden = false;
     });
   }
