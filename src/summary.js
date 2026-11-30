@@ -152,7 +152,8 @@ export async function handleSummary(url, env, net, cache = null, debug = false) 
   const { system, user } = buildPrompt(q, lang, items);
   let res;
   try {
-    res = await env.AI.run(MODEL, { messages: [{ role: "system", content: system }, { role: "user", content: user }], max_tokens: 400, temperature: 0.2 });
+    res = await env.AI.run(MODEL, { messages: [{ role: "system", content: system }, { role: "user", content: user }],
+      max_completion_tokens: 1200, temperature: 0.2, chat_template_kwargs: { enable_thinking: false } });
   } catch (err) {
     await budget(env, "adjust", -RESERVE);
     return { status: 502, body: { error: "ai_failed", ...(debug ? { debug: { stage: "run", message: String(err && err.message || err).slice(0, 400) } } : {}) } };
