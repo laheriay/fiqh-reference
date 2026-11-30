@@ -391,5 +391,346 @@
     ]
    }
   }
+ },
+ {
+  "slug": "can-a-menstruating-woman-enter-the-mosque",
+  "topic": "taharah",
+  "question": "Can a menstruating woman enter the mosque?",
+  "keys": [
+   [
+    "menstruat",
+    "mosque"
+   ],
+   [
+    "period",
+    "mosque"
+   ],
+   [
+    "حائض",
+    "مسجد"
+   ],
+   [
+    "حیض",
+    "مسجد"
+   ]
+  ],
+  "summary": "All four schools restrict a menstruating woman from the mosque. The Hanafi and Maliki sources cite the hadith “I do not make the mosque lawful for a menstruating woman or a person in janabah”; the Maliki text adds that she does not enter the mosque, not even the prayer place in her home. The Shafi‘i text says staying in the mosque is not permitted, and the Hanbali text lists lingering in the mosque among what menstruation prohibits.",
+  "schools": {
+   "hanafi": {
+    "line": "Not permitted; the source cites the hadith “I do not make the mosque lawful for a menstruating woman or a person in janabah.”",
+    "verified": true,
+    "sources": [
+     {
+      "quote": "«لا أحل المسجد لحائض ولا جنب» .",
+      "translation": "“I do not make the mosque lawful for a menstruating woman or a person in janabah.”",
+      "book": "Al-Muhit al-Burhani fi al-Fiqh al-Nu'mani",
+      "printed_volume": "1",
+      "printed_page": "217",
+      "digital_part": 1,
+      "digital_page_index": 191,
+      "url": "https://ketabonline.com/ar/books/587/read?part=1&page=191",
+      "verified_on": "30 Nov 2026",
+      "context": "Quoted as the evidence for the ruling in a passage on whether a menstruating woman may enter the mosque."
+     }
+    ]
+   },
+   "maliki": {
+    "line": "She does not enter the mosque, not even the prayer place in her own home.",
+    "verified": true,
+    "sources": [
+     {
+      "quote": "وَأَمَّا الْمَسْجِدُ فَلِقَوْلِهِ عَلَيْهِ السَّلَامُ لَا يَحِلُّ الْمَسْجِدُ لِحَائِضٍ وَلَا جُنُبٍ قَالَ الْمَازِرِيُّ وَأَجَازَهُ ابْنُ مَسْلَمَةَ وَقَالَ هُمَا طَاهِرَانِ وَإِنَّمَا يُخْشَى مِنْ دَمِ الْحَيْضِ.",
+      "translation": "“…except that she does not enter the mosque, nor the mosque of her house.”",
+      "book": "Al-Dhakhirah",
+      "printed_volume": "1",
+      "printed_page": "379",
+      "digital_part": 1,
+      "digital_page_index": 370,
+      "url": "https://ketabonline.com/ar/books/2222/read?part=1&page=370",
+      "verified_on": "30 Nov 2026",
+      "context": "Al-Nawadir; the Dhakhirah passage also cites the hadith and reports that Ibn Maslamah permitted it."
+     }
+    ]
+   },
+   "shafii": {
+    "line": "Staying or remaining in the mosque is not permitted for her.",
+    "verified": true,
+    "sources": [
+     {
+      "quote": "وَهَذَا صَحِيحٌ أَمَّا مُقَامُ الْحَائِضِ فِي الْمَسْجِدِ وَلُبْثُهَا فِيهِ فَغَيْرُ جَائِزٍ لِقَوْلِهِ - صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم َ:",
+      "translation": "“This is correct. As for a menstruating woman staying in the mosque and remaining there, it is not permitted, because of the saying of the Prophet ﷺ:”",
+      "book": "Al-Hawi al-Kabir",
+      "printed_volume": "2",
+      "printed_page": "267",
+      "digital_part": 2,
+      "digital_page_index": 705,
+      "url": "https://ketabonline.com/ar/books/5118/read?part=1&page=705",
+      "verified_on": "30 Nov 2026"
+     }
+    ]
+   },
+   "hanbali": {
+    "line": "Lingering in the mosque is among the things prohibited during menstruation.",
+    "verified": true,
+    "sources": [
+     {
+      "quote": "والسادسُ، (اللُّبْثُ في المَسْجدِ) لِما ذَكَرْنا في بابِ الغُسْلِ.",
+      "translation": "“The sixth: (lingering in the mosque), for the reason we mentioned in the chapter on ghusl.”",
+      "book": "Al-Sharh al-Kabir 'ala al-Muqni' — tahqiq al-Turki",
+      "printed_volume": "2",
+      "printed_page": "368",
+      "digital_part": 2,
+      "digital_page_index": 842,
+      "url": "https://ketabonline.com/ar/books/2483/read?part=1&page=842",
+      "verified_on": "30 Nov 2026",
+      "context": "The sixth item in the list of what menstruation prohibits."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "slug": "can-i-greet-a-non-muslim-with-salam",
+  "topic": "conduct",
+  "question": "Can I greet a non-Muslim with salam?",
+  "keys": [
+   [
+    "greet",
+    "non"
+   ],
+   [
+    "salam",
+    "non"
+   ],
+   [
+    "salam",
+    "christian"
+   ],
+   [
+    "سلام",
+    "ذمي"
+   ],
+   [
+    "غیر مسلم",
+    "سلام"
+   ]
+  ],
+  "summary": "All four schools say a Muslim should not be the first to greet a non-Muslim (dhimmi) with “as-salamu ‘alaykum”. The Hanafi text gives the reason that it is a form of honouring; the Maliki text says disbelief prevents initiating the salam; the Shafi‘i and Hanbali texts say it is forbidden, adding that if a Muslim is in the group, one greets intending the Muslim. These sources concern starting the greeting; replying is a separate question.",
+  "schools": {
+   "hanafi": {
+    "line": "One does not initiate the salam with a dhimmi, because it is a form of honouring.",
+    "verified": true,
+    "sources": [
+     {
+      "quote": "(ولا يبدأ بالسلام) أي ولا يبدأ الذمي بالسلام، لأن فيه إكراماً له.",
+      "translation": "“(And he does not initiate the salam), i.e. one does not begin a dhimmi with the salam, because it is a form of honouring him.”",
+      "book": "Minhat al-Suluk fi Sharh Tuhfat al-Muluk",
+      "printed_volume": "1",
+      "printed_page": "354",
+      "digital_part": 1,
+      "digital_page_index": 354,
+      "url": "https://ketabonline.com/ar/books/1803/read?part=1&page=354",
+      "verified_on": "30 Nov 2026"
+     }
+    ]
+   },
+   "maliki": {
+    "line": "Disbelief prevents initiating the salam (as stated by al-Qadi Abu Muhammad).",
+    "verified": true,
+    "sources": [
+     {
+      "quote": "وَيَمْنَعُ الْكُفْرُ ابْتِدَاءَ السَّلَامِ عَلَى مَا قَالَهُ الْقَاضِي أَبُو مُحَمَّدٍ وَتَمْنَعُ الْبِدْعَةُ مِنْ السَّلَامِ وَقَالَ سَحْنُونٌ يُمْنَعُ مِنْ مُجَالَسَةِ أَهْلِ الْأَهْوَاءِ وَالسَّلَامِ عَلَيْهِمْ تَأْدِيبًا لَهُمْ.",
+      "translation": "“Disbelief prevents initiating the salam, according to what al-Qadi Abu Muhammad said; and innovation prevents the salam. Sahnun said: one is prevented from sitting with…”",
+      "book": "Al-Muntaqa Sharh al-Muwatta'",
+      "printed_volume": "7",
+      "printed_page": "281",
+      "digital_part": 7,
+      "digital_page_index": 2189,
+      "url": "https://ketabonline.com/ar/books/5346/read?part=1&page=2189",
+      "verified_on": "30 Nov 2026"
+     }
+    ]
+   },
+   "shafii": {
+    "line": "It is forbidden to initiate the salam with a dhimmi, because of the prohibition in a hadith in Muslim.",
+    "verified": true,
+    "sources": [
+     {
+      "quote": "(وَيَحْرُمُ أَنْ يَبْدَأَ بِهِ) الشَّخْصُ (ذِمِّيًّا) لِلنَّهْيِ عَنْهُ فِي خَبَرِ مُسْلِمٍ.",
+      "translation": "“(It is forbidden for a person to begin a dhimmi with it), because of the prohibition of it in the hadith reported by Muslim.”",
+      "book": "Asna al-Matalib fi Sharh Rawd al-Talib",
+      "printed_volume": "4",
+      "printed_page": "184",
+      "digital_part": 4,
+      "digital_page_index": 1732,
+      "url": "https://ketabonline.com/ar/books/929/read?part=1&page=1732",
+      "verified_on": "30 Nov 2026"
+     }
+    ]
+   },
+   "hanbali": {
+    "line": "It is forbidden to initiate them with the salam; if a Muslim is with them, one greets intending the Muslim.",
+    "verified": true,
+    "sources": [
+     {
+      "quote": "وَحرم بداءتهم بِالسَّلَامِ فَإِن كَانَ مَعَهم مُسلم نوى بِالسَّلَامِ،",
+      "translation": "“Initiating them with the salam is forbidden; if a Muslim is with them, he intends [the Muslim] by the salam,”",
+      "book": "Kashf al-Mukhaddarat",
+      "printed_volume": "1",
+      "printed_page": "355",
+      "digital_part": 1,
+      "digital_page_index": 326,
+      "url": "https://ketabonline.com/ar/books/5104/read?part=1&page=326",
+      "verified_on": "30 Nov 2026"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "slug": "is-a-wali-required-for-marriage",
+  "topic": "nikah",
+  "question": "Is a wali required for marriage?",
+  "keys": [
+   [
+    "wali",
+    "marri"
+   ],
+   [
+    "wali",
+    "nikah"
+   ],
+   [
+    "guardian",
+    "marri"
+   ],
+   [
+    "ولي",
+    "نكاح"
+   ],
+   [
+    "نکاح",
+    "ولی"
+   ]
+  ],
+  "summary": "The Shafi‘i and Hanbali sources hold that a marriage requires a wali: the Shafi‘i text says every marriage without a wali is void, and Imam Ahmad said there is no marriage except with a wali, and if there is none, the ruler. The Hanafi and Maliki positions are not yet verified from quotations that state the ruling.",
+  "schools": {
+   "hanafi": {
+    "line": "Not yet verified — the Hanafi passages found discuss related details of guardianship, not the basic ruling.",
+    "verified": false,
+    "sources": []
+   },
+   "maliki": {
+    "line": "Not yet verified — the Maliki passages found discuss related details (acknowledgement and absence of the wali), not the basic ruling.",
+    "verified": false,
+    "sources": []
+   },
+   "shafii": {
+    "line": "Every marriage without a wali is void.",
+    "verified": true,
+    "sources": [
+     {
+      "quote": "كُلُّ نِكَاحٍ بِغَيْرِ وَلِيٍّ فَهُوَ بَاطِلٌ@",
+      "translation": "“Every marriage without a wali is void.”",
+      "book": "Al-Umm — Tab. al-Wafa'",
+      "printed_volume": "8",
+      "printed_page": "367",
+      "digital_part": 8,
+      "digital_page_index": 4325,
+      "url": "https://ketabonline.com/ar/books/102696/read?part=1&page=4325",
+      "verified_on": "30 Nov 2026",
+      "context": "Al-Umm (Imam al-Shafi‘i)."
+     }
+    ]
+   },
+   "hanbali": {
+    "line": "There is no marriage except with a wali; if there is no wali, the ruler acts as wali.",
+    "verified": true,
+    "sources": [
+     {
+      "quote": "أخبرنا أبو بكر قال حدثنا أبو داود قال سمعت أحمد يقول لا نكاح إلا بولي فإن لم يكن ولي فالسلطان.",
+      "translation": "“…I heard Ahmad say: there is no marriage except with a wali; if there is no wali, then the ruler.”",
+      "book": "Masa'il al-Imam Ahmad Riwayat Abi Dawud — tahqiq Rida",
+      "printed_volume": "1",
+      "printed_page": "162",
+      "digital_part": 1,
+      "digital_page_index": 162,
+      "url": "https://ketabonline.com/ar/books/24701/read?part=1&page=162",
+      "verified_on": "30 Nov 2026",
+      "context": "Masa'il of Imam Ahmad, narrated by Abu Dawud."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "slug": "what-is-the-share-of-daughters-in-inheritance",
+  "topic": "inheritance",
+  "question": "What is the share of daughters in inheritance?",
+  "keys": [
+   [
+    "daughter",
+    "inherit"
+   ],
+   [
+    "daughter",
+    "share"
+   ],
+   [
+    "بنت",
+    "ميراث"
+   ],
+   [
+    "بیٹی",
+    "میراث"
+   ]
+  ],
+  "summary": "The Hanafi and Shafi‘i sources state that a single daughter receives one half of the estate when she is the only one; the Hanafi text adds that two or more daughters share two thirds. The Maliki and Hanbali positions are not yet verified from quotations that state the share.",
+  "schools": {
+   "hanafi": {
+    "line": "A single daughter receives one half; two or more daughters receive two thirds.",
+    "verified": true,
+    "sources": [
+     {
+      "quote": "وَأَمَّا النِّسَاءُ فَالْأُولَى الْبِنْتُ وَلَهَا النِّصْفُ إذَا انْفَرَدَتْ وَلِلْبِنْتَيْنِ فَصَاعِدًا الثُّلُثَانِ،",
+      "translation": "“As for the women, the first is the daughter: she has one half when she is alone, and two or more daughters have two thirds,”",
+      "book": "Al-Fatawa al-Hindiyyah",
+      "printed_volume": "6",
+      "printed_page": "448",
+      "digital_part": 6,
+      "digital_page_index": 3174,
+      "url": "https://ketabonline.com/ar/books/2722/read?part=1&page=3174",
+      "verified_on": "30 Nov 2026"
+     }
+    ]
+   },
+   "maliki": {
+    "line": "Not yet verified — the Maliki source found is a chapter heading only.",
+    "verified": false,
+    "sources": []
+   },
+   "shafii": {
+    "line": "A single daughter receives one half when she is alone (citing the Qur'an).",
+    "verified": true,
+    "sources": [
+     {
+      "quote": "وأما البنت فلها النصف إذا انفردت لقوله تعالى:",
+      "translation": "“As for the daughter, she has one half when she is alone, because of the saying of Allah the Exalted:”",
+      "book": "Al-Muhadhdhab fi Fiqh al-Imam al-Shafi'i",
+      "printed_volume": "2",
+      "printed_page": "411",
+      "digital_part": 2,
+      "digital_page_index": 965,
+      "url": "https://ketabonline.com/ar/books/1062/read?part=1&page=965",
+      "verified_on": "30 Nov 2026"
+     }
+    ]
+   },
+   "hanbali": {
+    "line": "Not yet verified — the Hanbali sources found are headings only.",
+    "verified": false,
+    "sources": []
+   }
+  }
  }
 ]
