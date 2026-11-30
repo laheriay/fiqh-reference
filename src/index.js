@@ -3,6 +3,7 @@ import { createNet } from "./net.js";
 import { handleRpc, rpcError, VERSION, SERVER_INFO } from "./mcp.js";
 import { handleApi } from "./api.js";
 import { handleSummary, todayList, questionQueue, AiBudget } from "./summary.js";
+import { reviewApi, approvedList, approvedPage, approvedSitemap } from "./review.js";
 export { AiBudget };
 
 const MAX_BODY = 64 * 1024;
@@ -32,7 +33,7 @@ function rateLimited(ip, now = Date.now(), perMinute = RATE.perMinute) {
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Protocol-Version, Mcp-Session-Id",
+  "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Protocol-Version, Mcp-Session-Id, X-Review-Key",
 };
 const json = (body, status = 200, extra = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...CORS, ...extra } });
@@ -51,6 +52,22 @@ export default {
       if (env.SERVICE_DISABLED === "true") return json({ error: "service_paused", message: "Search is temporarily paused for maintenance." }, 503);
       const { status, body } = await handleApi(url, getNet(env));
       return json(body, status, status === 200 ? { "Cache-Control": "public, max-age=300" } : {});
+    }
+    if (url.pathname.startsWith("/api/review/")) {
+      if (rateLimited("rev:" + (request.headers.get("CF-Connecting-IP") || ""), Date.now(), 120)) return json({ error: "rate_limited" }, 429);
+      const { status, body } = await reviewApi(request, url, env);
+      return json(body, status, { "Cache-Control": "no-store" });
+    }
+    if (url.pathname === "/library/approved.json") {
+      return json(await approvedList(env), 200, { "Cache-Control": "public, max-age=300" });
+    }
+    if (url.pathname === "/library/sitemap.xml") {
+      return new Response(await approvedSitemap(env), { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
+    }
+    const qm = /^\/answers\/q\/([a-z0-9-]{3,70})$/.exec(url.pathname);
+    if (qm && request.method === "GET") {
+      const html = await approvedPage(qm[1], env);
+      if (html) return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" } });
     }
     if (url.pathname === "/library/questions.json") {
       // Public list of general-wording questions waiting to become verified library answers (no personal data).

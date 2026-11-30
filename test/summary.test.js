@@ -92,3 +92,31 @@ test("question queue: general-wording questions are kept permanently with a coun
   assert.equal(r.items[0].n, 2);
   assert.equal(r.items[0].summary, undefined, "only the question is kept, not the AI summary");
 });
+
+test("review: summaries wait for a reviewer; only approved ones become public pages", async () => {
+  const { reviewApi, approvedList, approvedPage, approvedSitemap } = await import("../src/review.js");
+  const { ns } = budgetNamespace();
+  const env = { AI: fakeAI(OUT), AI_BUDGET: ns, REVIEW_KEY: "correct-horse-battery" };
+  await handleSummary(url("is chess haram", E), env, net());
+  await handleSummary(url("my husband Ahmed said talaq", E), env, net());
+  const req = (path, key, body) => new Request("https://fiqhreference.org" + path, { method: body ? "POST" : "GET", headers: { "X-Review-Key": key, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+  // wrong or missing key
+  assert.equal((await reviewApi(req("/api/review/list", "wrong-password-xx"), new URL("https://x/api/review/list"), env)).status, 401);
+  assert.equal((await reviewApi(req("/api/review/list", "x"), new URL("https://x/api/review/list"), { ...env, REVIEW_KEY: "" })).status, 503);
+  // pending list has only the general-wording question
+  const list = await reviewApi(req("/api/review/list", env.REVIEW_KEY), new URL("https://x/api/review/list"), env);
+  assert.deepEqual(list.body.items.map((i) => i.q), ["is chess haram"]);
+  assert.equal((await approvedList(env)).items.length, 0, "nothing public before approval");
+  assert.equal(await approvedPage("is-chess-haram", env), null);
+  // approval needs a name; reviewer may edit
+  const k = list.body.items[0].k;
+  assert.equal((await reviewApi(req("/api/review/decide", env.REVIEW_KEY, { k, action: "approve" }), new URL("https://x/api/review/decide"), env)).status, 400);
+  const ok = await reviewApi(req("/api/review/decide", env.REVIEW_KEY, { k, action: "approve", reviewer: "Mufti Test", summary: "Edited summary <b>x</b>" }), new URL("https://x/api/review/decide"), env);
+  assert.equal(ok.body.status, "approved");
+  const pub = await approvedList(env);
+  assert.equal(pub.items[0].summary, "Edited summary <b>x</b>");
+  const html = await approvedPage("is-chess-haram", env);
+  assert.ok(html.includes("checked and approved by Mufti Test"));
+  assert.ok(html.includes("Edited summary &lt;b&gt;x&lt;/b&gt;"), "text is escaped");
+  assert.ok((await approvedSitemap(env)).includes("/answers/q/is-chess-haram"));
+});
