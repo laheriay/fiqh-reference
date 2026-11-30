@@ -105,11 +105,12 @@ test("review: summaries wait for a reviewer; only approved ones become public pa
   assert.equal((await reviewApi(req("/api/review/list", "x"), new URL("https://x/api/review/list"), { ...env, REVIEW_KEY: "" })).status, 503);
   // pending list has only the general-wording question
   const list = await reviewApi(req("/api/review/list", env.REVIEW_KEY), new URL("https://x/api/review/list"), env);
-  assert.deepEqual(list.body.items.map((i) => i.q), ["is chess haram"]);
+  assert.deepEqual(list.body.items.filter((i) => i.kind !== "library").map((i) => i.q), ["is chess haram"]);
+  assert.ok(list.body.items.some((i) => i.kind === "library"), "library drafts wait for review too");
   assert.equal((await approvedList(env)).items.length, 0, "nothing public before approval");
   assert.equal(await approvedPage("is-chess-haram", env), null);
   // approval needs a name; reviewer may edit
-  const k = list.body.items[0].k;
+  const k = list.body.items.find((i) => i.kind !== "library").k;
   assert.equal((await reviewApi(req("/api/review/decide", env.REVIEW_KEY, { k, action: "approve" }), new URL("https://x/api/review/decide"), env)).status, 400);
   const ok = await reviewApi(req("/api/review/decide", env.REVIEW_KEY, { k, action: "approve", reviewer: "Mufti Test", summary: "Edited summary <b>x</b>" }), new URL("https://x/api/review/decide"), env);
   assert.equal(ok.body.status, "approved");
@@ -136,4 +137,27 @@ test("translate: faithful AI translation of a passage, labelled, budget-capped",
   const capped = await handleTranslate(u, { AI: ai, AI_BUDGET: ns }, net());
   assert.equal(capped.status, 429);
   assert.equal((await handleTranslate(new URL("https://x/api/translate?madhhab=x&shard=1&entry=b1_r1"), { AI: ai, AI_BUDGET: ns }, net())).status, 400);
+});
+
+test("review: a library draft is approved online and published with its verified quotations", async () => {
+  const { reviewApi, approvedPage, approvedList } = await import("../src/review.js");
+  const { ns } = budgetNamespace();
+  const env = { AI_BUDGET: ns, REVIEW_KEY: "correct-horse-battery" };
+  const req = (path, body) => new Request("https://fiqhreference.org" + path, { method: body ? "POST" : "GET", headers: { "X-Review-Key": env.REVIEW_KEY, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+  const list = await reviewApi(req("/api/review/list"), new URL("https://x/api/review/list"), env);
+  const d = list.body.items.find((i) => i.slug === "can-men-wear-gold");
+  assert.ok(d && d.sources[0].quote, "draft carries its verified quotations");
+  assert.equal(await approvedPage("can-men-wear-gold", env), null);
+  const r = await reviewApi(req("/api/review/decide", { k: d.k, action: "approve", reviewer: "Mufti Test", summary: d.summary, schools: d.schools }), new URL("https://x/api/review/decide"), env);
+  assert.equal(r.body.status, "approved");
+  const html = await approvedPage("can-men-wear-gold", env);
+  assert.ok(html.includes("checked word for word against the original book page"));
+  assert.ok(html.includes("فَأَمَّا الذَّهَبُ فَمُحَرَّمٌ"), "verified Arabic quotation shown");
+  assert.ok(html.includes("approved by Mufti Test"));
+  const again = await reviewApi(req("/api/review/list"), new URL("https://x/api/review/list"), env);
+  assert.ok(!again.body.items.some((i) => i.slug === "can-men-wear-gold"), "no longer waiting");
+  const witr = list.body.items.find((i) => i.slug === "is-witr-wajib");
+  await reviewApi(req("/api/review/decide", { k: witr.k, action: "approve", reviewer: "Mufti Test", summary: witr.summary, schools: witr.schools }), new URL("https://x/api/review/decide"), env);
+  assert.ok((await approvedPage("is-witr-wajib", env)).includes("(not yet verified)"), "unverified madhhab stays marked");
+  assert.equal((await approvedList(env)).items.length, 2);
 });

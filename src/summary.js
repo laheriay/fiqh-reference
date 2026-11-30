@@ -54,6 +54,16 @@ export class AiBudget {
       }
       return Response.json({ ok: true });
     }
+    if (op === "review-seed") {
+      // Library drafts (bundled with the code) enter the store the first time a reviewer acts on them.
+      const k = String(entry.k || "");
+      if (!k.startsWith("lib:") || (await this.ctx.storage.get("rev:" + k))) return Response.json({ ok: true });
+      const idx = (await this.ctx.storage.get("revidx")) || [];
+      idx.push(k); await this.ctx.storage.put("revidx", idx);
+      await this.ctx.storage.put("rev:" + k, entry);
+      return Response.json({ ok: true });
+    }
+    if (op === "keys") return Response.json({ keys: (await this.ctx.storage.get("revidx")) || [] });
     if (op === "review-list" || op === "queue" || op === "approved") {
       const idx = (await this.ctx.storage.get("revidx")) || [];
       const items = [];
@@ -67,7 +77,10 @@ export class AiBudget {
       if (!it) return Response.json({ ok: false, error: "not_found" });
       if (entry.action === "approve") {
         Object.assign(it, { status: "approved", summary: String(entry.summary || it.summary).slice(0, 1200),
-          schools: Array.isArray(entry.schools) ? entry.schools.map((x) => ({ school: x.school, text: String(x.text || "").slice(0, 400) })).filter((x) => x.text) : it.schools,
+          schools: Array.isArray(entry.schools) ? entry.schools.map((x) => {
+            const prior = (it.schools || []).find((p) => p.school === x.school) || {};
+            return { school: x.school, text: String(x.text || "").slice(0, 400), ...(prior.verified !== undefined ? { verified: prior.verified } : {}) };
+          }).filter((x) => x.text) : it.schools,
           reviewer: String(entry.reviewer || "").slice(0, 80), reviewed_at: new Date().toISOString().slice(0, 10) });
       } else if (entry.action === "reject") { Object.assign(it, { status: "rejected", reviewer: String(entry.reviewer || "").slice(0, 80), reviewed_at: new Date().toISOString().slice(0, 10) }); }
       else if (entry.action === "reopen") { it.status = "pending"; }

@@ -18,7 +18,8 @@
 <li>Does each madhhab line say what the source actually says, with its conditions?</li>
 <li>Is it the relied-upon (mu‘tamad) position of the school, or a minority view? If unsure, reject or edit to say so.</li>
 <li>Is the summary free of anything not in the sources?</li>
-<li>If the passages found don't really answer the question, reject.</li></ul></details>
+<li>If the passages found don't really answer the question, reject.</li>
+<li>Library answers: is each quotation from that madhhab's own position (not a report of another school's view), and does the English translation say the same as the Arabic?</li></ul></details>
 <div id="login"><label for="key">Review password</label><input id="key" type="password" autocomplete="current-password">
 <label for="name">Your name (shown on approved answers)</label><input id="name" type="text" placeholder="e.g. Mufti A. Example">
 <div class="row"><button id="go" type="button">Open review list</button></div></div>
@@ -44,18 +45,29 @@
     if (!items.length) { list.appendChild(el("p", null, S.status === "pending" ? "Nothing is waiting for review." : "None yet.")); return; }
     items.forEach(function (it) {
       var box = el("div", { "class": "rv-item" });
+      box.appendChild(el("p", { "class": "meta" }, it.kind === "library" ? "Library answer — every line should match a verified quotation below" : "AI summary of a visitor's question"));
       box.appendChild(el("h3", { dir: "auto" }, it.q));
       box.appendChild(el("p", { "class": "meta" }, "Asked " + (it.n || 1) + " time(s) · first " + (it.first || "") + (it.reviewer ? " · " + it.status + " by " + it.reviewer + " on " + it.reviewed_at : "")));
       box.appendChild(el("label", null, "Summary"));
       var sum = el("textarea", { dir: "auto" }); sum.value = it.summary || ""; box.appendChild(sum);
       var inputs = [];
       (it.schools || []).forEach(function (s) {
-        box.appendChild(el("label", null, NAMES[s.school] || s.school));
+        box.appendChild(el("label", null, (NAMES[s.school] || s.school) + (s.verified === false ? " (not yet verified)" : "")));
         var i = el("input", { type: "text", dir: "auto" }); i.value = s.text || ""; box.appendChild(i);
         inputs.push({ school: s.school, input: i });
       });
       var srcs = el("ul", { "class": "src" });
       (it.sources || []).forEach(function (s) {
+        if (s.quote) {
+          var li2 = el("li"); li2.appendChild(el("strong", null, (NAMES[s.school] || s.school) + " — " + (s.book || "")));
+          li2.appendChild(el("p", { lang: "ar", dir: "rtl", style: "font-size:18px;margin:4px 0" }, s.quote));
+          li2.appendChild(el("p", null, "Translation (AI): " + (s.translation || "")));
+          if (s.context) li2.appendChild(el("p", { "class": "meta" }, "Context: " + s.context));
+          var ref = (s.printed_volume ? "printed vol. " + s.printed_volume + ", " : "") + (s.printed_page ? "p. " + s.printed_page : "") + " · digital part " + s.digital_part + ", page " + s.digital_page_index + " · checked " + (s.verified_on || "");
+          li2.appendChild(el("p", { "class": "meta" }, ref));
+          if (s.url && /^https:\/\/ketabonline\.com\//.test(s.url)) li2.appendChild(el("a", { href: s.url, target: "_blank", rel: "noopener" }, "open original page"));
+          srcs.appendChild(li2); return;
+        }
         var li = el("li"); li.appendChild(el("strong", null, (NAMES[s.school] || s.school) + ": ")); li.appendChild(document.createTextNode((s.book || "") + " — "));
         li.appendChild(el("span", { lang: "ar", dir: "rtl" }, s.label || ""));
         if (s.label_en) { li.appendChild(el("br")); li.appendChild(el("em", null, "English (AI): " + s.label_en)); }
