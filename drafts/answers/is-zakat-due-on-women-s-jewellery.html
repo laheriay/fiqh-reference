@@ -1,0 +1,81 @@
+<!doctype html><meta charset="utf-8"><style>:root{--teal:#0f3f39;--teal2:#123e39;--gold:#c9a45c;--ivory:#f7f2e7;--ink:#1d2523;--muted:#5b6663;--line:#e3dccd;--card:#fffdf8}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--ivory)}
+a{color:var(--teal2);text-underline-offset:3px}a:hover{color:#8a6a2b}
+header{background:var(--teal);color:var(--ivory)}
+.bar{max-width:1040px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ivory);text-decoration:none;margin-right:auto}
+.brand img{width:44px;height:44px;border-radius:10px}
+.brand b{display:block;font-size:18px;letter-spacing:.2px}.brand small{color:var(--gold);font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:4px 14px}nav a{color:#e9e2d0;text-decoration:none;font-size:15px;padding:4px 0;border-bottom:2px solid transparent}
+nav a[aria-current]{color:#fff;border-color:var(--gold)}
+main{max-width:860px;margin:auto;padding:36px 20px 56px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.2;margin:.2em 0 .4em;color:var(--teal)}
+h2{margin-top:1.8em;color:var(--teal);font-size:23px}h3{margin-bottom:.3em}
+.lead{font-size:19px;color:var(--muted)}
+.hero{background:linear-gradient(160deg,var(--teal) 0%,#174f47 100%);color:var(--ivory);border-radius:18px;padding:34px 28px;margin-bottom:28px}
+.hero h1{color:#fff}.hero .lead{color:#e6dfcd}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:10px;background:var(--gold);color:#1b1a14;text-decoration:none;font-weight:600}
+.btn.alt{background:transparent;color:var(--ivory);border:1px solid #c9a45c88}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin-top:0;color:var(--teal)}
+.notice{border-left:4px solid var(--gold);background:#fff8e8;padding:14px 18px;border-radius:8px;margin:22px 0}
+.ar{font-family:"Amiri","Scheherazade New","Noto Naskh Arabic","Geeza Pro",serif;font-size:22px;direction:rtl;text-align:right}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;background:#efe8d8;padding:2px 6px;border-radius:6px;word-break:break-all}
+table{border-collapse:collapse;width:100%;margin:12px 0;background:var(--card)}th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}th{background:#f1ead9}
+ol li,ul li{margin:.35em 0}
+form label{display:block;font-weight:600;margin-top:14px}
+input,select,textarea{width:100%;font:inherit;padding:10px;border:1px solid #cfc6b2;border-radius:8px;background:#fff}
+textarea{min-height:110px}button{margin-top:18px;font:inherit;font-weight:600;padding:11px 18px;border:0;border-radius:10px;background:var(--teal);color:#fff;cursor:pointer}
+.searchbox{display:grid;grid-template-columns:1fr auto;gap:10px;margin:16px 0 8px}
+.searchbox input{font-size:20px}
+.searchrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.searchrow select{width:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;cursor:pointer;font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;font-size:17px;color:var(--teal);margin:0}
+.school{margin-top:26px}.school h2{margin:0 0 4px}
+.cov{color:var(--muted);font-size:14px;margin-bottom:8px}
+.res{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.res .ar{font-size:20px;margin:0 0 6px}.res .meta{font-size:14px;color:var(--muted)}
+.res .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.res .acts a,.res .acts button{font-size:14px;margin:0;padding:7px 12px;border-radius:8px}
+.res .acts button{background:var(--teal);color:#fff}.res .acts a{border:1px solid var(--line);text-decoration:none}
+.passage{margin-top:12px;padding:12px 14px;background:#fbf7ee;border-radius:10px;line-height:2;white-space:pre-wrap}
+.status{margin:14px 0;color:var(--muted)}.err{color:#9b2c2c}
+.more{background:var(--gold);color:#1b1a14}
+.herosearch{margin:22px 0 6px;background:rgba(255,255,255,.07);border:1px solid #c9a45c55;border-radius:14px;padding:16px}
+.hs-label{display:block;color:#f3ecd9;font-weight:600;margin:0 0 10px}
+.hs-row{display:grid;grid-template-columns:1fr auto auto;gap:8px}
+.hs-row input{font-size:19px;border:0}.hs-row select{width:auto;border:0}
+.hs-row button{margin:0;background:var(--gold);color:#1b1a14}
+.hs-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.hs-chips a{color:#f3ecd9;border:1px solid #c9a45c88;border-radius:999px;padding:4px 12px;text-decoration:none;font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;font-size:16px}
+@media (max-width:560px){.hs-row{grid-template-columns:1fr 1fr}.hs-row input{grid-column:1/-1}}
+.interp{margin:6px 0 0;font-size:15px;color:var(--ink)}.chip:not([lang]){font-family:inherit;font-size:15px}.ar-term.ctx{opacity:.55}.brief{border-inline-start:3px solid var(--teal);padding:4px 10px;margin:6px 0;background:rgba(0,128,128,.04)}.brief-label{font-size:13px;color:var(--muted);margin:0}.testnote{background:#fff7e0;border-bottom:1px solid #e6cf8f;color:#5a4410;padding:8px 16px;font-size:14.5px;line-height:1.5;text-align:center}.testnote a{color:inherit}.today{margin:24px 0}.today ul{list-style:none;padding:0}.today .tq{border-bottom:1px solid #0001;padding:8px 0}.today .tq-q{font-weight:600}.today details summary{cursor:pointer;color:var(--muted);font-size:14px}.qlist{padding-left:18px}.qlist li{margin:6px 0}.crumbs{font-size:14px;color:var(--muted)}details.sources summary{cursor:pointer;font-weight:600;margin:10px 0}.tr{margin:6px 0 2px;padding:6px 10px;background:#f6f4ee;border-radius:8px}.tr-label{font-size:12.5px;color:var(--muted);margin:0}.tr-title{font-weight:600;margin:4px 0}.tr-text{margin:4px 0;line-height:1.6}.tr-btn{margin:6px 0;font:inherit;font-size:14px;padding:5px 12px;border-radius:8px;border:1px solid var(--teal);background:#fff;color:var(--teal)}.answer-box{border:1px solid var(--teal);border-radius:10px;padding:12px 14px;margin:12px 0;background:rgba(0,128,128,.05)}.answer-box h2{margin:0 0 6px;font-size:19px}.answer-box .ab-label{font-weight:700;margin:6px 0 2px}
+.ar-term{display:inline-block;unicode-bidi:isolate;font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;font-size:18px;color:var(--teal)}.hs-chips a.en{font-family:inherit;font-size:14px}
+@font-face{font-family:"Noto Nastaliq Urdu FR";src:url("/fonts/noto-nastaliq-urdu-arabic-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Nastaliq Urdu FR";src:url("/fonts/noto-nastaliq-urdu-arabic-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
+html[lang=ur] body{font-family:"Noto Nastaliq Urdu FR","Noto Nastaliq Urdu","Jameel Noori Nastaleeq",-apple-system,"Segoe UI",sans-serif;line-height:2.15;font-size:17px}
+html[lang=ur] h1,html[lang=ur] h2,html[lang=ur] h3{line-height:1.9}
+html[lang=ur] .brand b,html[lang=ur] .meta,html[lang=ur] code,html[lang=ur] .mono{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+html[lang=ur] .ar,html[lang=ur] .ar-term{line-height:2}
+[dir=rtl] .notice{border-left:0;border-right:4px solid var(--gold)}
+[dir=rtl] th,[dir=rtl] td{text-align:right}
+[dir=rtl] ol,[dir=rtl] ul{padding-right:1.4em;padding-left:0}
+.langsw{color:var(--ivory);border:1px solid #c9a45c99;border-radius:999px;padding:3px 12px;text-decoration:none;font-size:15px;line-height:1.6}
+.langsw:hover{color:#fff;border-color:var(--gold)}
+.langsw[lang=ur]{font-family:"Noto Nastaliq Urdu FR","Noto Nastaliq Urdu",serif;line-height:1.9}
+.langsw[lang=en]{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.chip[lang=ur],.hs-chips a[lang=ur]{font-family:"Noto Nastaliq Urdu FR","Noto Nastaliq Urdu",serif;font-weight:400;line-height:1.9}
+.translation-note{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .bar{justify-content:space-between}footer a{color:var(--muted)}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 16px}
+</style><title>DRAFT</title><main class="wrap"><p style="background:#fde68a;padding:8px;border-radius:8px"><b>DRAFT for approval — not published.</b></p><p class="crumbs"><a href="/answers">Answers</a> › Zakat</p>
+<h1>Is zakat due on women&#x27;s jewellery?</h1>
+<p class="notice">Summarised by AI from verified quotations — the sources are below. Research aid, not a fatwa; consult a qualified Mufti for personal rulings.</p>
+<section class="answer-box"><h2>Summary</h2><p>The schools differ. The Hanafi school holds that zakat is due on women&#x27;s gold and silver jewellery. The Maliki and Hanbali schools hold that no zakat is due on jewellery a woman wears (the Hanbali text adds: or lends). The Shafi‘i source reports two opinions from al-Shafi‘i, one of them that no zakat is due.</p><h2>Each madhhab</h2><ul><li><strong>Hanafi:</strong> Zakat is due on women&#x27;s gold and silver jewellery; gems and pearls are not included. <em>(verified)</em></li><li><strong>Maliki:</strong> No zakat is due on jewellery that women wear; Malik and his followers did not differ on this. <em>(verified)</em></li><li><strong>Shafi‘i:</strong> Two opinions are reported from al-Shafi‘i; on one of them no zakat is due, and a group of Companions are reported to have held that view. <em>(verified)</em></li><li><strong>Hanbali:</strong> No zakat is due on a woman&#x27;s jewellery that she wears or lends; this is the apparent position of the school. <em>(verified)</em></li></ul></section>
+<details class="sources" open><summary>Show sources</summary><h3>Hanafi</h3><p class="ar" lang="ar" dir="rtl">وَدَلِيلُ وُجُوبِ الزَّكَاةِ فِي الْحُلِيِّ أَحَادِيثُ فِي السُّنَنِ مِنْهَا «قَوْلُهُ - عَلَيْهِ الصَّلَاةُ وَالسَّلَامُ - لِعَائِشَةَ لَمَّا تَزَيَّنَتْ لَهُ بِالْفَتَخَاتِ أَتُؤَدِّينَ زَكَاتَهُنَّ قَالَتْ لَا قَالَ هُوَ حَسْبُك مِنْ النَّارِ» وَالْفَتَخَاتُ جَمْعُ فَتْخَةٍ،</p><p><strong>Translation (AI-generated):</strong> “The evidence that zakat is obligatory on jewellery is hadiths in the Sunan, among them his saying to Aishah, when she adorned herself with rings: ‘Do you pay their zakat?’ She said no. He said: ‘That is enough for you of the Fire.’ (Fatakhat is the plural of fatkhah…)”</p><p class="ref">Al-Bahr al-Ra&#x27;iq with Minhat al-Khaliq · printed vol. 2, p. 243 · digital part 2, page 646 · <a href="https://ketabonline.com/ar/books/1259/read?part=1&amp;page=646" rel="noopener" target="_blank">original page</a> · verified 30 Nov 2026</p><p class="ar" lang="ar" dir="rtl">وَالْمُرَادُ بِالْحُلِيِّ هُنَا مَا تَتَحَلَّى بِهِ الْمَرْأَةُ مِنْ ذَهَبٍ أَوْ فِضَّةٍ،</p><p><strong>Translation (AI-generated):</strong> “What is meant by jewellery here is what a woman adorns herself with of gold or silver,”</p><p><strong>Context:</strong> The same passage continues that gems and pearls are not included here.</p><p class="ref">Al-Bahr al-Ra&#x27;iq with Minhat al-Khaliq · printed vol. 2, p. 243 · digital part 2, page 646 · <a href="https://ketabonline.com/ar/books/1259/read?part=1&amp;page=646" rel="noopener" target="_blank">original page</a> · verified 30 Nov 2026</p><h3>Maliki</h3><p class="ar" lang="ar" dir="rtl">وَلَمْ يَخْتَلِفْ قَوْلُ مَالِكٍ وَأَصْحَابِهِ فِي أَنَّهُ لَا زَكَاةَ فِي الْحَلْيِ لِلنِّسَاءِ يَلْبَسْنَهُ</p><p><strong>Translation (AI-generated):</strong> “The view of Malik and his followers did not differ that there is no zakat on jewellery that women wear.”</p><p class="ref">Al-Istidhkar · printed vol. 3, p. 151 · digital part 3, page 1209 · <a href="https://ketabonline.com/ar/books/2225/read?part=1&amp;page=1209" rel="noopener" target="_blank">original page</a> · verified 30 Nov 2026</p><h3>Shafi‘i</h3><p class="ar" lang="ar" dir="rtl">وقد روى عن جماعة من الصحابة القول بنفي الزكاة على الحلي منهم:</p><p><strong>Translation (AI-generated):</strong> “The view that there is no zakat on jewellery has been reported from a group of the Companions, among them:”</p><p><strong>Context:</strong> The passage opens: no zakat on women&#x27;s jewellery on one of al-Shafi‘i&#x27;s two opinions; on the other it is due, which is the view of Abu Hanifah.</p><p class="ref">Al-Istilam fi al-Khilaf bayna al-Imam al-Shafi&#x27;i wa-Abi Hanifah · printed vol. 2, p. 101 · digital part 2, page 451 · <a href="https://ketabonline.com/ar/books/2391/read?part=1&amp;page=451" rel="noopener" target="_blank">original page</a> · verified 30 Nov 2026</p><h3>Hanbali</h3><p class="ar" lang="ar" dir="rtl">(وَلَيْسَ فِي حُلِيِّ الْمَرْأَةِ زَكَاةٌ إذَا كَانَ مِمَّا تَلْبَسُهُ أَوْ تُعِيرُهُ) هَذَا ظَاهِرُ الْمَذْهَبِ.</p><p><strong>Translation (AI-generated):</strong> “(There is no zakat on a woman&#x27;s jewellery if it is something she wears or lends) — this is the apparent position of the school.”</p><p><strong>Context:</strong> The passage also reports another narration from Ahmad that zakat is due.</p><p class="ref">Al-Mughni · printed vol. 3, p. 41 · digital part 3, page 999 · <a href="https://ketabonline.com/ar/books/6024/read?part=1&amp;page=999" rel="noopener" target="_blank">original page</a> · verified 30 Nov 2026</p></details>
+<p class="small">Found an error? <a href="/corrections">Report a correction</a>. Search further: <a href="/search?q=Is zakat due on women&#x27;s jewellery?">search this question</a>.</p></main>
