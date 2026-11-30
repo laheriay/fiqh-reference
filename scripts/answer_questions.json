@@ -1,0 +1,775 @@
+[
+ {
+  "slug": "does-touching-my-wife-break-wudu",
+  "topic": "taharah",
+  "question": "Does touching my wife break wudu?",
+  "arabic_query": "مس وضوء",
+  "concepts": [
+   [
+    "مس",
+    "لمس",
+    "ملامسة"
+   ],
+   [
+    "وضوء",
+    "ينقض",
+    "ينتقض",
+    "نقض",
+    "انتقاض"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "does-bleeding-break-wudu",
+  "topic": "taharah",
+  "question": "Does bleeding break wudu?",
+  "arabic_query": "دم وضوء",
+  "concepts": [
+   [
+    "دم"
+   ],
+   [
+    "وضوء",
+    "ينقض",
+    "ينتقض",
+    "نقض",
+    "خارج"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "does-sleeping-break-wudu",
+  "topic": "taharah",
+  "question": "Does sleeping break wudu?",
+  "arabic_query": "نوم",
+  "concepts": [
+   [
+    "نوم"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "does-touching-one-s-private-parts-break-wudu",
+  "topic": "taharah",
+  "question": "Does touching one's private parts break wudu?",
+  "arabic_query": "مس ذكر",
+  "concepts": [
+   [
+    "مس"
+   ],
+   [
+    "ذكر",
+    "فرج"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "can-i-wipe-over-my-socks-in-wudu",
+  "topic": "taharah",
+  "question": "Can I wipe over my socks in wudu?",
+  "arabic_query": "مسح خف",
+  "concepts": [
+   [
+    "مسح"
+   ],
+   [
+    "خف",
+    "خفين",
+    "جورب",
+    "جوربين"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "what-makes-ghusl-obligatory",
+  "topic": "taharah",
+  "question": "What makes ghusl obligatory?",
+  "arabic_query": "غسل يجب",
+  "concepts": [
+   [
+    "غسل"
+   ],
+   [
+    "يجب",
+    "موجب",
+    "موجبات",
+    "وجوب"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "can-i-touch-the-quran-without-wudu",
+  "topic": "taharah",
+  "question": "Can I touch the Quran without wudu?",
+  "arabic_query": "مس مصحف",
+  "concepts": [
+   [
+    "مس"
+   ],
+   [
+    "مصحف"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "when-is-tayammum-allowed",
+  "topic": "taharah",
+  "question": "When is tayammum allowed?",
+  "arabic_query": "تيمم",
+  "concepts": [
+   [
+    "تيمم"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "does-a-menstruating-woman-make-up-missed-prayers",
+  "topic": "taharah",
+  "question": "Does a menstruating woman make up missed prayers?",
+  "arabic_query": "حائض صلاة",
+  "concepts": [
+   [
+    "حائض",
+    "حيض"
+   ],
+   [
+    "صلاة",
+    "قضاء"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "can-a-menstruating-woman-enter-the-mosque",
+  "topic": "taharah",
+  "question": "Can a menstruating woman enter the mosque?",
+  "arabic_query": "حائض مسجد",
+  "concepts": [
+   [
+    "حائض",
+    "حيض"
+   ],
+   [
+    "مسجد"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "is-a-dog-impure",
+  "topic": "taharah",
+  "question": "Is a dog impure?",
+  "arabic_query": "كلب",
+  "concepts": [
+   [
+    "كلب"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "can-you-combine-prayers-when-travelling",
+  "topic": "salah",
+  "question": "Can you combine prayers when travelling?",
+  "arabic_query": "جمع صلاة",
+  "concepts": [
+   [
+    "جمع"
+   ],
+   [
+    "صلاة",
+    "صلاتين",
+    "سفر"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "what-is-the-distance-for-shortening-prayer",
+  "topic": "salah",
+  "question": "What is the distance for shortening prayer?",
+  "arabic_query": "قصر مسافة",
+  "concepts": [
+   [
+    "قصر"
+   ],
+   [
+    "مسافة",
+    "سفر"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "how-do-i-make-up-missed-prayers",
+  "topic": "salah",
+  "question": "How do I make up missed prayers?",
+  "arabic_query": "قضاء فوائت",
+  "concepts": [
+   [
+    "قضاء"
+   ],
+   [
+    "فوائت",
+    "صلاة",
+    "فائتة",
+    "فائت"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "when-is-sajdah-sahw-required",
+  "topic": "salah",
+  "question": "When is sajdah sahw required?",
+  "arabic_query": "سهو",
+  "concepts": [
+   [
+    "سهو"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "should-the-follower-recite-fatiha-behind-the-imam",
+  "topic": "salah",
+  "question": "Should the follower recite Fatiha behind the imam?",
+  "arabic_query": "فاتحة مأموم",
+  "concepts": [
+   [
+    "فاتحة"
+   ],
+   [
+    "مأموم",
+    "إمام",
+    "امام"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "should-hands-be-raised-before-and-after-ruku",
+  "topic": "salah",
+  "question": "Should hands be raised before and after ruku?",
+  "arabic_query": "رفع يدين",
+  "concepts": [
+   [
+    "رفع"
+   ],
+   [
+    "يدين",
+    "اليدين"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "can-a-woman-lead-the-prayer",
+  "topic": "salah",
+  "question": "Can a woman lead the prayer?",
+  "arabic_query": "إمامة مرأة",
+  "concepts": [
+   [
+    "إمامة",
+    "امامة"
+   ],
+   [
+    "مرأة",
+    "امرأة",
+    "نساء"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "what-are-the-conditions-of-jumuah-prayer",
+  "topic": "salah",
+  "question": "What are the conditions of Jumuah prayer?",
+  "arabic_query": "جمعة شروط",
+  "concepts": [
+   [
+    "جمعة"
+   ],
+   [
+    "شروط",
+    "شرط"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "is-witr-wajib",
+  "topic": "salah",
+  "question": "Is witr wajib?",
+  "arabic_query": "وتر واجب",
+  "concepts": [
+   [
+    "وتر"
+   ],
+   [
+    "واجب",
+    "وجوب",
+    "سنة"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "how-many-rakats-is-tarawih",
+  "topic": "salah",
+  "question": "How many rakats is tarawih?",
+  "arabic_query": "تراويح",
+  "concepts": [
+   [
+    "تراويح"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "how-do-you-pray-janazah",
+  "topic": "janazah",
+  "question": "How do you pray janazah?",
+  "arabic_query": "جنازة صلاة",
+  "concepts": [
+   [
+    "جنازة"
+   ],
+   [
+    "صلاة"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "can-women-visit-graves",
+  "topic": "janazah",
+  "question": "Can women visit graves?",
+  "arabic_query": "زيارة قبور",
+  "concepts": [
+   [
+    "زيارة"
+   ],
+   [
+    "قبور",
+    "قبر"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "what-breaks-the-fast",
+  "topic": "sawm",
+  "question": "What breaks the fast?",
+  "arabic_query": "مفسدات صوم",
+  "concepts": [
+   [
+    "مفسدات",
+    "يفطر",
+    "يفسد",
+    "مبطلات"
+   ],
+   [
+    "صوم",
+    "صائم"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "what-if-i-eat-forgetfully-while-fasting",
+  "topic": "sawm",
+  "question": "What if I eat forgetfully while fasting?",
+  "arabic_query": "ناسي",
+  "concepts": [
+   [
+    "ناسي",
+    "نسيان",
+    "ناسيا"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "does-an-injection-break-the-fast",
+  "topic": "sawm",
+  "question": "Does an injection break the fast?",
+  "arabic_query": "حقنة",
+  "concepts": [
+   [
+    "حقنة"
+   ]
+  ],
+  "contemporary": true
+ },
+ {
+  "slug": "can-a-traveller-skip-fasting",
+  "topic": "sawm",
+  "question": "Can a traveller skip fasting?",
+  "arabic_query": "مسافر صوم",
+  "concepts": [
+   [
+    "مسافر",
+    "سفر"
+   ],
+   [
+    "صوم",
+    "فطر",
+    "صيام"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "what-is-the-nisab-of-gold-for-zakat",
+  "topic": "zakat",
+  "question": "What is the nisab of gold for zakat?",
+  "arabic_query": "نصاب ذهب",
+  "concepts": [
+   [
+    "نصاب"
+   ],
+   [
+    "ذهب"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "is-zakat-due-on-women-s-jewellery",
+  "topic": "zakat",
+  "question": "Is zakat due on women's jewellery?",
+  "arabic_query": "حلي زكاة",
+  "concepts": [
+   [
+    "حلي"
+   ],
+   [
+    "زكاة"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "how-is-zakat-paid-on-business-stock",
+  "topic": "zakat",
+  "question": "How is zakat paid on business stock?",
+  "arabic_query": "زكاة تجارة",
+  "concepts": [
+   [
+    "زكاة"
+   ],
+   [
+    "تجارة",
+    "عروض"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "who-can-receive-zakat",
+  "topic": "zakat",
+  "question": "Who can receive zakat?",
+  "arabic_query": "مصارف زكاة",
+  "concepts": [
+   [
+    "مصارف",
+    "مستحق",
+    "أصناف",
+    "دفع"
+   ],
+   [
+    "زكاة"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "can-zakat-al-fitr-be-paid-in-money",
+  "topic": "zakat",
+  "question": "Can zakat al-fitr be paid in money?",
+  "arabic_query": "فطر قيمة",
+  "concepts": [
+   [
+    "فطر"
+   ],
+   [
+    "قيمة"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "is-qurbani-wajib",
+  "topic": "hajj",
+  "question": "Is qurbani wajib?",
+  "arabic_query": "أضحية",
+  "concepts": [
+   [
+    "أضحية",
+    "ضحية"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "can-a-woman-perform-hajj-without-a-mahram",
+  "topic": "hajj",
+  "question": "Can a woman perform hajj without a mahram?",
+  "arabic_query": "محرم مرأة",
+  "concepts": [
+   [
+    "محرم"
+   ],
+   [
+    "مرأة",
+    "امرأة"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "is-a-wali-required-for-marriage",
+  "topic": "nikah",
+  "question": "Is a wali required for marriage?",
+  "arabic_query": "ولي نكاح",
+  "concepts": [
+   [
+    "ولي"
+   ],
+   [
+    "نكاح"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "what-is-the-minimum-mahr",
+  "topic": "nikah",
+  "question": "What is the minimum mahr?",
+  "arabic_query": "مهر",
+  "concepts": [
+   [
+    "مهر",
+    "صداق"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "do-three-divorces-in-one-sitting-count-as-three",
+  "topic": "talaq",
+  "question": "Do three divorces in one sitting count as three?",
+  "arabic_query": "طلاق ثلاث",
+  "concepts": [
+   [
+    "طلاق"
+   ],
+   [
+    "ثلاث"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "how-long-is-the-iddah-of-a-widow",
+  "topic": "talaq",
+  "question": "How long is the iddah of a widow?",
+  "arabic_query": "عدة وفاة",
+  "concepts": [
+   [
+    "عدة"
+   ],
+   [
+    "وفاة",
+    "متوفى"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "what-is-the-ruling-of-khula",
+  "topic": "talaq",
+  "question": "What is the ruling of khula?",
+  "arabic_query": "خلع",
+  "concepts": [
+   [
+    "خلع"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "what-is-the-share-of-daughters-in-inheritance",
+  "topic": "inheritance",
+  "question": "What is the share of daughters in inheritance?",
+  "arabic_query": "بنت ميراث",
+  "concepts": [
+   [
+    "بنت",
+    "بنات"
+   ],
+   [
+    "ميراث",
+    "إرث",
+    "فرض",
+    "نصف"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "what-is-riba",
+  "topic": "business",
+  "question": "What is riba?",
+  "arabic_query": "ربا",
+  "concepts": [
+   [
+    "ربا"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "can-goods-be-sold-at-a-higher-price-on-credit",
+  "topic": "business",
+  "question": "Can goods be sold at a higher price on credit?",
+  "arabic_query": "نسيئة بيع",
+  "concepts": [
+   [
+    "نسيئة",
+    "أجل",
+    "مؤجل"
+   ],
+   [
+    "بيع",
+    "ثمن"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "can-i-eat-meat-slaughtered-by-christians",
+  "topic": "food",
+  "question": "Can I eat meat slaughtered by Christians?",
+  "arabic_query": "ذبيحة كتابي",
+  "concepts": [
+   [
+    "ذبيحة"
+   ],
+   [
+    "كتابي",
+    "كتاب"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "is-all-seafood-halal",
+  "topic": "food",
+  "question": "Is all seafood halal?",
+  "arabic_query": "سمك",
+  "concepts": [
+   [
+    "سمك",
+    "بحر"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "can-men-wear-gold",
+  "topic": "dress",
+  "question": "Can men wear gold?",
+  "arabic_query": "ذهب رجال",
+  "concepts": [
+   [
+    "ذهب"
+   ],
+   [
+    "رجال",
+    "رجل",
+    "ذكور"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "is-shaving-the-beard-haram",
+  "topic": "dress",
+  "question": "Is shaving the beard haram?",
+  "arabic_query": "لحية",
+  "concepts": [
+   [
+    "لحية"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "is-it-permissible-to-play-chess",
+  "topic": "recreation",
+  "question": "Is it permissible to play chess?",
+  "arabic_query": "شطرنج",
+  "concepts": [
+   [
+    "شطرنج"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "is-listening-to-music-haram",
+  "topic": "recreation",
+  "question": "Is listening to music haram?",
+  "arabic_query": "غناء",
+  "concepts": [
+   [
+    "غناء",
+    "معازف",
+    "ملاهي",
+    "سماع"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "can-i-greet-a-non-muslim-with-salam",
+  "topic": "conduct",
+  "question": "Can I greet a non-Muslim with salam?",
+  "arabic_query": "سلام كافر",
+  "concepts": [
+   [
+    "سلام"
+   ],
+   [
+    "كافر",
+    "ذمي",
+    "كفار",
+    "ذمة"
+   ]
+  ],
+  "contemporary": false
+ },
+ {
+  "slug": "is-smoking-haram",
+  "topic": "conduct",
+  "question": "Is smoking haram?",
+  "arabic_query": "دخان",
+  "concepts": [
+   [
+    "دخان",
+    "تدخين"
+   ]
+  ],
+  "contemporary": true
+ }
+]

@@ -1,0 +1,30 @@
+# Manual: builds verified source material for the /answers reading library.
+# Searches the public encyclopaedias and checks quotations against ketabonline.com pages.
+# Saves answers_candidates.json to the "answers-data" branch. Never deploys or changes main.
+name: Answer library sources
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Optional comma-separated slugs (blank = all in scripts/answer_questions.json)"
+        default: ""
+permissions:
+  contents: write
+concurrency: answers-data
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Build verified sources
+        run: node scripts/build_answer_candidates.mjs ${{ inputs.only && format('--only {0}', inputs.only) || '' }} --out /tmp/answers_candidates.json
+      - name: Save to answers-data branch
+        if: always()
+        run: |
+          mkdir -p /tmp/out && cp /tmp/answers_candidates.json /tmp/out/ 2>/dev/null || true
+          git config user.name "answers-data" && git config user.email "actions@users.noreply.github.com"
+          git checkout --orphan answers-data && git rm -rqf . && cp /tmp/out/* . 2>/dev/null; git add -A
+          git commit -qm "Answer library sources ${{ github.sha }}" && git push -f origin answers-data
