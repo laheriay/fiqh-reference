@@ -4,7 +4,7 @@
 
 import { TOOLS, callTool } from "./tools.js";
 
-export const VERSION = "0.3.0";
+export const VERSION = "0.4.0";
 export const SERVER_INFO = { name: "fiqh-reference-sa", title: "Fiqh Reference – South Africa", version: VERSION };
 const SUPPORTED_PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26"];
 

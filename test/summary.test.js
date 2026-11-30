@@ -1,0 +1,67 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { handleSummary, AiBudget, parseOutput, neuronsFor, DAILY_NEURON_LIMIT } from "../src/summary.js";
+import { createNet } from "../src/net.js";
+import { buildSources, stubFetch, CASES } from "./fixtures.js";
+
+const net = () => createNet({ fetchImpl: stubFetch(buildSources()), limits: { retryDelayMs: 1 } });
+
+// In-memory Durable Object stand-in.
+function budgetNamespace() {
+  const store = new Map();
+  const obj = new AiBudget({ storage: { get: async (k) => store.get(k), put: async (k, v) => store.set(k, v) } });
+  return { store, ns: { idFromName: () => "global", get: () => ({ fetch: (u, init) => obj.fetch(new Request(u, init)) }) } };
+}
+const fakeAI = (text, usage = { prompt_tokens: 3000, completion_tokens: 200 }) => {
+  const calls = [];
+  return { calls, run: async (model, input) => { calls.push({ model, input }); return { response: text, usage }; } };
+};
+const OUT = "Summary: The schools differ on whether touching breaks wudu.\nHanafi: does not break wudu.\nShafi‘i: breaks wudu without a barrier.";
+const url = (q, e) => new URL(`https://fiqhreference.org/api/summary?q=${encodeURIComponent(q)}&lang=en&e=${e}`);
+const E = `hanafi:1:${CASES.hanafi.entry},shafii:1:${CASES.shafii.entry}`;
+
+test("summary: writes from the found passages only, labels as AI, lists sources", async () => {
+  const { ns } = budgetNamespace();
+  const ai = fakeAI(OUT);
+  const r = await handleSummary(url("touching wife wudu", E), { AI: ai, AI_BUDGET: ns }, net());
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.match(r.body.summary, /differ/);
+  assert.equal(r.body.schools.find((s) => s.school === "hanafi").text, "does not break wudu.");
+  assert.match(r.body.label, /AI summary/);
+  assert.equal(r.body.sources.length, 2);
+  const prompt = ai.calls[0].input.messages.map((m) => m.content).join("\n");
+  assert.ok(prompt.includes("Use ONLY the passages provided"));
+  assert.ok(prompt.includes(CASES.hanafi.quote.slice(0, 10)), "passage text is sent");
+});
+
+test("summary: hard daily stop — no model call once the free budget is used", async () => {
+  const { ns, store } = budgetNamespace();
+  store.set("used:" + new Date().toISOString().slice(0, 10), DAILY_NEURON_LIMIT);
+  const ai = fakeAI(OUT);
+  const r = await handleSummary(url("touching wife wudu", E), { AI: ai, AI_BUDGET: ns }, net());
+  assert.equal(r.status, 429);
+  assert.equal(ai.calls.length, 0);
+});
+
+test("summary: without the budget counter the model is never called", async () => {
+  const ai = fakeAI(OUT);
+  const r = await handleSummary(url("touching wife wudu", E), { AI: ai }, net());
+  assert.equal(r.status, 429);
+  assert.equal(ai.calls.length, 0);
+});
+
+test("summary: usage is recorded in neurons; bad input rejected", async () => {
+  const { ns, store } = budgetNamespace();
+  await handleSummary(url("touching wife wudu", E), { AI: fakeAI(OUT), AI_BUDGET: ns }, net());
+  const used = store.get("used:" + new Date().toISOString().slice(0, 10));
+  assert.ok(Math.abs(used - neuronsFor(3000, 200)) < 0.001, String(used));
+  assert.ok(neuronsFor(6000, 300) < 50, "a typical summary stays far below the 10,000 daily allowance");
+  const bad = await handleSummary(url("x", "evil:1:b1_r1"), { AI: fakeAI(OUT), AI_BUDGET: ns }, net());
+  assert.equal(bad.status, 400);
+});
+
+test("summary: output parsing strips thinking and markdown", () => {
+  const p = parseOutput("<think>hidden</think>**Summary:** All agree.\nHanafi: yes", [{ school: "hanafi" }]);
+  assert.equal(p.summary, "All agree.");
+  assert.equal(p.schools[0].text, "yes");
+});

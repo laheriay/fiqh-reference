@@ -16,7 +16,22 @@ directory = "./public"
 binding = "ASSETS"
 not_found_handling = "404-page"
 
+# Website AI summaries (v0.4): Workers AI inside the free daily allowance only.
+# AiBudget enforces a hard daily stop below the free 10,000 neurons, so it is never billed.
+[ai]
+binding = "AI"
+
+[[durable_objects.bindings]]
+name = "AI_BUDGET"
+class_name = "AiBudget"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["AiBudget"]
+
 [vars]
+# AI summaries on the website: set to "false" to switch them off.
+AI_SUMMARY_ENABLED = "true"
 # Emergency shutdown: set to "true" and redeploy (or edit under Settings > Variables) to pause all tools.
 SERVICE_DISABLED = "false"
 
