@@ -17,6 +17,51 @@
     if (text != null) e.textContent = text;
     return e;
   }
+  // Approved answer library (/answers/index.json). Empty until the owner approves answers.
+  // Each item: { slug, title, keys: [["touch","wud"], ["مس","وضوء"]], summary, lines: [{ school, text, verified }] }
+  var LIB = null, abox = document.createElement("div");
+  abox.className = "answer-box"; abox.hidden = true;
+  if (ip && ip.parentNode) ip.parentNode.insertBefore(abox, ip);
+  function libLoad() {
+    if (LIB) return Promise.resolve(LIB);
+    return fetch("/answers/index.json").then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (d) { LIB = Array.isArray(d) ? d : []; return LIB; }).catch(function () { LIB = []; return LIB; });
+  }
+  function norm(x) { return String(x).toLowerCase().replace(/[\u064B-\u0652\u0670]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه"); }
+  function findAnswer(query) {
+    var nq = norm(query);
+    for (var i = 0; i < LIB.length; i++) {
+      var a = LIB[i];
+      if (!a || !/^[a-z0-9-]+$/.test(a.slug || "") || !Array.isArray(a.keys)) continue;
+      for (var j = 0; j < a.keys.length; j++) {
+        var ks = a.keys[j];
+        if (Array.isArray(ks) && ks.length && ks.every(function (k) { return nq.indexOf(norm(k)) >= 0; })) return a;
+      }
+    }
+    return null;
+  }
+  function showAnswer(query) {
+    abox.textContent = ""; abox.hidden = true;
+    libLoad().then(function () {
+      var a = findAnswer(query);
+      if (!a) return;
+      abox.appendChild(el("h2", null, a.title || ""));
+      abox.appendChild(el("p", { "class": "ab-label" }, T.summary || "Summary"));
+      abox.appendChild(el("p", null, a.summary || ""));
+      var ul = el("ul");
+      (a.lines || []).forEach(function (l) {
+        var li = el("li"); li.appendChild(el("strong", null, (NAMES[l.school] || l.school) + ": "));
+        li.appendChild(document.createTextNode(l.text + (l.verified ? "" : " (" + (T.notVerified || "not yet verified") + ")")));
+        ul.appendChild(li);
+      });
+      abox.appendChild(ul);
+      var link = el("a", { href: "/answers/" + a.slug }, T.fullAnswer || "Full answer with sources");
+      abox.appendChild(link);
+      abox.appendChild(el("p", { "class": "small" }, T.aiNote || "Summarised by AI from verified quotations. Not a fatwa."));
+      abox.hidden = false;
+    });
+  }
+
   function fmt(s, v) { return String(s).replace(/\{(\w+)\}/g, function (_, k) { return v[k] != null ? v[k] : ""; }); }
   function safeUrl(u) { return typeof u === "string" && u.indexOf("https://ketabonline.com/") === 0 ? u : null; }
 
@@ -41,6 +86,30 @@
       .catch(function () { btn.disabled = false; btn.textContent = T.showPassage; box.textContent = T.networkError; box.hidden = false; });
   }
 
+  // Brief answer without clicking: the top result in each madhhab shows the opening of its passage.
+  function excerpt(t, n) {
+    t = String(t || "").replace(/\s+/g, " ").trim();
+    if (t.length <= n) return t;
+    var cut = t.lastIndexOf(" ", n);
+    return t.slice(0, cut > n * 0.6 ? cut : n) + " …";
+  }
+  function autoBrief(card, box, btn, school, shard, entry) {
+    var brief = el("div", { "class": "brief" });
+    brief.appendChild(el("p", { "class": "brief-label" }, T.briefLabel || "From the book:"));
+    var txt = el("p", { "class": "ar", lang: "ar", dir: "rtl" }, T.loading || "…");
+    brief.appendChild(txt);
+    card.insertBefore(brief, card.querySelector(".acts"));
+    fetch("/api/passage?madhhab=" + encodeURIComponent(school) + "&shard=" + encodeURIComponent(shard) + "&entry=" + encodeURIComponent(entry))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d.error || !d.arabic) { brief.remove(); return; }
+        txt.textContent = excerpt(d.arabic, 420);
+        box.textContent = d.arabic; box.setAttribute("lang", "ar"); box.setAttribute("dir", "rtl");
+        box.className = "passage ar"; box.dataset.loaded = "1"; btn.textContent = T.showPassage;
+      })
+      .catch(function () { brief.remove(); });
+  }
+
   function interpret(data) {
     ip.textContent = "";
     var first = null;
@@ -50,10 +119,15 @@
     });
     if (!first) return;
     ip.appendChild(el("span", null, T.translatedTo + " "));
+    var ctx = (first.ranking_only_terms || []).map(function (g) { return g.join("|"); });
     (first.searched_for_arabic || []).forEach(function (g, i) {
       if (i) ip.appendChild(el("span", null, " + "));
-      ip.appendChild(el("span", { "class": "ar-term", lang: "ar", dir: "rtl" }, g.slice(0, 3).join(" / ")));
+      var isCtx = ctx.indexOf(g.join("|")) >= 0;
+      ip.appendChild(el("span", { "class": isCtx ? "ar-term ctx" : "ar-term", lang: "ar", dir: "rtl", title: isCtx ? (T.ctxTitle || "") : "" }, g.slice(0, 3).join(" / ")));
     });
+    if (ctx.length && T.ctxNote) ip.appendChild(el("div", { "class": "cov" }, T.ctxNote));
+    var fx = first.english_spelling_corrected || [];
+    if (fx.length && T.corrected) ip.appendChild(el("div", { "class": "cov" }, fmt(T.corrected, { words: fx.map(function (f) { return f.typed + " → " + f.read_as; }).join(", ") })));
     var nr = first.terms_not_recognised || first.english_terms_not_recognised || [];
     if (nr.length) ip.appendChild(el("div", { "class": "cov" }, fmt(T.notRecognised, { words: nr.join("، ") })));
     if (first.words_ignored_to_find_matches && first.words_ignored_to_find_matches.length)
@@ -94,7 +168,10 @@
         acts.appendChild(btn);
         var u = safeUrl(x.url);
         if (u) acts.appendChild(el("a", { href: u, target: "_blank", rel: "noopener" }, T.openPage));
-        card.appendChild(acts); card.appendChild(box); sec.appendChild(card);
+        card.appendChild(acts); card.appendChild(box);
+        var firstInSchool = !sec.querySelector(".res");
+        sec.appendChild(card);
+        if (firstInSchool) autoBrief(card, box, btn, s, x.shard, x.entry_id);
       });
     });
     mw.style.display = canMore ? "block" : "none";
@@ -104,6 +181,7 @@
   function run(fresh) {
     if (fresh) { state.q = q.value.trim(); state.m = m.value; state.start = 1; }
     if (!state.q) { st.textContent = T.typeFirst; return; }
+    if (fresh) showAnswer(state.q);
     st.textContent = T.searching; st.className = "status"; more.disabled = true;
     var url = "/api/search?q=" + encodeURIComponent(state.q) + "&madhhab=" + state.m + "&start=" + state.start + "&count=" + state.count;
     fetch(url).then(function (r) { return r.json(); }).then(function (d) {

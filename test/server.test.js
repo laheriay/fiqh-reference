@@ -148,6 +148,24 @@ test("verify rejects when reader canonical page differs (wrong page)", async () 
   assert.match(v.structuredContent.message, /different book, digital part or page/);
 });
 
+test("verify accepts the reader moving a link to the volume that holds the page (same book, same page)", async () => {
+  const c = CASES.maliki;
+  const map = buildSources({ [ketabUrl(c)]: ketabPage(c, { canonicalPart: 2, canonicalExtra: "&index=3940892/3940894" }) });
+  const v = await call(fresh(map).net, "verify_quotation", { madhhab: "maliki", shard: 1, entry_id: c.entry, quote: c.quote });
+  assert.equal(v.structuredContent.verified, true, JSON.stringify(v.structuredContent));
+  assert.equal(v.structuredContent.digital_part, 2);
+  assert.deepEqual(v.structuredContent.link_part_corrected, { listed: 1, reader: 2 });
+  assert.equal(v.structuredContent.printed_page, c.printed);
+  // a different page, even in another part, is still rejected
+  const map2 = buildSources({ [ketabUrl(c)]: ketabPage(c, { canonicalPart: 2, canonicalPage: 191 }) });
+  const v2 = await call(fresh(map2).net, "verify_quotation", { madhhab: "maliki", shard: 1, entry_id: c.entry, quote: c.quote });
+  assert.equal(v2.isError, true);
+  // a different book is still rejected
+  const map3 = buildSources({ [ketabUrl(c)]: ketabPage({ ...c, book: "9999" }, {}).replace(/books\/9999/g, "books/9999") });
+  const v3 = await call(fresh(map3).net, "verify_quotation", { madhhab: "maliki", shard: 1, entry_id: c.entry, quote: c.quote });
+  assert.equal(v3.isError, true);
+});
+
 test("verify rejects when the page text differs from the encyclopaedia", async () => {
   const c = CASES.hanbali;
   const map = buildSources({ [ketabUrl(c)]: ketabPage(c, { paragraphText: PRE + c.quote.replace("لشهوة", "بشهوة") + POST }) });

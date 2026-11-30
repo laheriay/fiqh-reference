@@ -21,7 +21,7 @@ export const POST = " وهذا هو المعتمد في المذهب.";
 
 export const ketabUrl = (c, page = c.page) => `https://ketabonline.com/ar/books/${c.book}/read?part=${c.part}&page=${page}`;
 
-export function ketabPage(c, { canonicalPage = c.page, paragraphText = PRE + c.quote + POST, printed = c.printed, extraDuplicate = false } = {}) {
+export function ketabPage(c, { canonicalPage = c.page, canonicalPart = c.part, canonicalExtra = "", paragraphText = PRE + c.quote + POST, printed = c.printed, extraDuplicate = false } = {}) {
   const id = `p-${c.book}-${c.page}-3`;
   const marker = (pid, num) => `<a class="g-copy btn" data-id="${pid}" href="#${pid}" data-book-id="${c.book}" data-page-id="${c.page}" data-part-name="${c.vol}" data-number="${num}">نسخ</a>`;
   let content = `<p class="g-paragraph" id="p-${c.book}-${c.page}-1">مقدمة الباب<br>سطر ثان${marker(`p-${c.book}-${c.page}-1`, printed)}</p>` +
@@ -30,7 +30,7 @@ export function ketabPage(c, { canonicalPage = c.page, paragraphText = PRE + c.q
     const id2 = `p-${c.book}-${c.page}-4`;
     content += `<p class="g-paragraph" id="${id2}">${paragraphText}${marker(id2, String(Number(printed) + 1))}</p>`;
   }
-  const canonical = ketabUrl(c, canonicalPage).replace("&", "&amp;");
+  const canonical = `https://ketabonline.com/ar/books/${c.book}/read?part=${canonicalPart}&page=${canonicalPage}${canonicalExtra}`.replace(/&/g, "&amp;");
   return `<!doctype html><html><head><meta charset="utf-8"><link rel="canonical" href="${canonical}"><title>${c.title}</title></head>` +
     `<body><div id="app"></div><script>window.__NUXT__={state:{reader:{pageInView:{id:${c.page},number:${printed},content:${JSON.stringify(content)}}}}}</script></body></html>`;
 }
