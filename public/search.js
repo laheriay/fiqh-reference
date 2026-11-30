@@ -120,6 +120,13 @@
     document.getElementById("chips").appendChild(b);
   });
 
+  function addTrButton(box, school, shard, entry) {
+    var holder = el("div", { "class": "tr-hold", dir: LANG === "ur" ? "rtl" : "ltr", lang: LANG });
+    var b = el("button", { type: "button", "class": "tr-btn" }, T.trButton || "Translate to English");
+    b.onclick = function () { b.disabled = true; translateInto(holder, school, shard, entry, "full", function (ok) { if (ok) b.remove(); else b.disabled = false; }); };
+    holder.appendChild(b);
+    box.parentNode.insertBefore(holder, box.nextSibling);
+  }
   function showPassage(btn, box, school, shard, entry) {
     if (box.dataset.loaded) { box.hidden = !box.hidden; btn.textContent = box.hidden ? T.showPassage : T.hidePassage; return; }
     btn.disabled = true; btn.textContent = T.loading;
@@ -128,10 +135,32 @@
       .then(function (d) {
         btn.disabled = false;
         if (d.error) { box.textContent = d.message || T.passageError; box.className = "passage err"; }
-        else { box.textContent = d.arabic; box.setAttribute("lang", "ar"); box.setAttribute("dir", "rtl"); box.className = "passage ar"; box.dataset.loaded = "1"; }
+        else { box.textContent = d.arabic; box.setAttribute("lang", "ar"); box.setAttribute("dir", "rtl"); box.className = "passage ar"; box.dataset.loaded = "1"; addTrButton(box, school, shard, entry); }
         box.hidden = false; btn.textContent = T.hidePassage;
       })
       .catch(function () { btn.disabled = false; btn.textContent = T.showPassage; box.textContent = T.networkError; box.hidden = false; });
+  }
+
+  // AI translation under Arabic proof (free daily allowance; cached 30 days).
+  var LANG = document.documentElement.lang === "ur" ? "ur" : "en";
+  function translateInto(target, school, shard, entry, mode, onDone) {
+    var wrap = el("div", { "class": "tr" });
+    var lab = el("p", { "class": "tr-label" }, T.trLoading || "Translating…");
+    wrap.appendChild(lab); target.appendChild(wrap);
+    fetch("/api/translate?madhhab=" + encodeURIComponent(school) + "&shard=" + encodeURIComponent(shard) + "&entry=" + encodeURIComponent(entry) + "&mode=" + mode + "&lang=" + LANG)
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (x) {
+        if (!x.ok || !x.d.translation) {
+          if (x.d && x.d.error === "daily_limit") lab.textContent = T.trLimit || "Today's free translations are used up — the Arabic is shown above.";
+          else wrap.remove();
+          if (onDone) onDone(false); return;
+        }
+        lab.textContent = x.d.label;
+        if (x.d.title) wrap.appendChild(el("p", { "class": "tr-title", dir: "auto" }, x.d.title));
+        wrap.appendChild(el("p", { "class": "tr-text", dir: "auto" }, x.d.translation + (x.d.partial ? " …" : "")));
+        if (onDone) onDone(true);
+      })
+      .catch(function () { wrap.remove(); if (onDone) onDone(false); });
   }
 
   // Brief answer without clicking: the top result in each madhhab shows the opening of its passage.
@@ -152,8 +181,9 @@
       .then(function (d) {
         if (d.error || !d.arabic) { brief.remove(); return; }
         txt.textContent = excerpt(d.arabic, 420);
+        translateInto(brief, school, shard, entry, "brief");
         box.textContent = d.arabic; box.setAttribute("lang", "ar"); box.setAttribute("dir", "rtl");
-        box.className = "passage ar"; box.dataset.loaded = "1"; btn.textContent = T.showPassage;
+        box.className = "passage ar"; box.dataset.loaded = "1"; btn.textContent = T.showPassage; addTrButton(box, school, shard, entry);
       })
       .catch(function () { brief.remove(); });
   }

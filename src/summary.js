@@ -124,7 +124,7 @@ async function logToday(env, q, lang, out) {
   try {
     await budget(env, "review-add", 0, { q: q.replace(/\s+/g, " ").slice(0, 80), lang, at: new Date().toISOString().slice(0, 10),
       summary: out.summary.slice(0, 700), schools: out.schools.filter((s) => s.text).map((s) => ({ school: s.school, text: s.text.slice(0, 400) })),
-      sources: (out.sources || []).map((x) => ({ school: x.school, book: x.book, label: x.label, url: x.url })) });
+      sources: (out.sources || []).map((x) => ({ school: x.school, book: x.book, label: x.label, label_en: x.label_en || "", url: x.url })) });
     await budget(env, "log", 0, { q: q.replace(/\s+/g, " ").slice(0, 80), lang, summary: out.summary.slice(0, 400),
       schools: out.schools.filter((s) => s.text).map((s) => ({ school: s.school, text: s.text.slice(0, 200) })), at: new Date().toISOString() });
   } catch { /* the list is optional */ }
@@ -151,6 +151,7 @@ export function buildPrompt(question, lang, items) {
     "Output exactly this format, plain text, no markdown:",
     "Summary: <2-3 short sentences: where the schools agree, where they differ, key condition>",
     ...items.map((i) => `${SCHOOL_NAMES[i.school]}: <one short line>`),
+    ...items.map((i) => `Source ${SCHOOL_NAMES[i.school]}: <faithful ${language} translation of that madhhab's index question>`),
   ].join("\n");
   const user = `Question: ${question}\n\n` + items.map((i) =>
     `[${SCHOOL_NAMES[i.school]}] Book: ${i.book}. Index question: ${i.label}\n${i.text}`).join("\n\n");
@@ -166,7 +167,12 @@ export function parseOutput(text, items) {
     const l = lines.find((x) => x.toLowerCase().startsWith(SCHOOL_NAMES[i.school].toLowerCase()) || x.toLowerCase().startsWith(i.school));
     return { school: i.school, text: l ? l.replace(/^[^:：]+[:：]\s*/, "").slice(0, 400) : "" };
   });
-  return { summary: summary.slice(0, 700), schools };
+  const labels = {};
+  for (const i of items) {
+    const l = lines.find((x) => x.toLowerCase().startsWith(("source " + SCHOOL_NAMES[i.school]).toLowerCase()) || x.toLowerCase().startsWith("source " + i.school));
+    if (l) labels[i.school] = l.replace(/^[^:：]+[:：]\s*/, "").slice(0, 300);
+  }
+  return { summary: summary.slice(0, 700), schools, labels };
 }
 
 const usageOf = (res) => {
@@ -218,12 +224,52 @@ export async function handleSummary(url, env, net, cache = null, debug = false) 
 
   const out = parseOutput(textOf(res), items);
   if (!out.summary) return { status: 502, body: { error: "ai_failed", ...(debug ? { debug: { stage: "parse", keys: Object.keys(res || {}), raw: JSON.stringify(res).slice(0, 1200) } } : {}) } };
+  const { labels: _l, ...outPublic } = out;
   const body = {
-    ...out, label: "AI summary — check the sources below",
-    sources: items.map((i) => ({ school: i.school, book: i.book, label: i.label, url: i.url, entry_id: i.entry, shard: i.shard })),
+    ...outPublic, label: "AI summary — check the sources below",
+    sources: items.map((i) => ({ school: i.school, book: i.book, label: i.label, label_en: (out.labels || {})[i.school] || "", url: i.url, entry_id: i.entry, shard: i.shard })),
     model: MODEL, generated: new Date().toISOString(),
   };
   if (cache) await cache.put(key, new Response(JSON.stringify(body), { headers: { "Cache-Control": "public, max-age=86400" } }));
   await logToday(env, q, lang, body);
+  return { status: 200, body };
+}
+
+// GET /api/translate?madhhab=&shard=&entry=&mode=brief|full&lang=en|ur
+// Faithful AI translation of a passage (or its opening), cached 30 days, inside the same free daily budget.
+export async function handleTranslate(url, env, net, cache = null) {
+  const school = url.searchParams.get("madhhab"), shard = Number(url.searchParams.get("shard")), entry = url.searchParams.get("entry") || "";
+  const mode = url.searchParams.get("mode") === "full" ? "full" : "brief";
+  const lang = url.searchParams.get("lang") === "ur" ? "ur" : "en";
+  if (!SCHOOLS.includes(school) || !Number.isInteger(shard) || shard < 1 || shard > 500 || !ENTRY.test(entry)) return { status: 400, body: { error: "invalid_input" } };
+  if (!env.AI) return { status: 503, body: { error: "unavailable" } };
+  const key = cache ? new Request(`https://fiqhreference.org/__translate/${lang}/${mode}/${school}/${shard}/${entry}`) : null;
+  if (cache) { const hit = await cache.match(key); if (hit) return { status: 200, body: { ...(await hit.json()), cached: true } }; }
+  let p;
+  try { p = await passage(net, school, shard, entry); } catch { return { status: 502, body: { error: "no_passage" } }; }
+  const full = String(p.arabic).replace(/\s+/g, " ").trim();
+  const limit = mode === "full" ? 2000 : 600;
+  let text = full.slice(0, limit);
+  if (full.length > limit) { const cut = text.lastIndexOf(" "); if (cut > limit * 0.6) text = text.slice(0, cut); }
+  const r = await budget(env, "reserve", mode === "full" ? 120 : 50);
+  if (!r.ok) return { status: 429, body: { error: "daily_limit", message: "Today's free AI translations are used up." } };
+  const language = lang === "ur" ? "Urdu" : "English";
+  const system = [`Translate classical Arabic fiqh text into clear ${language}.`, "Translate faithfully and completely. Do not summarise, explain, add, or omit.",
+    "Keep technical terms in brackets after the translation where helpful, e.g. wudu (ablution). Mark Quran verses and hadith with quotation marks.",
+    "Output plain text only: first line 'Title: <translation of the index question>', then the translation."].join("\n");
+  const user = `Index question: ${p.label}\n\nText:\n${text}`;
+  let res;
+  try {
+    res = await env.AI.run(MODEL, { messages: [{ role: "system", content: system }, { role: "user", content: user }],
+      max_completion_tokens: mode === "full" ? 1500 : 600, temperature: 0.1, chat_template_kwargs: { enable_thinking: false } });
+  } catch { await budget(env, "adjust", mode === "full" ? -120 : -50); return { status: 502, body: { error: "ai_failed" } }; }
+  const u = usageOf(res);
+  await budget(env, "adjust", (u ? neuronsFor(u.in, u.out) : 0) - (mode === "full" ? 120 : 50) + (u ? 0 : (mode === "full" ? 120 : 50)));
+  const raw = String(textOf(res)).replace(/<think>[\s\S]*?<\/think>/g, "").replace(/[*#`]/g, "").trim();
+  if (!raw) return { status: 502, body: { error: "ai_failed" } };
+  const m = /^title\s*[:：]\s*(.*)$/im.exec(raw);
+  const body = { title: m ? m[1].trim().slice(0, 300) : "", translation: raw.replace(/^title\s*[:：].*$/im, "").trim().slice(0, 6000),
+    partial: full.length > text.length, mode, lang, label: lang === "ur" ? "اردو ترجمہ (AI) — اصل عربی متن ہے" : "English translation (AI) — the Arabic is the original" };
+  if (cache) await cache.put(key, new Response(JSON.stringify(body), { headers: { "Cache-Control": "public, max-age=2592000" } }));
   return { status: 200, body };
 }

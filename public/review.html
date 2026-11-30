@@ -58,6 +58,7 @@
       (it.sources || []).forEach(function (s) {
         var li = el("li"); li.appendChild(el("strong", null, (NAMES[s.school] || s.school) + ": ")); li.appendChild(document.createTextNode((s.book || "") + " — "));
         li.appendChild(el("span", { lang: "ar", dir: "rtl" }, s.label || ""));
+        if (s.label_en) { li.appendChild(el("br")); li.appendChild(el("em", null, "English (AI): " + s.label_en)); }
         if (s.url && /^https:\/\/ketabonline\.com\//.test(s.url)) { li.appendChild(document.createTextNode(" · ")); var a = el("a", { href: s.url, target: "_blank", rel: "noopener" }, "open page"); li.appendChild(a); }
         var q = el("a", { href: "/search?q=" + encodeURIComponent(it.q), target: "_blank" }, " · full passages");
         li.appendChild(q); srcs.appendChild(li);

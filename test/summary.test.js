@@ -120,3 +120,20 @@ test("review: summaries wait for a reviewer; only approved ones become public pa
   assert.ok(html.includes("Edited summary &lt;b&gt;x&lt;/b&gt;"), "text is escaped");
   assert.ok((await approvedSitemap(env)).includes("/answers/q/is-chess-haram"));
 });
+
+test("translate: faithful AI translation of a passage, labelled, budget-capped", async () => {
+  const { handleTranslate } = await import("../src/summary.js");
+  const { ns, store } = budgetNamespace();
+  const ai = fakeAI("Title: Does touching a woman break wudu?\nHe said: it does not break it.", { prompt_tokens: 400, completion_tokens: 150 });
+  const u = new URL(`https://fiqhreference.org/api/translate?madhhab=hanafi&shard=1&entry=${CASES.hanafi.entry}&mode=brief&lang=en`);
+  const r = await handleTranslate(u, { AI: ai, AI_BUDGET: ns }, net());
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.equal(r.body.title, "Does touching a woman break wudu?");
+  assert.equal(r.body.translation, "He said: it does not break it.");
+  assert.match(r.body.label, /AI\) — the Arabic is the original/);
+  assert.ok(ai.calls[0].input.messages[1].content.includes(CASES.hanafi.quote.slice(0, 10)));
+  store.set("used:" + new Date().toISOString().slice(0, 10), DAILY_NEURON_LIMIT);
+  const capped = await handleTranslate(u, { AI: ai, AI_BUDGET: ns }, net());
+  assert.equal(capped.status, 429);
+  assert.equal((await handleTranslate(new URL("https://x/api/translate?madhhab=x&shard=1&entry=b1_r1"), { AI: ai, AI_BUDGET: ns }, net())).status, 400);
+});
