@@ -123,7 +123,7 @@ const usageOf = (res) => {
 const textOf = (res) => (res && (res.response ?? res.choices?.[0]?.message?.content ?? res.output_text)) || "";
 
 // GET /api/summary?q=…&lang=en|ur&e=hanafi:3:b1259_r251,shafii:1:b2766_r313
-export async function handleSummary(url, env, net, cache = null) {
+export async function handleSummary(url, env, net, cache = null, debug = false) {
   const q = (url.searchParams.get("q") || "").trim().slice(0, 200);
   const lang = url.searchParams.get("lang") === "ur" ? "ur" : "en";
   const entries = parseEntries(url.searchParams.get("e"));
@@ -153,16 +153,16 @@ export async function handleSummary(url, env, net, cache = null) {
   let res;
   try {
     res = await env.AI.run(MODEL, { messages: [{ role: "system", content: system }, { role: "user", content: user }], max_tokens: 400, temperature: 0.2 });
-  } catch {
+  } catch (err) {
     await budget(env, "adjust", -RESERVE);
-    return { status: 502, body: { error: "ai_failed" } };
+    return { status: 502, body: { error: "ai_failed", ...(debug ? { debug: { stage: "run", message: String(err && err.message || err).slice(0, 400) } } : {}) } };
   }
   const u = usageOf(res);
   const actual = u ? neuronsFor(u.in, u.out) : RESERVE;
   await budget(env, "adjust", actual - RESERVE);
 
   const out = parseOutput(textOf(res), items);
-  if (!out.summary) return { status: 502, body: { error: "ai_failed" } };
+  if (!out.summary) return { status: 502, body: { error: "ai_failed", ...(debug ? { debug: { stage: "parse", keys: Object.keys(res || {}), raw: JSON.stringify(res).slice(0, 1200) } } : {}) } };
   const body = {
     ...out, label: "AI summary — check the sources below",
     sources: items.map((i) => ({ school: i.school, book: i.book, label: i.label, url: i.url, entry_id: i.entry, shard: i.shard })),
