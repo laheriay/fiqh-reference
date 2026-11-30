@@ -73,12 +73,13 @@ const WORD_FOLD = { "ؤ": "ء", "ئ": "ء", "ة": "ه" };
 const wordKey = (w) => searchKey(w).replace(/[ؤئة]/g, (c) => WORD_FOLD[c]);
 
 // Urdu glossary and stopword lookups, normalised once at load time.
-const URDU_MAP = new Map(), URDU_PHRASES = new Map();
-for (const [keys, arabic] of URDU_GLOSSARY) {
+const URDU_MAP = new Map(), URDU_PHRASES = new Map(), URDU_CONTEXT = new Set();
+for (const [keys, arabic, flags] of URDU_GLOSSARY) {
   for (const k of keys) {
     const nk = k.split(/\s+/).map(wordKey).join(" ");
     const target = nk.includes(" ") ? URDU_PHRASES : URDU_MAP;
     target.set(nk, [...new Set([...(target.get(nk) || []), ...arabic])]);
+    if (flags && flags.context) URDU_CONTEXT.add(nk); else URDU_CONTEXT.delete(nk);
   }
 }
 const STOP_KEYS = new Set([...URDU_STOP, ...ARABIC_STOP].map(wordKey));
@@ -90,10 +91,10 @@ function arabicScriptGroups(tokens) {
   const groups = [];
   for (let i = 0; i < tokens.length; ) {
     let done = false;
-    for (const n of [3, 2]) {
+    for (const n of [4, 3, 2]) {
       const ph = keys.slice(i, i + n).join(" ");
       if (keys.length - i >= n && URDU_PHRASES.has(ph)) {
-        groups.push({ alts: URDU_PHRASES.get(ph), glossary: true, typed: tokens.slice(i, i + n).join(" ") });
+        groups.push({ alts: URDU_PHRASES.get(ph), glossary: true, context: URDU_CONTEXT.has(ph), typed: tokens.slice(i, i + n).join(" ") });
         i += n; done = true; break;
       }
     }
@@ -102,7 +103,7 @@ function arabicScriptGroups(tokens) {
     if (!k || STOP_KEYS.has(k)) continue;
     const alts = URDU_MAP.get(k);
     // Apply an Urdu entry when the query is Urdu, or when the word is not itself Arabic (e.g. نماز، وضو).
-    if (alts && (isUrdu || !alts.map(wordKey).includes(k))) groups.push({ alts, glossary: true, typed });
+    if (alts && (isUrdu || !alts.map(wordKey).includes(k))) groups.push({ alts, glossary: true, context: isUrdu && URDU_CONTEXT.has(k), typed });
     else groups.push({ alts: [typed], glossary: false, typed });
   }
   return { groups, isUrdu: isUrdu || groups.some((g) => g.glossary) };
@@ -146,20 +147,33 @@ export function wordMatches(term, words) {
 }
 
 const opts_concurrency = (o) => (o && Number.isInteger(o.concurrency) ? o.concurrency : 2);
-export async function search(net, school, query, { start = 1, count = 1, limit = 8 } = {}) {
+// Turns a typed query into Arabic search groups (no network). Used by search and the evaluation scripts.
+export function parseQuery(query) {
   const rawTerms = query.split(/\s+/u).filter(Boolean);
   const arabicTokens = rawTerms.filter(hasArabic);
   const script = arabicScriptGroups(arabicTokens);
   const terms = script.groups.filter((g) => !g.glossary).map((g) => searchKey(g.typed)).filter(Boolean); // fragment fallback
   let display = script.groups.map((g) => (g.glossary ? g.alts : [g.typed]));
   let groups = script.groups.map((g) => g.alts.map(wordKey).filter(Boolean)).filter((a) => a.length);
+  let context = script.groups.map((g) => Boolean(g.context));
   const literalIdx = script.groups.map((g, i) => (g.glossary ? -1 : i)).filter((i) => i >= 0);
   let english = null;
   if (hasLatin(query)) {
     english = englishToArabic(rawTerms.filter((t) => !hasArabic(t)).join(" "));
     groups = groups.concat(english.groups.map((alts) => alts.map(wordKey).filter(Boolean)));
+    context = context.concat(english.context);
     display = display.concat(english.groups);
   }
+  // Core concepts must all appear in a label; context concepts (prayer, woman, halal …) only rank.
+  // A query made only of context words requires them all.
+  if (!context.some((c) => !c)) context = context.map(() => false);
+  const core = groups.filter((_, i) => !context[i]);
+  const boost = groups.filter((_, i) => context[i]);
+  return { rawTerms, arabicTokens, script, terms, display, groups, context, core, boost, literalIdx, english };
+}
+
+export async function search(net, school, query, { start = 1, count = 1, limit = 8 } = {}) {
+  const { arabicTokens, script, terms, display, groups, context, core, boost, literalIdx, english } = parseQuery(query);
   if (!groups.length && !(english && english.englishWords.length)) {
     throw new InputError("Supply a searchable query: Arabic or Urdu words, or English fiqh terms such as 'wudu touching wife'");
   }
@@ -183,7 +197,10 @@ export async function search(net, school, query, { start = 1, count = 1, limit =
       let words = null;
       if (groups.length && !found.whole.has(id)) {
         words = labelWords(row.label);
-        if (groups.every((alts) => alts.some((t) => wordMatches(t, words)))) { found.whole.set(id, { shard, ...row }); continue; }
+        if (core.every((alts) => alts.some((t) => wordMatches(t, words)))) {
+          const score = boost.filter((alts) => alts.some((t) => wordMatches(t, words))).length;
+          found.whole.set(id, { shard, ...row, _score: score }); continue;
+        }
       }
       if (found.whole.size) continue;                  // fallbacks only matter while nothing matches fully
       if (relaxedOn && !found.relaxed.has(id)) {
@@ -213,8 +230,8 @@ export async function search(net, school, query, { start = 1, count = 1, limit =
   const ranked = [...results.values()].sort((a, b) => {
     const pa = searchKey(a.label).includes(phrase) ? 0 : 1;
     const pb = searchKey(b.label).includes(phrase) ? 0 : 1;
-    return pa - pb || a.label.length - b.label.length;
-  });
+    return (b._score || 0) - (a._score || 0) || pa - pb || a.label.length - b.label.length;
+  }).map(({ _score, ...row }) => row);
   const end = start + batch.length - 1;
   return {
     madhhab: school,
@@ -228,7 +245,9 @@ export async function search(net, school, query, { start = 1, count = 1, limit =
       terms_not_recognised: [...(english ? english.unrecognised : []), ...(script.isUrdu ? script.groups.filter((g) => !g.glossary).map((g) => g.typed) : [])],
       ...(dropped.length ? { words_ignored_to_find_matches: dropped } : {}),
     } : {}),
-    ...(english ? { english_terms_recognised: english.recognised, english_terms_not_recognised: english.unrecognised } : {}),
+    ...(english ? { english_terms_recognised: english.recognised, english_terms_not_recognised: english.unrecognised,
+      ...(english.corrected.length ? { english_spelling_corrected: english.corrected } : {}) } : {}),
+    ...(boost.length ? { ranking_only_terms: display.filter((_, i) => context[i]) } : {}),
     match_count: ranked.length,
     matches: ranked.slice(0, limit),
   };

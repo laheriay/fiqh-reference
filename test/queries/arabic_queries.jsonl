@@ -1,0 +1,723 @@
+{"id": "ar0001", "query": "مس وضوء", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["مس", "لمس", "ملامسة"], ["وضوء", "ينقض", "ينتقض", "نقض", "انتقاض"]], "contemporary": false, "notes": ""}
+{"id": "ar0002", "query": "ما حكم مس وضوء", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["مس", "لمس", "ملامسة"], ["وضوء", "ينقض", "ينتقض", "نقض", "انتقاض"]], "contemporary": false, "notes": ""}
+{"id": "ar0003", "query": "مس وضوء في المذهب الحنفي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["مس", "لمس", "ملامسة"], ["وضوء", "ينقض", "ينتقض", "نقض", "انتقاض"]], "contemporary": false, "notes": ""}
+{"id": "ar0004", "query": "مس ذكر", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["مس"], ["ذكر", "فرج"]], "contemporary": false, "notes": ""}
+{"id": "ar0005", "query": "ما حكم مس ذكر", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["مس"], ["ذكر", "فرج"]], "contemporary": false, "notes": ""}
+{"id": "ar0006", "query": "مس ذكر في المذهب المالكي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["مس"], ["ذكر", "فرج"]], "contemporary": false, "notes": ""}
+{"id": "ar0007", "query": "دم وضوء", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["دم"], ["وضوء", "ينقض", "ينتقض", "نقض", "خارج"]], "contemporary": false, "notes": ""}
+{"id": "ar0008", "query": "ما حكم دم وضوء", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["دم"], ["وضوء", "ينقض", "ينتقض", "نقض", "خارج"]], "contemporary": false, "notes": ""}
+{"id": "ar0009", "query": "دم وضوء في المذهب الشافعي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["دم"], ["وضوء", "ينقض", "ينتقض", "نقض", "خارج"]], "contemporary": false, "notes": ""}
+{"id": "ar0010", "query": "قيء", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["قيء"]], "contemporary": false, "notes": ""}
+{"id": "ar0011", "query": "ما حكم قيء", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["قيء"]], "contemporary": false, "notes": ""}
+{"id": "ar0012", "query": "قيء في المذهب الحنبلي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["قيء"]], "contemporary": false, "notes": ""}
+{"id": "ar0013", "query": "نوم", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["نوم"]], "contemporary": false, "notes": ""}
+{"id": "ar0014", "query": "ما حكم نوم", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["نوم"]], "contemporary": false, "notes": ""}
+{"id": "ar0015", "query": "نوم في المذهب الحنفي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["نوم"]], "contemporary": false, "notes": ""}
+{"id": "ar0016", "query": "قهقهة", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["قهقهة", "ضحك"]], "contemporary": false, "notes": ""}
+{"id": "ar0017", "query": "ما حكم قهقهة", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["قهقهة", "ضحك"]], "contemporary": false, "notes": ""}
+{"id": "ar0018", "query": "قهقهة في المذهب المالكي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["قهقهة", "ضحك"]], "contemporary": false, "notes": ""}
+{"id": "ar0019", "query": "لحم إبل", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["لحم"], ["إبل", "جزور"]], "contemporary": false, "notes": ""}
+{"id": "ar0020", "query": "ما حكم لحم إبل", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["لحم"], ["إبل", "جزور"]], "contemporary": false, "notes": ""}
+{"id": "ar0021", "query": "لحم إبل في المذهب الشافعي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["لحم"], ["إبل", "جزور"]], "contemporary": false, "notes": ""}
+{"id": "ar0022", "query": "حائل", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["حائل", "ظفر", "أظفار", "طلاء"]], "contemporary": true, "notes": ""}
+{"id": "ar0023", "query": "ما حكم حائل", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["حائل", "ظفر", "أظفار", "طلاء"]], "contemporary": true, "notes": ""}
+{"id": "ar0024", "query": "حائل في المذهب الحنبلي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["حائل", "ظفر", "أظفار", "طلاء"]], "contemporary": true, "notes": ""}
+{"id": "ar0025", "query": "مسح خف", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["مسح"], ["خف", "خفين", "جورب", "جوربين"]], "contemporary": false, "notes": ""}
+{"id": "ar0026", "query": "ما حكم مسح خف", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["مسح"], ["خف", "خفين", "جورب", "جوربين"]], "contemporary": false, "notes": ""}
+{"id": "ar0027", "query": "مسح خف في المذهب الحنفي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["مسح"], ["خف", "خفين", "جورب", "جوربين"]], "contemporary": false, "notes": ""}
+{"id": "ar0028", "query": "مسح مدة", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["مسح"], ["مدة", "يوم", "ليلة", "مقيم"]], "contemporary": false, "notes": ""}
+{"id": "ar0029", "query": "ما حكم مسح مدة", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["مسح"], ["مدة", "يوم", "ليلة", "مقيم"]], "contemporary": false, "notes": ""}
+{"id": "ar0030", "query": "مسح مدة في المذهب المالكي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["مسح"], ["مدة", "يوم", "ليلة", "مقيم"]], "contemporary": false, "notes": ""}
+{"id": "ar0031", "query": "مسح رأس", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["مسح"], ["رأس"]], "contemporary": false, "notes": ""}
+{"id": "ar0032", "query": "ما حكم مسح رأس", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["مسح"], ["رأس"]], "contemporary": false, "notes": ""}
+{"id": "ar0033", "query": "مسح رأس في المذهب الشافعي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["مسح"], ["رأس"]], "contemporary": false, "notes": ""}
+{"id": "ar0034", "query": "نية وضوء", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["نية"], ["وضوء", "طهارة"]], "contemporary": false, "notes": ""}
+{"id": "ar0035", "query": "ما حكم نية وضوء", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["نية"], ["وضوء", "طهارة"]], "contemporary": false, "notes": ""}
+{"id": "ar0036", "query": "نية وضوء في المذهب الحنبلي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["نية"], ["وضوء", "طهارة"]], "contemporary": false, "notes": ""}
+{"id": "ar0037", "query": "ترتيب", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["ترتيب"]], "contemporary": false, "notes": ""}
+{"id": "ar0038", "query": "ما حكم ترتيب", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["ترتيب"]], "contemporary": false, "notes": ""}
+{"id": "ar0039", "query": "ترتيب في المذهب الحنفي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["ترتيب"]], "contemporary": false, "notes": ""}
+{"id": "ar0040", "query": "سواك", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["سواك"]], "contemporary": false, "notes": ""}
+{"id": "ar0041", "query": "ما حكم سواك", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["سواك"]], "contemporary": false, "notes": ""}
+{"id": "ar0042", "query": "سواك في المذهب المالكي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["سواك"]], "contemporary": false, "notes": ""}
+{"id": "ar0043", "query": "غسل يجب", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["غسل"], ["يجب", "موجب", "موجبات", "وجوب"]], "contemporary": false, "notes": ""}
+{"id": "ar0044", "query": "ما حكم غسل يجب", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["غسل"], ["يجب", "موجب", "موجبات", "وجوب"]], "contemporary": false, "notes": ""}
+{"id": "ar0045", "query": "غسل يجب في المذهب الشافعي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["غسل"], ["يجب", "موجب", "موجبات", "وجوب"]], "contemporary": false, "notes": ""}
+{"id": "ar0046", "query": "احتلام", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["احتلام", "احتلم"]], "contemporary": false, "notes": ""}
+{"id": "ar0047", "query": "ما حكم احتلام", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["احتلام", "احتلم"]], "contemporary": false, "notes": ""}
+{"id": "ar0048", "query": "احتلام في المذهب الحنبلي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["احتلام", "احتلم"]], "contemporary": false, "notes": ""}
+{"id": "ar0049", "query": "غسل جنابة", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["غسل"], ["جنابة", "جنب"]], "contemporary": false, "notes": ""}
+{"id": "ar0050", "query": "ما حكم غسل جنابة", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["غسل"], ["جنابة", "جنب"]], "contemporary": false, "notes": ""}
+{"id": "ar0051", "query": "غسل جنابة في المذهب الحنفي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["غسل"], ["جنابة", "جنب"]], "contemporary": false, "notes": ""}
+{"id": "ar0052", "query": "مس مصحف", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["مس"], ["مصحف"]], "contemporary": false, "notes": ""}
+{"id": "ar0053", "query": "ما حكم مس مصحف", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["مس"], ["مصحف"]], "contemporary": false, "notes": ""}
+{"id": "ar0054", "query": "مس مصحف في المذهب المالكي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["مس"], ["مصحف"]], "contemporary": false, "notes": ""}
+{"id": "ar0055", "query": "جنب قراءة", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["جنب", "جنابة"], ["قراءة", "قرآن"]], "contemporary": false, "notes": ""}
+{"id": "ar0056", "query": "ما حكم جنب قراءة", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["جنب", "جنابة"], ["قراءة", "قرآن"]], "contemporary": false, "notes": ""}
+{"id": "ar0057", "query": "جنب قراءة في المذهب الشافعي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["جنب", "جنابة"], ["قراءة", "قرآن"]], "contemporary": false, "notes": ""}
+{"id": "ar0058", "query": "تيمم", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["تيمم"]], "contemporary": false, "notes": ""}
+{"id": "ar0059", "query": "ما حكم تيمم", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["تيمم"]], "contemporary": false, "notes": ""}
+{"id": "ar0060", "query": "تيمم في المذهب الحنبلي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["تيمم"]], "contemporary": false, "notes": ""}
+{"id": "ar0061", "query": "تيمم تراب", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["تيمم"], ["تراب", "صعيد"]], "contemporary": false, "notes": ""}
+{"id": "ar0062", "query": "ما حكم تيمم تراب", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["تيمم"], ["تراب", "صعيد"]], "contemporary": false, "notes": ""}
+{"id": "ar0063", "query": "تيمم تراب في المذهب الحنفي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["تيمم"], ["تراب", "صعيد"]], "contemporary": false, "notes": ""}
+{"id": "ar0064", "query": "تيمم برد", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["تيمم"], ["برد"]], "contemporary": false, "notes": ""}
+{"id": "ar0065", "query": "ما حكم تيمم برد", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["تيمم"], ["برد"]], "contemporary": false, "notes": ""}
+{"id": "ar0066", "query": "تيمم برد في المذهب المالكي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["تيمم"], ["برد"]], "contemporary": false, "notes": ""}
+{"id": "ar0067", "query": "حائض صلاة", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["حائض", "حيض"], ["صلاة", "قضاء"]], "contemporary": false, "notes": ""}
+{"id": "ar0068", "query": "ما حكم حائض صلاة", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["حائض", "حيض"], ["صلاة", "قضاء"]], "contemporary": false, "notes": ""}
+{"id": "ar0069", "query": "حائض صلاة في المذهب الشافعي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["حائض", "حيض"], ["صلاة", "قضاء"]], "contemporary": false, "notes": ""}
+{"id": "ar0070", "query": "حائض صوم", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["حائض", "حيض"], ["صوم", "صيام"]], "contemporary": false, "notes": ""}
+{"id": "ar0071", "query": "ما حكم حائض صوم", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["حائض", "حيض"], ["صوم", "صيام"]], "contemporary": false, "notes": ""}
+{"id": "ar0072", "query": "حائض صوم في المذهب الحنبلي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["حائض", "حيض"], ["صوم", "صيام"]], "contemporary": false, "notes": ""}
+{"id": "ar0073", "query": "حيض أقل", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["حيض"], ["أقل", "أكثر", "مدة"]], "contemporary": false, "notes": ""}
+{"id": "ar0074", "query": "ما حكم حيض أقل", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["حيض"], ["أقل", "أكثر", "مدة"]], "contemporary": false, "notes": ""}
+{"id": "ar0075", "query": "حيض أقل في المذهب الحنفي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["حيض"], ["أقل", "أكثر", "مدة"]], "contemporary": false, "notes": ""}
+{"id": "ar0076", "query": "حائض مسجد", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["حائض", "حيض"], ["مسجد"]], "contemporary": false, "notes": ""}
+{"id": "ar0077", "query": "ما حكم حائض مسجد", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["حائض", "حيض"], ["مسجد"]], "contemporary": false, "notes": ""}
+{"id": "ar0078", "query": "حائض مسجد في المذهب المالكي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["حائض", "حيض"], ["مسجد"]], "contemporary": false, "notes": ""}
+{"id": "ar0079", "query": "نفاس", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["نفاس"]], "contemporary": false, "notes": ""}
+{"id": "ar0080", "query": "ما حكم نفاس", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["نفاس"]], "contemporary": false, "notes": ""}
+{"id": "ar0081", "query": "نفاس في المذهب الشافعي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["نفاس"]], "contemporary": false, "notes": ""}
+{"id": "ar0082", "query": "استحاضة", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["استحاضة", "مستحاضة"]], "contemporary": false, "notes": ""}
+{"id": "ar0083", "query": "ما حكم استحاضة", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["استحاضة", "مستحاضة"]], "contemporary": false, "notes": ""}
+{"id": "ar0084", "query": "استحاضة في المذهب الحنبلي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["استحاضة", "مستحاضة"]], "contemporary": false, "notes": ""}
+{"id": "ar0085", "query": "كلب", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["كلب"]], "contemporary": false, "notes": ""}
+{"id": "ar0086", "query": "ما حكم كلب", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["كلب"]], "contemporary": false, "notes": ""}
+{"id": "ar0087", "query": "كلب في المذهب الحنفي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["كلب"]], "contemporary": false, "notes": ""}
+{"id": "ar0088", "query": "كلب ولوغ", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["كلب"], ["ولوغ", "إناء"]], "contemporary": false, "notes": ""}
+{"id": "ar0089", "query": "ما حكم كلب ولوغ", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["كلب"], ["ولوغ", "إناء"]], "contemporary": false, "notes": ""}
+{"id": "ar0090", "query": "كلب ولوغ في المذهب المالكي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["كلب"], ["ولوغ", "إناء"]], "contemporary": false, "notes": ""}
+{"id": "ar0091", "query": "خنزير", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["خنزير"]], "contemporary": false, "notes": ""}
+{"id": "ar0092", "query": "ما حكم خنزير", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["خنزير"]], "contemporary": false, "notes": ""}
+{"id": "ar0093", "query": "خنزير في المذهب الشافعي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["خنزير"]], "contemporary": false, "notes": ""}
+{"id": "ar0094", "query": "بول صبي", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["بول"], ["صبي", "غلام"]], "contemporary": false, "notes": ""}
+{"id": "ar0095", "query": "ما حكم بول صبي", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["بول"], ["صبي", "غلام"]], "contemporary": false, "notes": ""}
+{"id": "ar0096", "query": "بول صبي في المذهب الحنبلي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["بول"], ["صبي", "غلام"]], "contemporary": false, "notes": ""}
+{"id": "ar0097", "query": "خمر نجس", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["خمر"], ["نجس", "نجاسة", "نجسة"]], "contemporary": false, "notes": ""}
+{"id": "ar0098", "query": "ما حكم خمر نجس", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["خمر"], ["نجس", "نجاسة", "نجسة"]], "contemporary": false, "notes": ""}
+{"id": "ar0099", "query": "خمر نجس في المذهب الحنفي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["خمر"], ["نجس", "نجاسة", "نجسة"]], "contemporary": false, "notes": ""}
+{"id": "ar0100", "query": "دباغ", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["دباغ", "دبغ", "جلد"]], "contemporary": false, "notes": ""}
+{"id": "ar0101", "query": "ما حكم دباغ", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["دباغ", "دبغ", "جلد"]], "contemporary": false, "notes": ""}
+{"id": "ar0102", "query": "دباغ في المذهب المالكي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["دباغ", "دبغ", "جلد"]], "contemporary": false, "notes": ""}
+{"id": "ar0103", "query": "ماء مستعمل", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["ماء"], ["مستعمل"]], "contemporary": false, "notes": ""}
+{"id": "ar0104", "query": "ما حكم ماء مستعمل", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["ماء"], ["مستعمل"]], "contemporary": false, "notes": ""}
+{"id": "ar0105", "query": "ماء مستعمل في المذهب الشافعي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["ماء"], ["مستعمل"]], "contemporary": false, "notes": ""}
+{"id": "ar0106", "query": "استنجاء", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["استنجاء", "استجمار"]], "contemporary": false, "notes": ""}
+{"id": "ar0107", "query": "ما حكم استنجاء", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["استنجاء", "استجمار"]], "contemporary": false, "notes": ""}
+{"id": "ar0108", "query": "استنجاء في المذهب الحنبلي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["استنجاء", "استجمار"]], "contemporary": false, "notes": ""}
+{"id": "ar0109", "query": "قبلة حاجة", "topic": "taharah", "style": "keywords", "expected_arabic_concepts": [["قبلة"], ["حاجة", "بول", "غائط", "استقبال"]], "contemporary": false, "notes": ""}
+{"id": "ar0110", "query": "ما حكم قبلة حاجة", "topic": "taharah", "style": "hukm", "expected_arabic_concepts": [["قبلة"], ["حاجة", "بول", "غائط", "استقبال"]], "contemporary": false, "notes": ""}
+{"id": "ar0111", "query": "قبلة حاجة في المذهب الحنفي", "topic": "taharah", "style": "school", "expected_arabic_concepts": [["قبلة"], ["حاجة", "بول", "غائط", "استقبال"]], "contemporary": false, "notes": ""}
+{"id": "ar0112", "query": "فجر وقت", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["فجر"], ["وقت"]], "contemporary": false, "notes": ""}
+{"id": "ar0113", "query": "ما حكم فجر وقت", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["فجر"], ["وقت"]], "contemporary": false, "notes": ""}
+{"id": "ar0114", "query": "فجر وقت في المذهب المالكي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["فجر"], ["وقت"]], "contemporary": false, "notes": ""}
+{"id": "ar0115", "query": "عصر", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["عصر"]], "contemporary": false, "notes": ""}
+{"id": "ar0116", "query": "ما حكم عصر", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["عصر"]], "contemporary": false, "notes": ""}
+{"id": "ar0117", "query": "عصر في المذهب الشافعي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["عصر"]], "contemporary": false, "notes": ""}
+{"id": "ar0118", "query": "عشاء", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["عشاء"]], "contemporary": false, "notes": ""}
+{"id": "ar0119", "query": "ما حكم عشاء", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["عشاء"]], "contemporary": false, "notes": ""}
+{"id": "ar0120", "query": "عشاء في المذهب الحنبلي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["عشاء"]], "contemporary": false, "notes": ""}
+{"id": "ar0121", "query": "جمع صلاة", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["جمع"], ["صلاة", "صلاتين", "سفر"]], "contemporary": false, "notes": ""}
+{"id": "ar0122", "query": "ما حكم جمع صلاة", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["جمع"], ["صلاة", "صلاتين", "سفر"]], "contemporary": false, "notes": ""}
+{"id": "ar0123", "query": "جمع صلاة في المذهب الحنفي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["جمع"], ["صلاة", "صلاتين", "سفر"]], "contemporary": false, "notes": ""}
+{"id": "ar0124", "query": "قصر مسافة", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["قصر"], ["مسافة", "سفر"]], "contemporary": false, "notes": ""}
+{"id": "ar0125", "query": "ما حكم قصر مسافة", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["قصر"], ["مسافة", "سفر"]], "contemporary": false, "notes": ""}
+{"id": "ar0126", "query": "قصر مسافة في المذهب المالكي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["قصر"], ["مسافة", "سفر"]], "contemporary": false, "notes": ""}
+{"id": "ar0127", "query": "جمع مطر", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["جمع"], ["مطر"]], "contemporary": false, "notes": ""}
+{"id": "ar0128", "query": "ما حكم جمع مطر", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["جمع"], ["مطر"]], "contemporary": false, "notes": ""}
+{"id": "ar0129", "query": "جمع مطر في المذهب الشافعي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["جمع"], ["مطر"]], "contemporary": false, "notes": ""}
+{"id": "ar0130", "query": "قضاء فوائت", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["قضاء"], ["فوائت", "صلاة", "فائتة", "فائت"]], "contemporary": false, "notes": ""}
+{"id": "ar0131", "query": "ما حكم قضاء فوائت", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["قضاء"], ["فوائت", "صلاة", "فائتة", "فائت"]], "contemporary": false, "notes": ""}
+{"id": "ar0132", "query": "قضاء فوائت في المذهب الحنبلي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["قضاء"], ["فوائت", "صلاة", "فائتة", "فائت"]], "contemporary": false, "notes": ""}
+{"id": "ar0133", "query": "سهو", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["سهو"]], "contemporary": false, "notes": ""}
+{"id": "ar0134", "query": "ما حكم سهو", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["سهو"]], "contemporary": false, "notes": ""}
+{"id": "ar0135", "query": "سهو في المذهب الحنفي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["سهو"]], "contemporary": false, "notes": ""}
+{"id": "ar0136", "query": "تشهد", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["تشهد"]], "contemporary": false, "notes": ""}
+{"id": "ar0137", "query": "ما حكم تشهد", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["تشهد"]], "contemporary": false, "notes": ""}
+{"id": "ar0138", "query": "تشهد في المذهب المالكي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["تشهد"]], "contemporary": false, "notes": ""}
+{"id": "ar0139", "query": "فاتحة مأموم", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["فاتحة"], ["مأموم", "إمام", "امام"]], "contemporary": false, "notes": ""}
+{"id": "ar0140", "query": "ما حكم فاتحة مأموم", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["فاتحة"], ["مأموم", "إمام", "امام"]], "contemporary": false, "notes": ""}
+{"id": "ar0141", "query": "فاتحة مأموم في المذهب الشافعي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["فاتحة"], ["مأموم", "إمام", "امام"]], "contemporary": false, "notes": ""}
+{"id": "ar0142", "query": "رفع يدين", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["رفع"], ["يدين", "اليدين"]], "contemporary": false, "notes": ""}
+{"id": "ar0143", "query": "ما حكم رفع يدين", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["رفع"], ["يدين", "اليدين"]], "contemporary": false, "notes": ""}
+{"id": "ar0144", "query": "رفع يدين في المذهب الحنبلي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["رفع"], ["يدين", "اليدين"]], "contemporary": false, "notes": ""}
+{"id": "ar0145", "query": "وضع يد", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["وضع"], ["يد", "يمين", "يدين", "اليمنى"]], "contemporary": false, "notes": ""}
+{"id": "ar0146", "query": "ما حكم وضع يد", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["وضع"], ["يد", "يمين", "يدين", "اليمنى"]], "contemporary": false, "notes": ""}
+{"id": "ar0147", "query": "وضع يد في المذهب الحنفي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["وضع"], ["يد", "يمين", "يدين", "اليمنى"]], "contemporary": false, "notes": ""}
+{"id": "ar0148", "query": "تأمين", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["تأمين", "آمين"]], "contemporary": false, "notes": ""}
+{"id": "ar0149", "query": "ما حكم تأمين", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["تأمين", "آمين"]], "contemporary": false, "notes": ""}
+{"id": "ar0150", "query": "تأمين في المذهب المالكي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["تأمين", "آمين"]], "contemporary": false, "notes": ""}
+{"id": "ar0151", "query": "إمامة مرأة", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["إمامة", "امامة"], ["مرأة", "امرأة", "نساء"]], "contemporary": false, "notes": ""}
+{"id": "ar0152", "query": "ما حكم إمامة مرأة", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["إمامة", "امامة"], ["مرأة", "امرأة", "نساء"]], "contemporary": false, "notes": ""}
+{"id": "ar0153", "query": "إمامة مرأة في المذهب الشافعي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["إمامة", "امامة"], ["مرأة", "امرأة", "نساء"]], "contemporary": false, "notes": ""}
+{"id": "ar0154", "query": "إمامة صبي", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["إمامة", "امامة"], ["صبي"]], "contemporary": false, "notes": ""}
+{"id": "ar0155", "query": "ما حكم إمامة صبي", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["إمامة", "امامة"], ["صبي"]], "contemporary": false, "notes": ""}
+{"id": "ar0156", "query": "إمامة صبي في المذهب الحنبلي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["إمامة", "امامة"], ["صبي"]], "contemporary": false, "notes": ""}
+{"id": "ar0157", "query": "فاسق", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["فاسق"]], "contemporary": false, "notes": ""}
+{"id": "ar0158", "query": "ما حكم فاسق", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["فاسق"]], "contemporary": false, "notes": ""}
+{"id": "ar0159", "query": "فاسق في المذهب الحنفي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["فاسق"]], "contemporary": false, "notes": ""}
+{"id": "ar0160", "query": "جمعة شروط", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["جمعة"], ["شروط", "شرط"]], "contemporary": false, "notes": ""}
+{"id": "ar0161", "query": "ما حكم جمعة شروط", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["جمعة"], ["شروط", "شرط"]], "contemporary": false, "notes": ""}
+{"id": "ar0162", "query": "جمعة شروط في المذهب المالكي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["جمعة"], ["شروط", "شرط"]], "contemporary": false, "notes": ""}
+{"id": "ar0163", "query": "جمعة مرأة", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["جمعة"], ["مرأة", "امرأة", "نساء"]], "contemporary": false, "notes": ""}
+{"id": "ar0164", "query": "ما حكم جمعة مرأة", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["جمعة"], ["مرأة", "امرأة", "نساء"]], "contemporary": false, "notes": ""}
+{"id": "ar0165", "query": "جمعة مرأة في المذهب الشافعي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["جمعة"], ["مرأة", "امرأة", "نساء"]], "contemporary": false, "notes": ""}
+{"id": "ar0166", "query": "عيد", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["عيد", "عيدين"]], "contemporary": false, "notes": ""}
+{"id": "ar0167", "query": "ما حكم عيد", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["عيد", "عيدين"]], "contemporary": false, "notes": ""}
+{"id": "ar0168", "query": "عيد في المذهب الحنبلي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["عيد", "عيدين"]], "contemporary": false, "notes": ""}
+{"id": "ar0169", "query": "وتر واجب", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["وتر"], ["واجب", "وجوب", "سنة"]], "contemporary": false, "notes": ""}
+{"id": "ar0170", "query": "ما حكم وتر واجب", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["وتر"], ["واجب", "وجوب", "سنة"]], "contemporary": false, "notes": ""}
+{"id": "ar0171", "query": "وتر واجب في المذهب الحنفي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["وتر"], ["واجب", "وجوب", "سنة"]], "contemporary": false, "notes": ""}
+{"id": "ar0172", "query": "وتر ركعة", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["وتر"], ["ركعة", "ركعات"]], "contemporary": false, "notes": ""}
+{"id": "ar0173", "query": "ما حكم وتر ركعة", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["وتر"], ["ركعة", "ركعات"]], "contemporary": false, "notes": ""}
+{"id": "ar0174", "query": "وتر ركعة في المذهب المالكي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["وتر"], ["ركعة", "ركعات"]], "contemporary": false, "notes": ""}
+{"id": "ar0175", "query": "فجر سنة", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["فجر"], ["سنة", "ركعتي"]], "contemporary": false, "notes": ""}
+{"id": "ar0176", "query": "ما حكم فجر سنة", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["فجر"], ["سنة", "ركعتي"]], "contemporary": false, "notes": ""}
+{"id": "ar0177", "query": "فجر سنة في المذهب الشافعي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["فجر"], ["سنة", "ركعتي"]], "contemporary": false, "notes": ""}
+{"id": "ar0178", "query": "تراويح", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["تراويح"]], "contemporary": false, "notes": ""}
+{"id": "ar0179", "query": "ما حكم تراويح", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["تراويح"]], "contemporary": false, "notes": ""}
+{"id": "ar0180", "query": "تراويح في المذهب الحنبلي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["تراويح"]], "contemporary": false, "notes": ""}
+{"id": "ar0181", "query": "جماعة واجب", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["جماعة"], ["واجب", "سنة", "فرض"]], "contemporary": false, "notes": ""}
+{"id": "ar0182", "query": "ما حكم جماعة واجب", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["جماعة"], ["واجب", "سنة", "فرض"]], "contemporary": false, "notes": ""}
+{"id": "ar0183", "query": "جماعة واجب في المذهب الحنفي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["جماعة"], ["واجب", "سنة", "فرض"]], "contemporary": false, "notes": ""}
+{"id": "ar0184", "query": "كلام صلاة", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["كلام"], ["صلاة", "يبطل", "تبطل", "يفسد", "تفسد"]], "contemporary": false, "notes": ""}
+{"id": "ar0185", "query": "ما حكم كلام صلاة", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["كلام"], ["صلاة", "يبطل", "تبطل", "يفسد", "تفسد"]], "contemporary": false, "notes": ""}
+{"id": "ar0186", "query": "كلام صلاة في المذهب المالكي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["كلام"], ["صلاة", "يبطل", "تبطل", "يفسد", "تفسد"]], "contemporary": false, "notes": ""}
+{"id": "ar0187", "query": "أكل صلاة", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["أكل"], ["صلاة", "يبطل", "تبطل", "يفسد", "تفسد"]], "contemporary": false, "notes": ""}
+{"id": "ar0188", "query": "ما حكم أكل صلاة", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["أكل"], ["صلاة", "يبطل", "تبطل", "يفسد", "تفسد"]], "contemporary": false, "notes": ""}
+{"id": "ar0189", "query": "أكل صلاة في المذهب الشافعي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["أكل"], ["صلاة", "يبطل", "تبطل", "يفسد", "تفسد"]], "contemporary": false, "notes": ""}
+{"id": "ar0190", "query": "عورة رجل", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["عورة"], ["رجل"]], "contemporary": false, "notes": ""}
+{"id": "ar0191", "query": "ما حكم عورة رجل", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["عورة"], ["رجل"]], "contemporary": false, "notes": ""}
+{"id": "ar0192", "query": "عورة رجل في المذهب الحنبلي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["عورة"], ["رجل"]], "contemporary": false, "notes": ""}
+{"id": "ar0193", "query": "عورة مرأة", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["عورة"], ["مرأة", "امرأة", "حرة"]], "contemporary": false, "notes": ""}
+{"id": "ar0194", "query": "ما حكم عورة مرأة", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["عورة"], ["مرأة", "امرأة", "حرة"]], "contemporary": false, "notes": ""}
+{"id": "ar0195", "query": "عورة مرأة في المذهب الحنفي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["عورة"], ["مرأة", "امرأة", "حرة"]], "contemporary": false, "notes": ""}
+{"id": "ar0196", "query": "مريض", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["مريض"]], "contemporary": false, "notes": ""}
+{"id": "ar0197", "query": "ما حكم مريض", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["مريض"]], "contemporary": false, "notes": ""}
+{"id": "ar0198", "query": "مريض في المذهب المالكي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["مريض"]], "contemporary": false, "notes": ""}
+{"id": "ar0199", "query": "تحية مسجد", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["تحية"], ["مسجد"]], "contemporary": false, "notes": ""}
+{"id": "ar0200", "query": "ما حكم تحية مسجد", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["تحية"], ["مسجد"]], "contemporary": false, "notes": ""}
+{"id": "ar0201", "query": "تحية مسجد في المذهب الشافعي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["تحية"], ["مسجد"]], "contemporary": false, "notes": ""}
+{"id": "ar0202", "query": "طلوع", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["طلوع", "نهي", "منهي", "كراهة"]], "contemporary": false, "notes": ""}
+{"id": "ar0203", "query": "ما حكم طلوع", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["طلوع", "نهي", "منهي", "كراهة"]], "contemporary": false, "notes": ""}
+{"id": "ar0204", "query": "طلوع في المذهب الحنبلي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["طلوع", "نهي", "منهي", "كراهة"]], "contemporary": false, "notes": ""}
+{"id": "ar0205", "query": "سترة", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["سترة"]], "contemporary": false, "notes": ""}
+{"id": "ar0206", "query": "ما حكم سترة", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["سترة"]], "contemporary": false, "notes": ""}
+{"id": "ar0207", "query": "سترة في المذهب الحنفي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["سترة"]], "contemporary": false, "notes": ""}
+{"id": "ar0208", "query": "مرور", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["مرور", "مار"]], "contemporary": false, "notes": ""}
+{"id": "ar0209", "query": "ما حكم مرور", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["مرور", "مار"]], "contemporary": false, "notes": ""}
+{"id": "ar0210", "query": "مرور في المذهب المالكي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["مرور", "مار"]], "contemporary": false, "notes": ""}
+{"id": "ar0211", "query": "قنوت", "topic": "salah", "style": "keywords", "expected_arabic_concepts": [["قنوت"]], "contemporary": false, "notes": ""}
+{"id": "ar0212", "query": "ما حكم قنوت", "topic": "salah", "style": "hukm", "expected_arabic_concepts": [["قنوت"]], "contemporary": false, "notes": ""}
+{"id": "ar0213", "query": "قنوت في المذهب الشافعي", "topic": "salah", "style": "school", "expected_arabic_concepts": [["قنوت"]], "contemporary": false, "notes": ""}
+{"id": "ar0214", "query": "جنازة صلاة", "topic": "janazah", "style": "keywords", "expected_arabic_concepts": [["جنازة"], ["صلاة"]], "contemporary": false, "notes": ""}
+{"id": "ar0215", "query": "ما حكم جنازة صلاة", "topic": "janazah", "style": "hukm", "expected_arabic_concepts": [["جنازة"], ["صلاة"]], "contemporary": false, "notes": ""}
+{"id": "ar0216", "query": "جنازة صلاة في المذهب الحنبلي", "topic": "janazah", "style": "school", "expected_arabic_concepts": [["جنازة"], ["صلاة"]], "contemporary": false, "notes": ""}
+{"id": "ar0217", "query": "غسل ميت", "topic": "janazah", "style": "keywords", "expected_arabic_concepts": [["غسل"], ["ميت"]], "contemporary": false, "notes": ""}
+{"id": "ar0218", "query": "ما حكم غسل ميت", "topic": "janazah", "style": "hukm", "expected_arabic_concepts": [["غسل"], ["ميت"]], "contemporary": false, "notes": ""}
+{"id": "ar0219", "query": "غسل ميت في المذهب الحنفي", "topic": "janazah", "style": "school", "expected_arabic_concepts": [["غسل"], ["ميت"]], "contemporary": false, "notes": ""}
+{"id": "ar0220", "query": "كفن", "topic": "janazah", "style": "keywords", "expected_arabic_concepts": [["كفن", "تكفين"]], "contemporary": false, "notes": ""}
+{"id": "ar0221", "query": "ما حكم كفن", "topic": "janazah", "style": "hukm", "expected_arabic_concepts": [["كفن", "تكفين"]], "contemporary": false, "notes": ""}
+{"id": "ar0222", "query": "كفن في المذهب المالكي", "topic": "janazah", "style": "school", "expected_arabic_concepts": [["كفن", "تكفين"]], "contemporary": false, "notes": ""}
+{"id": "ar0223", "query": "زيارة قبور", "topic": "janazah", "style": "keywords", "expected_arabic_concepts": [["زيارة"], ["قبور", "قبر"]], "contemporary": false, "notes": ""}
+{"id": "ar0224", "query": "ما حكم زيارة قبور", "topic": "janazah", "style": "hukm", "expected_arabic_concepts": [["زيارة"], ["قبور", "قبر"]], "contemporary": false, "notes": ""}
+{"id": "ar0225", "query": "زيارة قبور في المذهب الشافعي", "topic": "janazah", "style": "school", "expected_arabic_concepts": [["زيارة"], ["قبور", "قبر"]], "contemporary": false, "notes": ""}
+{"id": "ar0226", "query": "بناء قبر", "topic": "janazah", "style": "keywords", "expected_arabic_concepts": [["بناء"], ["قبر", "قبور"]], "contemporary": false, "notes": ""}
+{"id": "ar0227", "query": "ما حكم بناء قبر", "topic": "janazah", "style": "hukm", "expected_arabic_concepts": [["بناء"], ["قبر", "قبور"]], "contemporary": false, "notes": ""}
+{"id": "ar0228", "query": "بناء قبر في المذهب الحنبلي", "topic": "janazah", "style": "school", "expected_arabic_concepts": [["بناء"], ["قبر", "قبور"]], "contemporary": false, "notes": ""}
+{"id": "ar0229", "query": "قراءة ميت", "topic": "janazah", "style": "keywords", "expected_arabic_concepts": [["قراءة"], ["ميت"]], "contemporary": false, "notes": ""}
+{"id": "ar0230", "query": "ما حكم قراءة ميت", "topic": "janazah", "style": "hukm", "expected_arabic_concepts": [["قراءة"], ["ميت"]], "contemporary": false, "notes": ""}
+{"id": "ar0231", "query": "قراءة ميت في المذهب الحنفي", "topic": "janazah", "style": "school", "expected_arabic_concepts": [["قراءة"], ["ميت"]], "contemporary": false, "notes": ""}
+{"id": "ar0232", "query": "غائب", "topic": "janazah", "style": "keywords", "expected_arabic_concepts": [["غائب"]], "contemporary": false, "notes": ""}
+{"id": "ar0233", "query": "ما حكم غائب", "topic": "janazah", "style": "hukm", "expected_arabic_concepts": [["غائب"]], "contemporary": false, "notes": ""}
+{"id": "ar0234", "query": "غائب في المذهب المالكي", "topic": "janazah", "style": "school", "expected_arabic_concepts": [["غائب"]], "contemporary": false, "notes": ""}
+{"id": "ar0235", "query": "مفسدات صوم", "topic": "sawm", "style": "keywords", "expected_arabic_concepts": [["مفسدات", "يفطر", "يفسد", "مبطلات"], ["صوم", "صائم"]], "contemporary": false, "notes": ""}
+{"id": "ar0236", "query": "ما حكم مفسدات صوم", "topic": "sawm", "style": "hukm", "expected_arabic_concepts": [["مفسدات", "يفطر", "يفسد", "مبطلات"], ["صوم", "صائم"]], "contemporary": false, "notes": ""}
+{"id": "ar0237", "query": "مفسدات صوم في المذهب الشافعي", "topic": "sawm", "style": "school", "expected_arabic_concepts": [["مفسدات", "يفطر", "يفسد", "مبطلات"], ["صوم", "صائم"]], "contemporary": false, "notes": ""}
+{"id": "ar0238", "query": "ناسي", "topic": "sawm", "style": "keywords", "expected_arabic_concepts": [["ناسي", "نسيان", "ناسيا"]], "contemporary": false, "notes": ""}
+{"id": "ar0239", "query": "ما حكم ناسي", "topic": "sawm", "style": "hukm", "expected_arabic_concepts": [["ناسي", "نسيان", "ناسيا"]], "contemporary": false, "notes": ""}
+{"id": "ar0240", "query": "ناسي في المذهب الحنبلي", "topic": "sawm", "style": "school", "expected_arabic_concepts": [["ناسي", "نسيان", "ناسيا"]], "contemporary": false, "notes": ""}
+{"id": "ar0241", "query": "قيء صوم", "topic": "sawm", "style": "keywords", "expected_arabic_concepts": [["قيء"], ["صوم", "صائم"]], "contemporary": false, "notes": ""}
+{"id": "ar0242", "query": "ما حكم قيء صوم", "topic": "sawm", "style": "hukm", "expected_arabic_concepts": [["قيء"], ["صوم", "صائم"]], "contemporary": false, "notes": ""}
+{"id": "ar0243", "query": "قيء صوم في المذهب الحنفي", "topic": "sawm", "style": "school", "expected_arabic_concepts": [["قيء"], ["صوم", "صائم"]], "contemporary": false, "notes": ""}
+{"id": "ar0244", "query": "حقنة", "topic": "sawm", "style": "keywords", "expected_arabic_concepts": [["حقنة"]], "contemporary": true, "notes": ""}
+{"id": "ar0245", "query": "ما حكم حقنة", "topic": "sawm", "style": "hukm", "expected_arabic_concepts": [["حقنة"]], "contemporary": true, "notes": ""}
+{"id": "ar0246", "query": "حقنة في المذهب المالكي", "topic": "sawm", "style": "school", "expected_arabic_concepts": [["حقنة"]], "contemporary": true, "notes": ""}
+{"id": "ar0247", "query": "قبلة صائم", "topic": "sawm", "style": "keywords", "expected_arabic_concepts": [["قبلة", "تقبيل"], ["صائم", "صوم"]], "contemporary": false, "notes": ""}
+{"id": "ar0248", "query": "ما حكم قبلة صائم", "topic": "sawm", "style": "hukm", "expected_arabic_concepts": [["قبلة", "تقبيل"], ["صائم", "صوم"]], "contemporary": false, "notes": ""}
+{"id": "ar0249", "query": "قبلة صائم في المذهب الشافعي", "topic": "sawm", "style": "school", "expected_arabic_concepts": [["قبلة", "تقبيل"], ["صائم", "صوم"]], "contemporary": false, "notes": ""}
+{"id": "ar0250", "query": "كفارة جماع", "topic": "sawm", "style": "keywords", "expected_arabic_concepts": [["كفارة"], ["جماع", "وطء"]], "contemporary": false, "notes": ""}
+{"id": "ar0251", "query": "ما حكم كفارة جماع", "topic": "sawm", "style": "hukm", "expected_arabic_concepts": [["كفارة"], ["جماع", "وطء"]], "contemporary": false, "notes": ""}
+{"id": "ar0252", "query": "كفارة جماع في المذهب الحنبلي", "topic": "sawm", "style": "school", "expected_arabic_concepts": [["كفارة"], ["جماع", "وطء"]], "contemporary": false, "notes": ""}
+{"id": "ar0253", "query": "نية صوم", "topic": "sawm", "style": "keywords", "expected_arabic_concepts": [["نية"], ["صوم", "صيام"]], "contemporary": false, "notes": ""}
+{"id": "ar0254", "query": "ما حكم نية صوم", "topic": "sawm", "style": "hukm", "expected_arabic_concepts": [["نية"], ["صوم", "صيام"]], "contemporary": false, "notes": ""}
+{"id": "ar0255", "query": "نية صوم في المذهب الحنفي", "topic": "sawm", "style": "school", "expected_arabic_concepts": [["نية"], ["صوم", "صيام"]], "contemporary": false, "notes": ""}
+{"id": "ar0256", "query": "رؤية هلال", "topic": "sawm", "style": "keywords", "expected_arabic_concepts": [["رؤية"], ["هلال"]], "contemporary": false, "notes": ""}
+{"id": "ar0257", "query": "ما حكم رؤية هلال", "topic": "sawm", "style": "hukm", "expected_arabic_concepts": [["رؤية"], ["هلال"]], "contemporary": false, "notes": ""}
+{"id": "ar0258", "query": "رؤية هلال في المذهب المالكي", "topic": "sawm", "style": "school", "expected_arabic_concepts": [["رؤية"], ["هلال"]], "contemporary": false, "notes": ""}
+{"id": "ar0259", "query": "مسافر صوم", "topic": "sawm", "style": "keywords", "expected_arabic_concepts": [["مسافر", "سفر"], ["صوم", "فطر", "صيام"]], "contemporary": false, "notes": ""}
+{"id": "ar0260", "query": "ما حكم مسافر صوم", "topic": "sawm", "style": "hukm", "expected_arabic_concepts": [["مسافر", "سفر"], ["صوم", "فطر", "صيام"]], "contemporary": false, "notes": ""}
+{"id": "ar0261", "query": "مسافر صوم في المذهب الشافعي", "topic": "sawm", "style": "school", "expected_arabic_concepts": [["مسافر", "سفر"], ["صوم", "فطر", "صيام"]], "contemporary": false, "notes": ""}
+{"id": "ar0262", "query": "حامل", "topic": "sawm", "style": "keywords", "expected_arabic_concepts": [["حامل"]], "contemporary": false, "notes": ""}
+{"id": "ar0263", "query": "ما حكم حامل", "topic": "sawm", "style": "hukm", "expected_arabic_concepts": [["حامل"]], "contemporary": false, "notes": ""}
+{"id": "ar0264", "query": "حامل في المذهب الحنبلي", "topic": "sawm", "style": "school", "expected_arabic_concepts": [["حامل"]], "contemporary": false, "notes": ""}
+{"id": "ar0265", "query": "فدية", "topic": "sawm", "style": "keywords", "expected_arabic_concepts": [["فدية", "شيخ"]], "contemporary": false, "notes": ""}
+{"id": "ar0266", "query": "ما حكم فدية", "topic": "sawm", "style": "hukm", "expected_arabic_concepts": [["فدية", "شيخ"]], "contemporary": false, "notes": ""}
+{"id": "ar0267", "query": "فدية في المذهب الحنفي", "topic": "sawm", "style": "school", "expected_arabic_concepts": [["فدية", "شيخ"]], "contemporary": false, "notes": ""}
+{"id": "ar0268", "query": "قضاء صوم", "topic": "sawm", "style": "keywords", "expected_arabic_concepts": [["قضاء"], ["صوم", "رمضان", "صيام"]], "contemporary": false, "notes": ""}
+{"id": "ar0269", "query": "ما حكم قضاء صوم", "topic": "sawm", "style": "hukm", "expected_arabic_concepts": [["قضاء"], ["صوم", "رمضان", "صيام"]], "contemporary": false, "notes": ""}
+{"id": "ar0270", "query": "قضاء صوم في المذهب المالكي", "topic": "sawm", "style": "school", "expected_arabic_concepts": [["قضاء"], ["صوم", "رمضان", "صيام"]], "contemporary": false, "notes": ""}
+{"id": "ar0271", "query": "اعتكاف", "topic": "sawm", "style": "keywords", "expected_arabic_concepts": [["اعتكاف"]], "contemporary": false, "notes": ""}
+{"id": "ar0272", "query": "ما حكم اعتكاف", "topic": "sawm", "style": "hukm", "expected_arabic_concepts": [["اعتكاف"]], "contemporary": false, "notes": ""}
+{"id": "ar0273", "query": "اعتكاف في المذهب الشافعي", "topic": "sawm", "style": "school", "expected_arabic_concepts": [["اعتكاف"]], "contemporary": false, "notes": ""}
+{"id": "ar0274", "query": "صوم عيد", "topic": "sawm", "style": "keywords", "expected_arabic_concepts": [["صوم"], ["عيد"]], "contemporary": false, "notes": ""}
+{"id": "ar0275", "query": "ما حكم صوم عيد", "topic": "sawm", "style": "hukm", "expected_arabic_concepts": [["صوم"], ["عيد"]], "contemporary": false, "notes": ""}
+{"id": "ar0276", "query": "صوم عيد في المذهب الحنبلي", "topic": "sawm", "style": "school", "expected_arabic_concepts": [["صوم"], ["عيد"]], "contemporary": false, "notes": ""}
+{"id": "ar0277", "query": "شوال", "topic": "sawm", "style": "keywords", "expected_arabic_concepts": [["شوال"]], "contemporary": false, "notes": ""}
+{"id": "ar0278", "query": "ما حكم شوال", "topic": "sawm", "style": "hukm", "expected_arabic_concepts": [["شوال"]], "contemporary": false, "notes": ""}
+{"id": "ar0279", "query": "شوال في المذهب الحنفي", "topic": "sawm", "style": "school", "expected_arabic_concepts": [["شوال"]], "contemporary": false, "notes": ""}
+{"id": "ar0280", "query": "سحور", "topic": "sawm", "style": "keywords", "expected_arabic_concepts": [["سحور"]], "contemporary": false, "notes": ""}
+{"id": "ar0281", "query": "ما حكم سحور", "topic": "sawm", "style": "hukm", "expected_arabic_concepts": [["سحور"]], "contemporary": false, "notes": ""}
+{"id": "ar0282", "query": "سحور في المذهب المالكي", "topic": "sawm", "style": "school", "expected_arabic_concepts": [["سحور"]], "contemporary": false, "notes": ""}
+{"id": "ar0283", "query": "سواك صائم", "topic": "sawm", "style": "keywords", "expected_arabic_concepts": [["سواك"], ["صائم", "صوم"]], "contemporary": false, "notes": ""}
+{"id": "ar0284", "query": "ما حكم سواك صائم", "topic": "sawm", "style": "hukm", "expected_arabic_concepts": [["سواك"], ["صائم", "صوم"]], "contemporary": false, "notes": ""}
+{"id": "ar0285", "query": "سواك صائم في المذهب الشافعي", "topic": "sawm", "style": "school", "expected_arabic_concepts": [["سواك"], ["صائم", "صوم"]], "contemporary": false, "notes": ""}
+{"id": "ar0286", "query": "ريق", "topic": "sawm", "style": "keywords", "expected_arabic_concepts": [["ريق", "بلع"]], "contemporary": false, "notes": ""}
+{"id": "ar0287", "query": "ما حكم ريق", "topic": "sawm", "style": "hukm", "expected_arabic_concepts": [["ريق", "بلع"]], "contemporary": false, "notes": ""}
+{"id": "ar0288", "query": "ريق في المذهب الحنبلي", "topic": "sawm", "style": "school", "expected_arabic_concepts": [["ريق", "بلع"]], "contemporary": false, "notes": ""}
+{"id": "ar0289", "query": "نصاب ذهب", "topic": "zakat", "style": "keywords", "expected_arabic_concepts": [["نصاب"], ["ذهب"]], "contemporary": false, "notes": ""}
+{"id": "ar0290", "query": "ما حكم نصاب ذهب", "topic": "zakat", "style": "hukm", "expected_arabic_concepts": [["نصاب"], ["ذهب"]], "contemporary": false, "notes": ""}
+{"id": "ar0291", "query": "نصاب ذهب في المذهب الحنفي", "topic": "zakat", "style": "school", "expected_arabic_concepts": [["نصاب"], ["ذهب"]], "contemporary": false, "notes": ""}
+{"id": "ar0292", "query": "نصاب فضة", "topic": "zakat", "style": "keywords", "expected_arabic_concepts": [["نصاب"], ["فضة"]], "contemporary": false, "notes": ""}
+{"id": "ar0293", "query": "ما حكم نصاب فضة", "topic": "zakat", "style": "hukm", "expected_arabic_concepts": [["نصاب"], ["فضة"]], "contemporary": false, "notes": ""}
+{"id": "ar0294", "query": "نصاب فضة في المذهب المالكي", "topic": "zakat", "style": "school", "expected_arabic_concepts": [["نصاب"], ["فضة"]], "contemporary": false, "notes": ""}
+{"id": "ar0295", "query": "حلي زكاة", "topic": "zakat", "style": "keywords", "expected_arabic_concepts": [["حلي"], ["زكاة"]], "contemporary": false, "notes": ""}
+{"id": "ar0296", "query": "ما حكم حلي زكاة", "topic": "zakat", "style": "hukm", "expected_arabic_concepts": [["حلي"], ["زكاة"]], "contemporary": false, "notes": ""}
+{"id": "ar0297", "query": "حلي زكاة في المذهب الشافعي", "topic": "zakat", "style": "school", "expected_arabic_concepts": [["حلي"], ["زكاة"]], "contemporary": false, "notes": ""}
+{"id": "ar0298", "query": "زكاة تجارة", "topic": "zakat", "style": "keywords", "expected_arabic_concepts": [["زكاة"], ["تجارة", "عروض"]], "contemporary": false, "notes": ""}
+{"id": "ar0299", "query": "ما حكم زكاة تجارة", "topic": "zakat", "style": "hukm", "expected_arabic_concepts": [["زكاة"], ["تجارة", "عروض"]], "contemporary": false, "notes": ""}
+{"id": "ar0300", "query": "زكاة تجارة في المذهب الحنبلي", "topic": "zakat", "style": "school", "expected_arabic_concepts": [["زكاة"], ["تجارة", "عروض"]], "contemporary": false, "notes": ""}
+{"id": "ar0301", "query": "زكاة دين", "topic": "zakat", "style": "keywords", "expected_arabic_concepts": [["زكاة"], ["دين"]], "contemporary": false, "notes": ""}
+{"id": "ar0302", "query": "ما حكم زكاة دين", "topic": "zakat", "style": "hukm", "expected_arabic_concepts": [["زكاة"], ["دين"]], "contemporary": false, "notes": ""}
+{"id": "ar0303", "query": "زكاة دين في المذهب الحنفي", "topic": "zakat", "style": "school", "expected_arabic_concepts": [["زكاة"], ["دين"]], "contemporary": false, "notes": ""}
+{"id": "ar0304", "query": "زكاة زرع", "topic": "zakat", "style": "keywords", "expected_arabic_concepts": [["زكاة"], ["زرع", "حبوب", "ثمار", "زروع"]], "contemporary": false, "notes": ""}
+{"id": "ar0305", "query": "ما حكم زكاة زرع", "topic": "zakat", "style": "hukm", "expected_arabic_concepts": [["زكاة"], ["زرع", "حبوب", "ثمار", "زروع"]], "contemporary": false, "notes": ""}
+{"id": "ar0306", "query": "زكاة زرع في المذهب المالكي", "topic": "zakat", "style": "school", "expected_arabic_concepts": [["زكاة"], ["زرع", "حبوب", "ثمار", "زروع"]], "contemporary": false, "notes": ""}
+{"id": "ar0307", "query": "زكاة غنم", "topic": "zakat", "style": "keywords", "expected_arabic_concepts": [["زكاة"], ["غنم", "بقر", "إبل", "ماشية", "سائمة"]], "contemporary": false, "notes": ""}
+{"id": "ar0308", "query": "ما حكم زكاة غنم", "topic": "zakat", "style": "hukm", "expected_arabic_concepts": [["زكاة"], ["غنم", "بقر", "إبل", "ماشية", "سائمة"]], "contemporary": false, "notes": ""}
+{"id": "ar0309", "query": "زكاة غنم في المذهب الشافعي", "topic": "zakat", "style": "school", "expected_arabic_concepts": [["زكاة"], ["غنم", "بقر", "إبل", "ماشية", "سائمة"]], "contemporary": false, "notes": ""}
+{"id": "ar0310", "query": "مصارف زكاة", "topic": "zakat", "style": "keywords", "expected_arabic_concepts": [["مصارف", "مستحق", "أصناف", "دفع"], ["زكاة"]], "contemporary": false, "notes": ""}
+{"id": "ar0311", "query": "ما حكم مصارف زكاة", "topic": "zakat", "style": "hukm", "expected_arabic_concepts": [["مصارف", "مستحق", "أصناف", "دفع"], ["زكاة"]], "contemporary": false, "notes": ""}
+{"id": "ar0312", "query": "مصارف زكاة في المذهب الحنبلي", "topic": "zakat", "style": "school", "expected_arabic_concepts": [["مصارف", "مستحق", "أصناف", "دفع"], ["زكاة"]], "contemporary": false, "notes": ""}
+{"id": "ar0313", "query": "زكاة قريب", "topic": "zakat", "style": "keywords", "expected_arabic_concepts": [["زكاة"], ["قريب", "أقارب", "والد", "ولد", "أخ"]], "contemporary": false, "notes": ""}
+{"id": "ar0314", "query": "ما حكم زكاة قريب", "topic": "zakat", "style": "hukm", "expected_arabic_concepts": [["زكاة"], ["قريب", "أقارب", "والد", "ولد", "أخ"]], "contemporary": false, "notes": ""}
+{"id": "ar0315", "query": "زكاة قريب في المذهب الحنفي", "topic": "zakat", "style": "school", "expected_arabic_concepts": [["زكاة"], ["قريب", "أقارب", "والد", "ولد", "أخ"]], "contemporary": false, "notes": ""}
+{"id": "ar0316", "query": "فطر صدقة", "topic": "zakat", "style": "keywords", "expected_arabic_concepts": [["فطر"], ["صدقة", "زكاة", "صاع"]], "contemporary": false, "notes": ""}
+{"id": "ar0317", "query": "ما حكم فطر صدقة", "topic": "zakat", "style": "hukm", "expected_arabic_concepts": [["فطر"], ["صدقة", "زكاة", "صاع"]], "contemporary": false, "notes": ""}
+{"id": "ar0318", "query": "فطر صدقة في المذهب المالكي", "topic": "zakat", "style": "school", "expected_arabic_concepts": [["فطر"], ["صدقة", "زكاة", "صاع"]], "contemporary": false, "notes": ""}
+{"id": "ar0319", "query": "فطر قيمة", "topic": "zakat", "style": "keywords", "expected_arabic_concepts": [["فطر"], ["قيمة"]], "contemporary": false, "notes": ""}
+{"id": "ar0320", "query": "ما حكم فطر قيمة", "topic": "zakat", "style": "hukm", "expected_arabic_concepts": [["فطر"], ["قيمة"]], "contemporary": false, "notes": ""}
+{"id": "ar0321", "query": "فطر قيمة في المذهب الشافعي", "topic": "zakat", "style": "school", "expected_arabic_concepts": [["فطر"], ["قيمة"]], "contemporary": false, "notes": ""}
+{"id": "ar0322", "query": "حول", "topic": "zakat", "style": "keywords", "expected_arabic_concepts": [["حول"]], "contemporary": false, "notes": ""}
+{"id": "ar0323", "query": "ما حكم حول", "topic": "zakat", "style": "hukm", "expected_arabic_concepts": [["حول"]], "contemporary": false, "notes": ""}
+{"id": "ar0324", "query": "حول في المذهب الحنبلي", "topic": "zakat", "style": "school", "expected_arabic_concepts": [["حول"]], "contemporary": false, "notes": ""}
+{"id": "ar0325", "query": "زكاة دار", "topic": "zakat", "style": "keywords", "expected_arabic_concepts": [["زكاة"], ["دار", "عقار"]], "contemporary": false, "notes": ""}
+{"id": "ar0326", "query": "ما حكم زكاة دار", "topic": "zakat", "style": "hukm", "expected_arabic_concepts": [["زكاة"], ["دار", "عقار"]], "contemporary": false, "notes": ""}
+{"id": "ar0327", "query": "زكاة دار في المذهب الحنفي", "topic": "zakat", "style": "school", "expected_arabic_concepts": [["زكاة"], ["دار", "عقار"]], "contemporary": false, "notes": ""}
+{"id": "ar0328", "query": "حج شروط", "topic": "hajj", "style": "keywords", "expected_arabic_concepts": [["حج"], ["شروط", "وجوب", "استطاعة"]], "contemporary": false, "notes": ""}
+{"id": "ar0329", "query": "ما حكم حج شروط", "topic": "hajj", "style": "hukm", "expected_arabic_concepts": [["حج"], ["شروط", "وجوب", "استطاعة"]], "contemporary": false, "notes": ""}
+{"id": "ar0330", "query": "حج شروط في المذهب المالكي", "topic": "hajj", "style": "school", "expected_arabic_concepts": [["حج"], ["شروط", "وجوب", "استطاعة"]], "contemporary": false, "notes": ""}
+{"id": "ar0331", "query": "إحرام محظورات", "topic": "hajj", "style": "keywords", "expected_arabic_concepts": [["إحرام", "محرم"], ["محظورات", "محظور"]], "contemporary": false, "notes": ""}
+{"id": "ar0332", "query": "ما حكم إحرام محظورات", "topic": "hajj", "style": "hukm", "expected_arabic_concepts": [["إحرام", "محرم"], ["محظورات", "محظور"]], "contemporary": false, "notes": ""}
+{"id": "ar0333", "query": "إحرام محظورات في المذهب الشافعي", "topic": "hajj", "style": "school", "expected_arabic_concepts": [["إحرام", "محرم"], ["محظورات", "محظور"]], "contemporary": false, "notes": ""}
+{"id": "ar0334", "query": "طيب محرم", "topic": "hajj", "style": "keywords", "expected_arabic_concepts": [["طيب"], ["محرم", "إحرام"]], "contemporary": false, "notes": ""}
+{"id": "ar0335", "query": "ما حكم طيب محرم", "topic": "hajj", "style": "hukm", "expected_arabic_concepts": [["طيب"], ["محرم", "إحرام"]], "contemporary": false, "notes": ""}
+{"id": "ar0336", "query": "طيب محرم في المذهب الحنبلي", "topic": "hajj", "style": "school", "expected_arabic_concepts": [["طيب"], ["محرم", "إحرام"]], "contemporary": false, "notes": ""}
+{"id": "ar0337", "query": "طواف طهارة", "topic": "hajj", "style": "keywords", "expected_arabic_concepts": [["طواف"], ["طهارة", "وضوء"]], "contemporary": false, "notes": ""}
+{"id": "ar0338", "query": "ما حكم طواف طهارة", "topic": "hajj", "style": "hukm", "expected_arabic_concepts": [["طواف"], ["طهارة", "وضوء"]], "contemporary": false, "notes": ""}
+{"id": "ar0339", "query": "طواف طهارة في المذهب الحنفي", "topic": "hajj", "style": "school", "expected_arabic_concepts": [["طواف"], ["طهارة", "وضوء"]], "contemporary": false, "notes": ""}
+{"id": "ar0340", "query": "سعي", "topic": "hajj", "style": "keywords", "expected_arabic_concepts": [["سعي"]], "contemporary": false, "notes": ""}
+{"id": "ar0341", "query": "ما حكم سعي", "topic": "hajj", "style": "hukm", "expected_arabic_concepts": [["سعي"]], "contemporary": false, "notes": ""}
+{"id": "ar0342", "query": "سعي في المذهب المالكي", "topic": "hajj", "style": "school", "expected_arabic_concepts": [["سعي"]], "contemporary": false, "notes": ""}
+{"id": "ar0343", "query": "عرفة", "topic": "hajj", "style": "keywords", "expected_arabic_concepts": [["عرفة"]], "contemporary": false, "notes": ""}
+{"id": "ar0344", "query": "ما حكم عرفة", "topic": "hajj", "style": "hukm", "expected_arabic_concepts": [["عرفة"]], "contemporary": false, "notes": ""}
+{"id": "ar0345", "query": "عرفة في المذهب الشافعي", "topic": "hajj", "style": "school", "expected_arabic_concepts": [["عرفة"]], "contemporary": false, "notes": ""}
+{"id": "ar0346", "query": "محرم مرأة", "topic": "hajj", "style": "keywords", "expected_arabic_concepts": [["محرم"], ["مرأة", "امرأة"]], "contemporary": false, "notes": ""}
+{"id": "ar0347", "query": "ما حكم محرم مرأة", "topic": "hajj", "style": "hukm", "expected_arabic_concepts": [["محرم"], ["مرأة", "امرأة"]], "contemporary": false, "notes": ""}
+{"id": "ar0348", "query": "محرم مرأة في المذهب الحنبلي", "topic": "hajj", "style": "school", "expected_arabic_concepts": [["محرم"], ["مرأة", "امرأة"]], "contemporary": false, "notes": ""}
+{"id": "ar0349", "query": "حج غير", "topic": "hajj", "style": "keywords", "expected_arabic_concepts": [["حج"], ["غير", "نيابة", "عن"]], "contemporary": false, "notes": ""}
+{"id": "ar0350", "query": "ما حكم حج غير", "topic": "hajj", "style": "hukm", "expected_arabic_concepts": [["حج"], ["غير", "نيابة", "عن"]], "contemporary": false, "notes": ""}
+{"id": "ar0351", "query": "حج غير في المذهب الحنفي", "topic": "hajj", "style": "school", "expected_arabic_concepts": [["حج"], ["غير", "نيابة", "عن"]], "contemporary": false, "notes": ""}
+{"id": "ar0352", "query": "عمرة", "topic": "hajj", "style": "keywords", "expected_arabic_concepts": [["عمرة"]], "contemporary": false, "notes": ""}
+{"id": "ar0353", "query": "ما حكم عمرة", "topic": "hajj", "style": "hukm", "expected_arabic_concepts": [["عمرة"]], "contemporary": false, "notes": ""}
+{"id": "ar0354", "query": "عمرة في المذهب المالكي", "topic": "hajj", "style": "school", "expected_arabic_concepts": [["عمرة"]], "contemporary": false, "notes": ""}
+{"id": "ar0355", "query": "أضحية", "topic": "hajj", "style": "keywords", "expected_arabic_concepts": [["أضحية", "ضحية"]], "contemporary": false, "notes": ""}
+{"id": "ar0356", "query": "ما حكم أضحية", "topic": "hajj", "style": "hukm", "expected_arabic_concepts": [["أضحية", "ضحية"]], "contemporary": false, "notes": ""}
+{"id": "ar0357", "query": "أضحية في المذهب الشافعي", "topic": "hajj", "style": "school", "expected_arabic_concepts": [["أضحية", "ضحية"]], "contemporary": false, "notes": ""}
+{"id": "ar0358", "query": "أضحية سن", "topic": "hajj", "style": "keywords", "expected_arabic_concepts": [["أضحية", "ضحية"], ["سن"]], "contemporary": false, "notes": ""}
+{"id": "ar0359", "query": "ما حكم أضحية سن", "topic": "hajj", "style": "hukm", "expected_arabic_concepts": [["أضحية", "ضحية"], ["سن"]], "contemporary": false, "notes": ""}
+{"id": "ar0360", "query": "أضحية سن في المذهب الحنبلي", "topic": "hajj", "style": "school", "expected_arabic_concepts": [["أضحية", "ضحية"], ["سن"]], "contemporary": false, "notes": ""}
+{"id": "ar0361", "query": "دم حج", "topic": "hajj", "style": "keywords", "expected_arabic_concepts": [["دم"], ["حج", "ترك"]], "contemporary": false, "notes": ""}
+{"id": "ar0362", "query": "ما حكم دم حج", "topic": "hajj", "style": "hukm", "expected_arabic_concepts": [["دم"], ["حج", "ترك"]], "contemporary": false, "notes": ""}
+{"id": "ar0363", "query": "دم حج في المذهب الحنفي", "topic": "hajj", "style": "school", "expected_arabic_concepts": [["دم"], ["حج", "ترك"]], "contemporary": false, "notes": ""}
+{"id": "ar0364", "query": "ولي نكاح", "topic": "nikah", "style": "keywords", "expected_arabic_concepts": [["ولي"], ["نكاح"]], "contemporary": false, "notes": ""}
+{"id": "ar0365", "query": "ما حكم ولي نكاح", "topic": "nikah", "style": "hukm", "expected_arabic_concepts": [["ولي"], ["نكاح"]], "contemporary": false, "notes": ""}
+{"id": "ar0366", "query": "ولي نكاح في المذهب المالكي", "topic": "nikah", "style": "school", "expected_arabic_concepts": [["ولي"], ["نكاح"]], "contemporary": false, "notes": ""}
+{"id": "ar0367", "query": "شهود نكاح", "topic": "nikah", "style": "keywords", "expected_arabic_concepts": [["شهود", "شاهدين", "شهادة"], ["نكاح"]], "contemporary": false, "notes": ""}
+{"id": "ar0368", "query": "ما حكم شهود نكاح", "topic": "nikah", "style": "hukm", "expected_arabic_concepts": [["شهود", "شاهدين", "شهادة"], ["نكاح"]], "contemporary": false, "notes": ""}
+{"id": "ar0369", "query": "شهود نكاح في المذهب الشافعي", "topic": "nikah", "style": "school", "expected_arabic_concepts": [["شهود", "شاهدين", "شهادة"], ["نكاح"]], "contemporary": false, "notes": ""}
+{"id": "ar0370", "query": "مهر", "topic": "nikah", "style": "keywords", "expected_arabic_concepts": [["مهر", "صداق"]], "contemporary": false, "notes": ""}
+{"id": "ar0371", "query": "ما حكم مهر", "topic": "nikah", "style": "hukm", "expected_arabic_concepts": [["مهر", "صداق"]], "contemporary": false, "notes": ""}
+{"id": "ar0372", "query": "مهر في المذهب الحنبلي", "topic": "nikah", "style": "school", "expected_arabic_concepts": [["مهر", "صداق"]], "contemporary": false, "notes": ""}
+{"id": "ar0373", "query": "كتابية", "topic": "nikah", "style": "keywords", "expected_arabic_concepts": [["كتابية", "نصرانية"]], "contemporary": false, "notes": ""}
+{"id": "ar0374", "query": "ما حكم كتابية", "topic": "nikah", "style": "hukm", "expected_arabic_concepts": [["كتابية", "نصرانية"]], "contemporary": false, "notes": ""}
+{"id": "ar0375", "query": "كتابية في المذهب الحنفي", "topic": "nikah", "style": "school", "expected_arabic_concepts": [["كتابية", "نصرانية"]], "contemporary": false, "notes": ""}
+{"id": "ar0376", "query": "جمع أختين", "topic": "nikah", "style": "keywords", "expected_arabic_concepts": [["جمع"], ["أختين"]], "contemporary": false, "notes": ""}
+{"id": "ar0377", "query": "ما حكم جمع أختين", "topic": "nikah", "style": "hukm", "expected_arabic_concepts": [["جمع"], ["أختين"]], "contemporary": false, "notes": ""}
+{"id": "ar0378", "query": "جمع أختين في المذهب المالكي", "topic": "nikah", "style": "school", "expected_arabic_concepts": [["جمع"], ["أختين"]], "contemporary": false, "notes": ""}
+{"id": "ar0379", "query": "رضاع", "topic": "nikah", "style": "keywords", "expected_arabic_concepts": [["رضاع", "رضاعة"]], "contemporary": false, "notes": ""}
+{"id": "ar0380", "query": "ما حكم رضاع", "topic": "nikah", "style": "hukm", "expected_arabic_concepts": [["رضاع", "رضاعة"]], "contemporary": false, "notes": ""}
+{"id": "ar0381", "query": "رضاع في المذهب الشافعي", "topic": "nikah", "style": "school", "expected_arabic_concepts": [["رضاع", "رضاعة"]], "contemporary": false, "notes": ""}
+{"id": "ar0382", "query": "نكاح عدة", "topic": "nikah", "style": "keywords", "expected_arabic_concepts": [["نكاح"], ["عدة"]], "contemporary": false, "notes": ""}
+{"id": "ar0383", "query": "ما حكم نكاح عدة", "topic": "nikah", "style": "hukm", "expected_arabic_concepts": [["نكاح"], ["عدة"]], "contemporary": false, "notes": ""}
+{"id": "ar0384", "query": "نكاح عدة في المذهب الحنبلي", "topic": "nikah", "style": "school", "expected_arabic_concepts": [["نكاح"], ["عدة"]], "contemporary": false, "notes": ""}
+{"id": "ar0385", "query": "شرط نكاح", "topic": "nikah", "style": "keywords", "expected_arabic_concepts": [["شرط"], ["نكاح"]], "contemporary": false, "notes": ""}
+{"id": "ar0386", "query": "ما حكم شرط نكاح", "topic": "nikah", "style": "hukm", "expected_arabic_concepts": [["شرط"], ["نكاح"]], "contemporary": false, "notes": ""}
+{"id": "ar0387", "query": "شرط نكاح في المذهب الحنفي", "topic": "nikah", "style": "school", "expected_arabic_concepts": [["شرط"], ["نكاح"]], "contemporary": false, "notes": ""}
+{"id": "ar0388", "query": "متعة", "topic": "nikah", "style": "keywords", "expected_arabic_concepts": [["متعة"]], "contemporary": false, "notes": ""}
+{"id": "ar0389", "query": "ما حكم متعة", "topic": "nikah", "style": "hukm", "expected_arabic_concepts": [["متعة"]], "contemporary": false, "notes": ""}
+{"id": "ar0390", "query": "متعة في المذهب المالكي", "topic": "nikah", "style": "school", "expected_arabic_concepts": [["متعة"]], "contemporary": false, "notes": ""}
+{"id": "ar0391", "query": "قسم", "topic": "nikah", "style": "keywords", "expected_arabic_concepts": [["قسم", "عدل"]], "contemporary": false, "notes": ""}
+{"id": "ar0392", "query": "ما حكم قسم", "topic": "nikah", "style": "hukm", "expected_arabic_concepts": [["قسم", "عدل"]], "contemporary": false, "notes": ""}
+{"id": "ar0393", "query": "قسم في المذهب الشافعي", "topic": "nikah", "style": "school", "expected_arabic_concepts": [["قسم", "عدل"]], "contemporary": false, "notes": ""}
+{"id": "ar0394", "query": "نفقة زوجة", "topic": "nikah", "style": "keywords", "expected_arabic_concepts": [["نفقة"], ["زوجة"]], "contemporary": false, "notes": ""}
+{"id": "ar0395", "query": "ما حكم نفقة زوجة", "topic": "nikah", "style": "hukm", "expected_arabic_concepts": [["نفقة"], ["زوجة"]], "contemporary": false, "notes": ""}
+{"id": "ar0396", "query": "نفقة زوجة في المذهب الحنبلي", "topic": "nikah", "style": "school", "expected_arabic_concepts": [["نفقة"], ["زوجة"]], "contemporary": false, "notes": ""}
+{"id": "ar0397", "query": "عزل", "topic": "nikah", "style": "keywords", "expected_arabic_concepts": [["عزل"]], "contemporary": false, "notes": ""}
+{"id": "ar0398", "query": "ما حكم عزل", "topic": "nikah", "style": "hukm", "expected_arabic_concepts": [["عزل"]], "contemporary": false, "notes": ""}
+{"id": "ar0399", "query": "عزل في المذهب الحنفي", "topic": "nikah", "style": "school", "expected_arabic_concepts": [["عزل"]], "contemporary": false, "notes": ""}
+{"id": "ar0400", "query": "وليمة", "topic": "nikah", "style": "keywords", "expected_arabic_concepts": [["وليمة"]], "contemporary": false, "notes": ""}
+{"id": "ar0401", "query": "ما حكم وليمة", "topic": "nikah", "style": "hukm", "expected_arabic_concepts": [["وليمة"]], "contemporary": false, "notes": ""}
+{"id": "ar0402", "query": "وليمة في المذهب المالكي", "topic": "nikah", "style": "school", "expected_arabic_concepts": [["وليمة"]], "contemporary": false, "notes": ""}
+{"id": "ar0403", "query": "كفاءة", "topic": "nikah", "style": "keywords", "expected_arabic_concepts": [["كفاءة"]], "contemporary": false, "notes": ""}
+{"id": "ar0404", "query": "ما حكم كفاءة", "topic": "nikah", "style": "hukm", "expected_arabic_concepts": [["كفاءة"]], "contemporary": false, "notes": ""}
+{"id": "ar0405", "query": "كفاءة في المذهب الشافعي", "topic": "nikah", "style": "school", "expected_arabic_concepts": [["كفاءة"]], "contemporary": false, "notes": ""}
+{"id": "ar0406", "query": "طلاق ثلاث", "topic": "talaq", "style": "keywords", "expected_arabic_concepts": [["طلاق"], ["ثلاث"]], "contemporary": false, "notes": ""}
+{"id": "ar0407", "query": "ما حكم طلاق ثلاث", "topic": "talaq", "style": "hukm", "expected_arabic_concepts": [["طلاق"], ["ثلاث"]], "contemporary": false, "notes": ""}
+{"id": "ar0408", "query": "طلاق ثلاث في المذهب الحنبلي", "topic": "talaq", "style": "school", "expected_arabic_concepts": [["طلاق"], ["ثلاث"]], "contemporary": false, "notes": ""}
+{"id": "ar0409", "query": "غضب طلاق", "topic": "talaq", "style": "keywords", "expected_arabic_concepts": [["غضب", "غضبان"], ["طلاق"]], "contemporary": false, "notes": ""}
+{"id": "ar0410", "query": "ما حكم غضب طلاق", "topic": "talaq", "style": "hukm", "expected_arabic_concepts": [["غضب", "غضبان"], ["طلاق"]], "contemporary": false, "notes": ""}
+{"id": "ar0411", "query": "غضب طلاق في المذهب الحنفي", "topic": "talaq", "style": "school", "expected_arabic_concepts": [["غضب", "غضبان"], ["طلاق"]], "contemporary": false, "notes": ""}
+{"id": "ar0412", "query": "طلاق حيض", "topic": "talaq", "style": "keywords", "expected_arabic_concepts": [["طلاق"], ["حيض", "حائض"]], "contemporary": false, "notes": ""}
+{"id": "ar0413", "query": "ما حكم طلاق حيض", "topic": "talaq", "style": "hukm", "expected_arabic_concepts": [["طلاق"], ["حيض", "حائض"]], "contemporary": false, "notes": ""}
+{"id": "ar0414", "query": "طلاق حيض في المذهب المالكي", "topic": "talaq", "style": "school", "expected_arabic_concepts": [["طلاق"], ["حيض", "حائض"]], "contemporary": false, "notes": ""}
+{"id": "ar0415", "query": "خلع", "topic": "talaq", "style": "keywords", "expected_arabic_concepts": [["خلع"]], "contemporary": false, "notes": ""}
+{"id": "ar0416", "query": "ما حكم خلع", "topic": "talaq", "style": "hukm", "expected_arabic_concepts": [["خلع"]], "contemporary": false, "notes": ""}
+{"id": "ar0417", "query": "خلع في المذهب الشافعي", "topic": "talaq", "style": "school", "expected_arabic_concepts": [["خلع"]], "contemporary": false, "notes": ""}
+{"id": "ar0418", "query": "عدة مطلقة", "topic": "talaq", "style": "keywords", "expected_arabic_concepts": [["عدة"], ["مطلقة"]], "contemporary": false, "notes": ""}
+{"id": "ar0419", "query": "ما حكم عدة مطلقة", "topic": "talaq", "style": "hukm", "expected_arabic_concepts": [["عدة"], ["مطلقة"]], "contemporary": false, "notes": ""}
+{"id": "ar0420", "query": "عدة مطلقة في المذهب الحنبلي", "topic": "talaq", "style": "school", "expected_arabic_concepts": [["عدة"], ["مطلقة"]], "contemporary": false, "notes": ""}
+{"id": "ar0421", "query": "عدة وفاة", "topic": "talaq", "style": "keywords", "expected_arabic_concepts": [["عدة"], ["وفاة", "متوفى"]], "contemporary": false, "notes": ""}
+{"id": "ar0422", "query": "ما حكم عدة وفاة", "topic": "talaq", "style": "hukm", "expected_arabic_concepts": [["عدة"], ["وفاة", "متوفى"]], "contemporary": false, "notes": ""}
+{"id": "ar0423", "query": "عدة وفاة في المذهب الحنفي", "topic": "talaq", "style": "school", "expected_arabic_concepts": [["عدة"], ["وفاة", "متوفى"]], "contemporary": false, "notes": ""}
+{"id": "ar0424", "query": "حضانة", "topic": "talaq", "style": "keywords", "expected_arabic_concepts": [["حضانة"]], "contemporary": false, "notes": ""}
+{"id": "ar0425", "query": "ما حكم حضانة", "topic": "talaq", "style": "hukm", "expected_arabic_concepts": [["حضانة"]], "contemporary": false, "notes": ""}
+{"id": "ar0426", "query": "حضانة في المذهب المالكي", "topic": "talaq", "style": "school", "expected_arabic_concepts": [["حضانة"]], "contemporary": false, "notes": ""}
+{"id": "ar0427", "query": "رجعة", "topic": "talaq", "style": "keywords", "expected_arabic_concepts": [["رجعة"]], "contemporary": false, "notes": ""}
+{"id": "ar0428", "query": "ما حكم رجعة", "topic": "talaq", "style": "hukm", "expected_arabic_concepts": [["رجعة"]], "contemporary": false, "notes": ""}
+{"id": "ar0429", "query": "رجعة في المذهب الشافعي", "topic": "talaq", "style": "school", "expected_arabic_concepts": [["رجعة"]], "contemporary": false, "notes": ""}
+{"id": "ar0430", "query": "ظهار", "topic": "talaq", "style": "keywords", "expected_arabic_concepts": [["ظهار"]], "contemporary": false, "notes": ""}
+{"id": "ar0431", "query": "ما حكم ظهار", "topic": "talaq", "style": "hukm", "expected_arabic_concepts": [["ظهار"]], "contemporary": false, "notes": ""}
+{"id": "ar0432", "query": "ظهار في المذهب الحنبلي", "topic": "talaq", "style": "school", "expected_arabic_concepts": [["ظهار"]], "contemporary": false, "notes": ""}
+{"id": "ar0433", "query": "إيلاء", "topic": "talaq", "style": "keywords", "expected_arabic_concepts": [["إيلاء", "ايلاء"]], "contemporary": false, "notes": ""}
+{"id": "ar0434", "query": "ما حكم إيلاء", "topic": "talaq", "style": "hukm", "expected_arabic_concepts": [["إيلاء", "ايلاء"]], "contemporary": false, "notes": ""}
+{"id": "ar0435", "query": "إيلاء في المذهب الحنفي", "topic": "talaq", "style": "school", "expected_arabic_concepts": [["إيلاء", "ايلاء"]], "contemporary": false, "notes": ""}
+{"id": "ar0436", "query": "كتابة طلاق", "topic": "talaq", "style": "keywords", "expected_arabic_concepts": [["كتابة", "كتب"], ["طلاق"]], "contemporary": true, "notes": ""}
+{"id": "ar0437", "query": "ما حكم كتابة طلاق", "topic": "talaq", "style": "hukm", "expected_arabic_concepts": [["كتابة", "كتب"], ["طلاق"]], "contemporary": true, "notes": ""}
+{"id": "ar0438", "query": "كتابة طلاق في المذهب المالكي", "topic": "talaq", "style": "school", "expected_arabic_concepts": [["كتابة", "كتب"], ["طلاق"]], "contemporary": true, "notes": ""}
+{"id": "ar0439", "query": "بنت ميراث", "topic": "inheritance", "style": "keywords", "expected_arabic_concepts": [["بنت", "بنات"], ["ميراث", "إرث", "فرض", "نصف"]], "contemporary": false, "notes": ""}
+{"id": "ar0440", "query": "ما حكم بنت ميراث", "topic": "inheritance", "style": "hukm", "expected_arabic_concepts": [["بنت", "بنات"], ["ميراث", "إرث", "فرض", "نصف"]], "contemporary": false, "notes": ""}
+{"id": "ar0441", "query": "بنت ميراث في المذهب الشافعي", "topic": "inheritance", "style": "school", "expected_arabic_concepts": [["بنت", "بنات"], ["ميراث", "إرث", "فرض", "نصف"]], "contemporary": false, "notes": ""}
+{"id": "ar0442", "query": "زوجة ميراث", "topic": "inheritance", "style": "keywords", "expected_arabic_concepts": [["زوجة"], ["ميراث", "ربع", "ثمن", "إرث"]], "contemporary": false, "notes": ""}
+{"id": "ar0443", "query": "ما حكم زوجة ميراث", "topic": "inheritance", "style": "hukm", "expected_arabic_concepts": [["زوجة"], ["ميراث", "ربع", "ثمن", "إرث"]], "contemporary": false, "notes": ""}
+{"id": "ar0444", "query": "زوجة ميراث في المذهب الحنبلي", "topic": "inheritance", "style": "school", "expected_arabic_concepts": [["زوجة"], ["ميراث", "ربع", "ثمن", "إرث"]], "contemporary": false, "notes": ""}
+{"id": "ar0445", "query": "جد إخوة", "topic": "inheritance", "style": "keywords", "expected_arabic_concepts": [["جد"], ["إخوة"]], "contemporary": false, "notes": ""}
+{"id": "ar0446", "query": "ما حكم جد إخوة", "topic": "inheritance", "style": "hukm", "expected_arabic_concepts": [["جد"], ["إخوة"]], "contemporary": false, "notes": ""}
+{"id": "ar0447", "query": "جد إخوة في المذهب الحنفي", "topic": "inheritance", "style": "school", "expected_arabic_concepts": [["جد"], ["إخوة"]], "contemporary": false, "notes": ""}
+{"id": "ar0448", "query": "وصية ثلث", "topic": "inheritance", "style": "keywords", "expected_arabic_concepts": [["وصية"], ["ثلث"]], "contemporary": false, "notes": ""}
+{"id": "ar0449", "query": "ما حكم وصية ثلث", "topic": "inheritance", "style": "hukm", "expected_arabic_concepts": [["وصية"], ["ثلث"]], "contemporary": false, "notes": ""}
+{"id": "ar0450", "query": "وصية ثلث في المذهب المالكي", "topic": "inheritance", "style": "school", "expected_arabic_concepts": [["وصية"], ["ثلث"]], "contemporary": false, "notes": ""}
+{"id": "ar0451", "query": "كافر ميراث", "topic": "inheritance", "style": "keywords", "expected_arabic_concepts": [["كافر"], ["ميراث", "يرث", "إرث"]], "contemporary": false, "notes": ""}
+{"id": "ar0452", "query": "ما حكم كافر ميراث", "topic": "inheritance", "style": "hukm", "expected_arabic_concepts": [["كافر"], ["ميراث", "يرث", "إرث"]], "contemporary": false, "notes": ""}
+{"id": "ar0453", "query": "كافر ميراث في المذهب الشافعي", "topic": "inheritance", "style": "school", "expected_arabic_concepts": [["كافر"], ["ميراث", "يرث", "إرث"]], "contemporary": false, "notes": ""}
+{"id": "ar0454", "query": "قاتل", "topic": "inheritance", "style": "keywords", "expected_arabic_concepts": [["قاتل"]], "contemporary": false, "notes": ""}
+{"id": "ar0455", "query": "ما حكم قاتل", "topic": "inheritance", "style": "hukm", "expected_arabic_concepts": [["قاتل"]], "contemporary": false, "notes": ""}
+{"id": "ar0456", "query": "قاتل في المذهب الحنبلي", "topic": "inheritance", "style": "school", "expected_arabic_concepts": [["قاتل"]], "contemporary": false, "notes": ""}
+{"id": "ar0457", "query": "عول", "topic": "inheritance", "style": "keywords", "expected_arabic_concepts": [["عول"]], "contemporary": false, "notes": ""}
+{"id": "ar0458", "query": "ما حكم عول", "topic": "inheritance", "style": "hukm", "expected_arabic_concepts": [["عول"]], "contemporary": false, "notes": ""}
+{"id": "ar0459", "query": "عول في المذهب الحنفي", "topic": "inheritance", "style": "school", "expected_arabic_concepts": [["عول"]], "contemporary": false, "notes": ""}
+{"id": "ar0460", "query": "ربا", "topic": "business", "style": "keywords", "expected_arabic_concepts": [["ربا"]], "contemporary": false, "notes": ""}
+{"id": "ar0461", "query": "ما حكم ربا", "topic": "business", "style": "hukm", "expected_arabic_concepts": [["ربا"]], "contemporary": false, "notes": ""}
+{"id": "ar0462", "query": "ربا في المذهب المالكي", "topic": "business", "style": "school", "expected_arabic_concepts": [["ربا"]], "contemporary": false, "notes": ""}
+{"id": "ar0463", "query": "ذهب بيع", "topic": "business", "style": "keywords", "expected_arabic_concepts": [["ذهب"], ["بيع", "صرف"]], "contemporary": false, "notes": ""}
+{"id": "ar0464", "query": "ما حكم ذهب بيع", "topic": "business", "style": "hukm", "expected_arabic_concepts": [["ذهب"], ["بيع", "صرف"]], "contemporary": false, "notes": ""}
+{"id": "ar0465", "query": "ذهب بيع في المذهب الشافعي", "topic": "business", "style": "school", "expected_arabic_concepts": [["ذهب"], ["بيع", "صرف"]], "contemporary": false, "notes": ""}
+{"id": "ar0466", "query": "نسيئة بيع", "topic": "business", "style": "keywords", "expected_arabic_concepts": [["نسيئة", "أجل", "مؤجل"], ["بيع", "ثمن"]], "contemporary": false, "notes": ""}
+{"id": "ar0467", "query": "ما حكم نسيئة بيع", "topic": "business", "style": "hukm", "expected_arabic_concepts": [["نسيئة", "أجل", "مؤجل"], ["بيع", "ثمن"]], "contemporary": false, "notes": ""}
+{"id": "ar0468", "query": "نسيئة بيع في المذهب الحنبلي", "topic": "business", "style": "school", "expected_arabic_concepts": [["نسيئة", "أجل", "مؤجل"], ["بيع", "ثمن"]], "contemporary": false, "notes": ""}
+{"id": "ar0469", "query": "بيع شروط", "topic": "business", "style": "keywords", "expected_arabic_concepts": [["بيع"], ["شروط", "شرط"]], "contemporary": false, "notes": ""}
+{"id": "ar0470", "query": "ما حكم بيع شروط", "topic": "business", "style": "hukm", "expected_arabic_concepts": [["بيع"], ["شروط", "شرط"]], "contemporary": false, "notes": ""}
+{"id": "ar0471", "query": "بيع شروط في المذهب الحنفي", "topic": "business", "style": "school", "expected_arabic_concepts": [["بيع"], ["شروط", "شرط"]], "contemporary": false, "notes": ""}
+{"id": "ar0472", "query": "بيع ملك", "topic": "business", "style": "keywords", "expected_arabic_concepts": [["بيع"], ["ملك", "يملك", "قبض"]], "contemporary": false, "notes": ""}
+{"id": "ar0473", "query": "ما حكم بيع ملك", "topic": "business", "style": "hukm", "expected_arabic_concepts": [["بيع"], ["ملك", "يملك", "قبض"]], "contemporary": false, "notes": ""}
+{"id": "ar0474", "query": "بيع ملك في المذهب المالكي", "topic": "business", "style": "school", "expected_arabic_concepts": [["بيع"], ["ملك", "يملك", "قبض"]], "contemporary": false, "notes": ""}
+{"id": "ar0475", "query": "خيار", "topic": "business", "style": "keywords", "expected_arabic_concepts": [["خيار"]], "contemporary": false, "notes": ""}
+{"id": "ar0476", "query": "ما حكم خيار", "topic": "business", "style": "hukm", "expected_arabic_concepts": [["خيار"]], "contemporary": false, "notes": ""}
+{"id": "ar0477", "query": "خيار في المذهب الشافعي", "topic": "business", "style": "school", "expected_arabic_concepts": [["خيار"]], "contemporary": false, "notes": ""}
+{"id": "ar0478", "query": "سلم", "topic": "business", "style": "keywords", "expected_arabic_concepts": [["سلم"]], "contemporary": false, "notes": ""}
+{"id": "ar0479", "query": "ما حكم سلم", "topic": "business", "style": "hukm", "expected_arabic_concepts": [["سلم"]], "contemporary": false, "notes": ""}
+{"id": "ar0480", "query": "سلم في المذهب الحنبلي", "topic": "business", "style": "school", "expected_arabic_concepts": [["سلم"]], "contemporary": false, "notes": ""}
+{"id": "ar0481", "query": "شركة", "topic": "business", "style": "keywords", "expected_arabic_concepts": [["شركة"]], "contemporary": false, "notes": ""}
+{"id": "ar0482", "query": "ما حكم شركة", "topic": "business", "style": "hukm", "expected_arabic_concepts": [["شركة"]], "contemporary": false, "notes": ""}
+{"id": "ar0483", "query": "شركة في المذهب الحنفي", "topic": "business", "style": "school", "expected_arabic_concepts": [["شركة"]], "contemporary": false, "notes": ""}
+{"id": "ar0484", "query": "مضاربة", "topic": "business", "style": "keywords", "expected_arabic_concepts": [["مضاربة", "قراض"]], "contemporary": false, "notes": ""}
+{"id": "ar0485", "query": "ما حكم مضاربة", "topic": "business", "style": "hukm", "expected_arabic_concepts": [["مضاربة", "قراض"]], "contemporary": false, "notes": ""}
+{"id": "ar0486", "query": "مضاربة في المذهب المالكي", "topic": "business", "style": "school", "expected_arabic_concepts": [["مضاربة", "قراض"]], "contemporary": false, "notes": ""}
+{"id": "ar0487", "query": "إجارة", "topic": "business", "style": "keywords", "expected_arabic_concepts": [["إجارة", "اجارة"]], "contemporary": false, "notes": ""}
+{"id": "ar0488", "query": "ما حكم إجارة", "topic": "business", "style": "hukm", "expected_arabic_concepts": [["إجارة", "اجارة"]], "contemporary": false, "notes": ""}
+{"id": "ar0489", "query": "إجارة في المذهب الشافعي", "topic": "business", "style": "school", "expected_arabic_concepts": [["إجارة", "اجارة"]], "contemporary": false, "notes": ""}
+{"id": "ar0490", "query": "قرض منفعة", "topic": "business", "style": "keywords", "expected_arabic_concepts": [["قرض"], ["منفعة", "نفع"]], "contemporary": false, "notes": ""}
+{"id": "ar0491", "query": "ما حكم قرض منفعة", "topic": "business", "style": "hukm", "expected_arabic_concepts": [["قرض"], ["منفعة", "نفع"]], "contemporary": false, "notes": ""}
+{"id": "ar0492", "query": "قرض منفعة في المذهب الحنبلي", "topic": "business", "style": "school", "expected_arabic_concepts": [["قرض"], ["منفعة", "نفع"]], "contemporary": false, "notes": ""}
+{"id": "ar0493", "query": "رهن", "topic": "business", "style": "keywords", "expected_arabic_concepts": [["رهن"]], "contemporary": false, "notes": ""}
+{"id": "ar0494", "query": "ما حكم رهن", "topic": "business", "style": "hukm", "expected_arabic_concepts": [["رهن"]], "contemporary": false, "notes": ""}
+{"id": "ar0495", "query": "رهن في المذهب الحنفي", "topic": "business", "style": "school", "expected_arabic_concepts": [["رهن"]], "contemporary": false, "notes": ""}
+{"id": "ar0496", "query": "هبة رجوع", "topic": "business", "style": "keywords", "expected_arabic_concepts": [["هبة"], ["رجوع"]], "contemporary": false, "notes": ""}
+{"id": "ar0497", "query": "ما حكم هبة رجوع", "topic": "business", "style": "hukm", "expected_arabic_concepts": [["هبة"], ["رجوع"]], "contemporary": false, "notes": ""}
+{"id": "ar0498", "query": "هبة رجوع في المذهب المالكي", "topic": "business", "style": "school", "expected_arabic_concepts": [["هبة"], ["رجوع"]], "contemporary": false, "notes": ""}
+{"id": "ar0499", "query": "وقف", "topic": "business", "style": "keywords", "expected_arabic_concepts": [["وقف"]], "contemporary": false, "notes": ""}
+{"id": "ar0500", "query": "ما حكم وقف", "topic": "business", "style": "hukm", "expected_arabic_concepts": [["وقف"]], "contemporary": false, "notes": ""}
+{"id": "ar0501", "query": "وقف في المذهب الشافعي", "topic": "business", "style": "school", "expected_arabic_concepts": [["وقف"]], "contemporary": false, "notes": ""}
+{"id": "ar0502", "query": "ربا", "topic": "business", "style": "keywords", "expected_arabic_concepts": [["ربا", "فائدة"]], "contemporary": true, "notes": ""}
+{"id": "ar0503", "query": "ما حكم ربا", "topic": "business", "style": "hukm", "expected_arabic_concepts": [["ربا", "فائدة"]], "contemporary": true, "notes": ""}
+{"id": "ar0504", "query": "ربا في المذهب الحنبلي", "topic": "business", "style": "school", "expected_arabic_concepts": [["ربا", "فائدة"]], "contemporary": true, "notes": ""}
+{"id": "ar0505", "query": "احتكار", "topic": "business", "style": "keywords", "expected_arabic_concepts": [["احتكار"]], "contemporary": false, "notes": ""}
+{"id": "ar0506", "query": "ما حكم احتكار", "topic": "business", "style": "hukm", "expected_arabic_concepts": [["احتكار"]], "contemporary": false, "notes": ""}
+{"id": "ar0507", "query": "احتكار في المذهب الحنفي", "topic": "business", "style": "school", "expected_arabic_concepts": [["احتكار"]], "contemporary": false, "notes": ""}
+{"id": "ar0508", "query": "تسعير", "topic": "business", "style": "keywords", "expected_arabic_concepts": [["تسعير"]], "contemporary": false, "notes": ""}
+{"id": "ar0509", "query": "ما حكم تسعير", "topic": "business", "style": "hukm", "expected_arabic_concepts": [["تسعير"]], "contemporary": false, "notes": ""}
+{"id": "ar0510", "query": "تسعير في المذهب المالكي", "topic": "business", "style": "school", "expected_arabic_concepts": [["تسعير"]], "contemporary": false, "notes": ""}
+{"id": "ar0511", "query": "بيع كلب", "topic": "business", "style": "keywords", "expected_arabic_concepts": [["بيع"], ["كلب"]], "contemporary": false, "notes": ""}
+{"id": "ar0512", "query": "ما حكم بيع كلب", "topic": "business", "style": "hukm", "expected_arabic_concepts": [["بيع"], ["كلب"]], "contemporary": false, "notes": ""}
+{"id": "ar0513", "query": "بيع كلب في المذهب الشافعي", "topic": "business", "style": "school", "expected_arabic_concepts": [["بيع"], ["كلب"]], "contemporary": false, "notes": ""}
+{"id": "ar0514", "query": "لقطة", "topic": "business", "style": "keywords", "expected_arabic_concepts": [["لقطة"]], "contemporary": false, "notes": ""}
+{"id": "ar0515", "query": "ما حكم لقطة", "topic": "business", "style": "hukm", "expected_arabic_concepts": [["لقطة"]], "contemporary": false, "notes": ""}
+{"id": "ar0516", "query": "لقطة في المذهب الحنبلي", "topic": "business", "style": "school", "expected_arabic_concepts": [["لقطة"]], "contemporary": false, "notes": ""}
+{"id": "ar0517", "query": "ضمان", "topic": "business", "style": "keywords", "expected_arabic_concepts": [["ضمان", "كفالة"]], "contemporary": false, "notes": ""}
+{"id": "ar0518", "query": "ما حكم ضمان", "topic": "business", "style": "hukm", "expected_arabic_concepts": [["ضمان", "كفالة"]], "contemporary": false, "notes": ""}
+{"id": "ar0519", "query": "ضمان في المذهب الحنفي", "topic": "business", "style": "school", "expected_arabic_concepts": [["ضمان", "كفالة"]], "contemporary": false, "notes": ""}
+{"id": "ar0520", "query": "وكالة", "topic": "business", "style": "keywords", "expected_arabic_concepts": [["وكالة", "وكيل"]], "contemporary": false, "notes": ""}
+{"id": "ar0521", "query": "ما حكم وكالة", "topic": "business", "style": "hukm", "expected_arabic_concepts": [["وكالة", "وكيل"]], "contemporary": false, "notes": ""}
+{"id": "ar0522", "query": "وكالة في المذهب المالكي", "topic": "business", "style": "school", "expected_arabic_concepts": [["وكالة", "وكيل"]], "contemporary": false, "notes": ""}
+{"id": "ar0523", "query": "ذبح", "topic": "food", "style": "keywords", "expected_arabic_concepts": [["ذبح", "ذكاة"]], "contemporary": false, "notes": ""}
+{"id": "ar0524", "query": "ما حكم ذبح", "topic": "food", "style": "hukm", "expected_arabic_concepts": [["ذبح", "ذكاة"]], "contemporary": false, "notes": ""}
+{"id": "ar0525", "query": "ذبح في المذهب الشافعي", "topic": "food", "style": "school", "expected_arabic_concepts": [["ذبح", "ذكاة"]], "contemporary": false, "notes": ""}
+{"id": "ar0526", "query": "تسمية ذبح", "topic": "food", "style": "keywords", "expected_arabic_concepts": [["تسمية"], ["ذبح", "ذبيحة", "ذكاة"]], "contemporary": false, "notes": ""}
+{"id": "ar0527", "query": "ما حكم تسمية ذبح", "topic": "food", "style": "hukm", "expected_arabic_concepts": [["تسمية"], ["ذبح", "ذبيحة", "ذكاة"]], "contemporary": false, "notes": ""}
+{"id": "ar0528", "query": "تسمية ذبح في المذهب الحنبلي", "topic": "food", "style": "school", "expected_arabic_concepts": [["تسمية"], ["ذبح", "ذبيحة", "ذكاة"]], "contemporary": false, "notes": ""}
+{"id": "ar0529", "query": "ذبيحة كتابي", "topic": "food", "style": "keywords", "expected_arabic_concepts": [["ذبيحة"], ["كتابي", "كتاب"]], "contemporary": false, "notes": ""}
+{"id": "ar0530", "query": "ما حكم ذبيحة كتابي", "topic": "food", "style": "hukm", "expected_arabic_concepts": [["ذبيحة"], ["كتابي", "كتاب"]], "contemporary": false, "notes": ""}
+{"id": "ar0531", "query": "ذبيحة كتابي في المذهب الحنفي", "topic": "food", "style": "school", "expected_arabic_concepts": [["ذبيحة"], ["كتابي", "كتاب"]], "contemporary": false, "notes": ""}
+{"id": "ar0532", "query": "ذبح آلة", "topic": "food", "style": "keywords", "expected_arabic_concepts": [["ذبح"], ["آلة"]], "contemporary": true, "notes": ""}
+{"id": "ar0533", "query": "ما حكم ذبح آلة", "topic": "food", "style": "hukm", "expected_arabic_concepts": [["ذبح"], ["آلة"]], "contemporary": true, "notes": ""}
+{"id": "ar0534", "query": "ذبح آلة في المذهب المالكي", "topic": "food", "style": "school", "expected_arabic_concepts": [["ذبح"], ["آلة"]], "contemporary": true, "notes": ""}
+{"id": "ar0535", "query": "سمك", "topic": "food", "style": "keywords", "expected_arabic_concepts": [["سمك", "بحر"]], "contemporary": false, "notes": ""}
+{"id": "ar0536", "query": "ما حكم سمك", "topic": "food", "style": "hukm", "expected_arabic_concepts": [["سمك", "بحر"]], "contemporary": false, "notes": ""}
+{"id": "ar0537", "query": "سمك في المذهب الشافعي", "topic": "food", "style": "school", "expected_arabic_concepts": [["سمك", "بحر"]], "contemporary": false, "notes": ""}
+{"id": "ar0538", "query": "سرطان", "topic": "food", "style": "keywords", "expected_arabic_concepts": [["سرطان"]], "contemporary": false, "notes": ""}
+{"id": "ar0539", "query": "ما حكم سرطان", "topic": "food", "style": "hukm", "expected_arabic_concepts": [["سرطان"]], "contemporary": false, "notes": ""}
+{"id": "ar0540", "query": "سرطان في المذهب الحنبلي", "topic": "food", "style": "school", "expected_arabic_concepts": [["سرطان"]], "contemporary": false, "notes": ""}
+{"id": "ar0541", "query": "خيل", "topic": "food", "style": "keywords", "expected_arabic_concepts": [["خيل", "فرس"]], "contemporary": false, "notes": ""}
+{"id": "ar0542", "query": "ما حكم خيل", "topic": "food", "style": "hukm", "expected_arabic_concepts": [["خيل", "فرس"]], "contemporary": false, "notes": ""}
+{"id": "ar0543", "query": "خيل في المذهب الحنفي", "topic": "food", "style": "school", "expected_arabic_concepts": [["خيل", "فرس"]], "contemporary": false, "notes": ""}
+{"id": "ar0544", "query": "حمار", "topic": "food", "style": "keywords", "expected_arabic_concepts": [["حمار", "حمر"]], "contemporary": false, "notes": ""}
+{"id": "ar0545", "query": "ما حكم حمار", "topic": "food", "style": "hukm", "expected_arabic_concepts": [["حمار", "حمر"]], "contemporary": false, "notes": ""}
+{"id": "ar0546", "query": "حمار في المذهب المالكي", "topic": "food", "style": "school", "expected_arabic_concepts": [["حمار", "حمر"]], "contemporary": false, "notes": ""}
+{"id": "ar0547", "query": "صيد كلب", "topic": "food", "style": "keywords", "expected_arabic_concepts": [["صيد"], ["كلب"]], "contemporary": false, "notes": ""}
+{"id": "ar0548", "query": "ما حكم صيد كلب", "topic": "food", "style": "hukm", "expected_arabic_concepts": [["صيد"], ["كلب"]], "contemporary": false, "notes": ""}
+{"id": "ar0549", "query": "صيد كلب في المذهب الشافعي", "topic": "food", "style": "school", "expected_arabic_concepts": [["صيد"], ["كلب"]], "contemporary": false, "notes": ""}
+{"id": "ar0550", "query": "خمر", "topic": "food", "style": "keywords", "expected_arabic_concepts": [["خمر", "مسكر"]], "contemporary": false, "notes": ""}
+{"id": "ar0551", "query": "ما حكم خمر", "topic": "food", "style": "hukm", "expected_arabic_concepts": [["خمر", "مسكر"]], "contemporary": false, "notes": ""}
+{"id": "ar0552", "query": "خمر في المذهب الحنبلي", "topic": "food", "style": "school", "expected_arabic_concepts": [["خمر", "مسكر"]], "contemporary": false, "notes": ""}
+{"id": "ar0553", "query": "خل", "topic": "food", "style": "keywords", "expected_arabic_concepts": [["خل"]], "contemporary": false, "notes": ""}
+{"id": "ar0554", "query": "ما حكم خل", "topic": "food", "style": "hukm", "expected_arabic_concepts": [["خل"]], "contemporary": false, "notes": ""}
+{"id": "ar0555", "query": "خل في المذهب الحنفي", "topic": "food", "style": "school", "expected_arabic_concepts": [["خل"]], "contemporary": false, "notes": ""}
+{"id": "ar0556", "query": "جراد", "topic": "food", "style": "keywords", "expected_arabic_concepts": [["جراد"]], "contemporary": false, "notes": ""}
+{"id": "ar0557", "query": "ما حكم جراد", "topic": "food", "style": "hukm", "expected_arabic_concepts": [["جراد"]], "contemporary": false, "notes": ""}
+{"id": "ar0558", "query": "جراد في المذهب المالكي", "topic": "food", "style": "school", "expected_arabic_concepts": [["جراد"]], "contemporary": false, "notes": ""}
+{"id": "ar0559", "query": "ميتة", "topic": "food", "style": "keywords", "expected_arabic_concepts": [["ميتة"]], "contemporary": false, "notes": ""}
+{"id": "ar0560", "query": "ما حكم ميتة", "topic": "food", "style": "hukm", "expected_arabic_concepts": [["ميتة"]], "contemporary": false, "notes": ""}
+{"id": "ar0561", "query": "ميتة في المذهب الشافعي", "topic": "food", "style": "school", "expected_arabic_concepts": [["ميتة"]], "contemporary": false, "notes": ""}
+{"id": "ar0562", "query": "حشرات", "topic": "food", "style": "keywords", "expected_arabic_concepts": [["حشرات", "حشرة"]], "contemporary": false, "notes": ""}
+{"id": "ar0563", "query": "ما حكم حشرات", "topic": "food", "style": "hukm", "expected_arabic_concepts": [["حشرات", "حشرة"]], "contemporary": false, "notes": ""}
+{"id": "ar0564", "query": "حشرات في المذهب الحنبلي", "topic": "food", "style": "school", "expected_arabic_concepts": [["حشرات", "حشرة"]], "contemporary": false, "notes": ""}
+{"id": "ar0565", "query": "كفارة يمين", "topic": "oaths", "style": "keywords", "expected_arabic_concepts": [["كفارة"], ["يمين"]], "contemporary": false, "notes": ""}
+{"id": "ar0566", "query": "ما حكم كفارة يمين", "topic": "oaths", "style": "hukm", "expected_arabic_concepts": [["كفارة"], ["يمين"]], "contemporary": false, "notes": ""}
+{"id": "ar0567", "query": "كفارة يمين في المذهب الحنفي", "topic": "oaths", "style": "school", "expected_arabic_concepts": [["كفارة"], ["يمين"]], "contemporary": false, "notes": ""}
+{"id": "ar0568", "query": "حلف غير", "topic": "oaths", "style": "keywords", "expected_arabic_concepts": [["حلف", "يمين"], ["غير"]], "contemporary": false, "notes": ""}
+{"id": "ar0569", "query": "ما حكم حلف غير", "topic": "oaths", "style": "hukm", "expected_arabic_concepts": [["حلف", "يمين"], ["غير"]], "contemporary": false, "notes": ""}
+{"id": "ar0570", "query": "حلف غير في المذهب المالكي", "topic": "oaths", "style": "school", "expected_arabic_concepts": [["حلف", "يمين"], ["غير"]], "contemporary": false, "notes": ""}
+{"id": "ar0571", "query": "نذر", "topic": "oaths", "style": "keywords", "expected_arabic_concepts": [["نذر"]], "contemporary": false, "notes": ""}
+{"id": "ar0572", "query": "ما حكم نذر", "topic": "oaths", "style": "hukm", "expected_arabic_concepts": [["نذر"]], "contemporary": false, "notes": ""}
+{"id": "ar0573", "query": "نذر في المذهب الشافعي", "topic": "oaths", "style": "school", "expected_arabic_concepts": [["نذر"]], "contemporary": false, "notes": ""}
+{"id": "ar0574", "query": "حلف مصحف", "topic": "oaths", "style": "keywords", "expected_arabic_concepts": [["حلف", "يمين"], ["مصحف", "قرآن"]], "contemporary": false, "notes": ""}
+{"id": "ar0575", "query": "ما حكم حلف مصحف", "topic": "oaths", "style": "hukm", "expected_arabic_concepts": [["حلف", "يمين"], ["مصحف", "قرآن"]], "contemporary": false, "notes": ""}
+{"id": "ar0576", "query": "حلف مصحف في المذهب الحنبلي", "topic": "oaths", "style": "school", "expected_arabic_concepts": [["حلف", "يمين"], ["مصحف", "قرآن"]], "contemporary": false, "notes": ""}
+{"id": "ar0577", "query": "حرير", "topic": "dress", "style": "keywords", "expected_arabic_concepts": [["حرير"]], "contemporary": false, "notes": ""}
+{"id": "ar0578", "query": "ما حكم حرير", "topic": "dress", "style": "hukm", "expected_arabic_concepts": [["حرير"]], "contemporary": false, "notes": ""}
+{"id": "ar0579", "query": "حرير في المذهب الحنفي", "topic": "dress", "style": "school", "expected_arabic_concepts": [["حرير"]], "contemporary": false, "notes": ""}
+{"id": "ar0580", "query": "ذهب رجال", "topic": "dress", "style": "keywords", "expected_arabic_concepts": [["ذهب"], ["رجال", "رجل", "ذكور"]], "contemporary": false, "notes": ""}
+{"id": "ar0581", "query": "ما حكم ذهب رجال", "topic": "dress", "style": "hukm", "expected_arabic_concepts": [["ذهب"], ["رجال", "رجل", "ذكور"]], "contemporary": false, "notes": ""}
+{"id": "ar0582", "query": "ذهب رجال في المذهب المالكي", "topic": "dress", "style": "school", "expected_arabic_concepts": [["ذهب"], ["رجال", "رجل", "ذكور"]], "contemporary": false, "notes": ""}
+{"id": "ar0583", "query": "خاتم", "topic": "dress", "style": "keywords", "expected_arabic_concepts": [["خاتم"]], "contemporary": false, "notes": ""}
+{"id": "ar0584", "query": "ما حكم خاتم", "topic": "dress", "style": "hukm", "expected_arabic_concepts": [["خاتم"]], "contemporary": false, "notes": ""}
+{"id": "ar0585", "query": "خاتم في المذهب الشافعي", "topic": "dress", "style": "school", "expected_arabic_concepts": [["خاتم"]], "contemporary": false, "notes": ""}
+{"id": "ar0586", "query": "لحية", "topic": "dress", "style": "keywords", "expected_arabic_concepts": [["لحية"]], "contemporary": false, "notes": ""}
+{"id": "ar0587", "query": "ما حكم لحية", "topic": "dress", "style": "hukm", "expected_arabic_concepts": [["لحية"]], "contemporary": false, "notes": ""}
+{"id": "ar0588", "query": "لحية في المذهب الحنبلي", "topic": "dress", "style": "school", "expected_arabic_concepts": [["لحية"]], "contemporary": false, "notes": ""}
+{"id": "ar0589", "query": "خضاب", "topic": "dress", "style": "keywords", "expected_arabic_concepts": [["خضاب", "صبغ", "سواد"]], "contemporary": false, "notes": ""}
+{"id": "ar0590", "query": "ما حكم خضاب", "topic": "dress", "style": "hukm", "expected_arabic_concepts": [["خضاب", "صبغ", "سواد"]], "contemporary": false, "notes": ""}
+{"id": "ar0591", "query": "خضاب في المذهب الحنفي", "topic": "dress", "style": "school", "expected_arabic_concepts": [["خضاب", "صبغ", "سواد"]], "contemporary": false, "notes": ""}
+{"id": "ar0592", "query": "وشم", "topic": "dress", "style": "keywords", "expected_arabic_concepts": [["وشم"]], "contemporary": false, "notes": ""}
+{"id": "ar0593", "query": "ما حكم وشم", "topic": "dress", "style": "hukm", "expected_arabic_concepts": [["وشم"]], "contemporary": false, "notes": ""}
+{"id": "ar0594", "query": "وشم في المذهب المالكي", "topic": "dress", "style": "school", "expected_arabic_concepts": [["وشم"]], "contemporary": false, "notes": ""}
+{"id": "ar0595", "query": "وجه مرأة", "topic": "dress", "style": "keywords", "expected_arabic_concepts": [["وجه"], ["مرأة", "امرأة", "نقاب"]], "contemporary": false, "notes": ""}
+{"id": "ar0596", "query": "ما حكم وجه مرأة", "topic": "dress", "style": "hukm", "expected_arabic_concepts": [["وجه"], ["مرأة", "امرأة", "نقاب"]], "contemporary": false, "notes": ""}
+{"id": "ar0597", "query": "وجه مرأة في المذهب الشافعي", "topic": "dress", "style": "school", "expected_arabic_concepts": [["وجه"], ["مرأة", "امرأة", "نقاب"]], "contemporary": false, "notes": ""}
+{"id": "ar0598", "query": "وصل شعر", "topic": "dress", "style": "keywords", "expected_arabic_concepts": [["وصل"], ["شعر"]], "contemporary": false, "notes": ""}
+{"id": "ar0599", "query": "ما حكم وصل شعر", "topic": "dress", "style": "hukm", "expected_arabic_concepts": [["وصل"], ["شعر"]], "contemporary": false, "notes": ""}
+{"id": "ar0600", "query": "وصل شعر في المذهب الحنبلي", "topic": "dress", "style": "school", "expected_arabic_concepts": [["وصل"], ["شعر"]], "contemporary": false, "notes": ""}
+{"id": "ar0601", "query": "إسبال", "topic": "dress", "style": "keywords", "expected_arabic_concepts": [["إسبال", "إزار", "ازار"]], "contemporary": false, "notes": ""}
+{"id": "ar0602", "query": "ما حكم إسبال", "topic": "dress", "style": "hukm", "expected_arabic_concepts": [["إسبال", "إزار", "ازار"]], "contemporary": false, "notes": ""}
+{"id": "ar0603", "query": "إسبال في المذهب الحنفي", "topic": "dress", "style": "school", "expected_arabic_concepts": [["إسبال", "إزار", "ازار"]], "contemporary": false, "notes": ""}
+{"id": "ar0604", "query": "طيب مرأة", "topic": "dress", "style": "keywords", "expected_arabic_concepts": [["طيب", "عطر"], ["مرأة", "امرأة", "نساء"]], "contemporary": false, "notes": ""}
+{"id": "ar0605", "query": "ما حكم طيب مرأة", "topic": "dress", "style": "hukm", "expected_arabic_concepts": [["طيب", "عطر"], ["مرأة", "امرأة", "نساء"]], "contemporary": false, "notes": ""}
+{"id": "ar0606", "query": "طيب مرأة في المذهب المالكي", "topic": "dress", "style": "school", "expected_arabic_concepts": [["طيب", "عطر"], ["مرأة", "امرأة", "نساء"]], "contemporary": false, "notes": ""}
+{"id": "ar0607", "query": "نمص", "topic": "dress", "style": "keywords", "expected_arabic_concepts": [["نمص"]], "contemporary": false, "notes": ""}
+{"id": "ar0608", "query": "ما حكم نمص", "topic": "dress", "style": "hukm", "expected_arabic_concepts": [["نمص"]], "contemporary": false, "notes": ""}
+{"id": "ar0609", "query": "نمص في المذهب الشافعي", "topic": "dress", "style": "school", "expected_arabic_concepts": [["نمص"]], "contemporary": false, "notes": ""}
+{"id": "ar0610", "query": "صورة", "topic": "dress", "style": "keywords", "expected_arabic_concepts": [["صورة", "تصوير", "صور"]], "contemporary": true, "notes": ""}
+{"id": "ar0611", "query": "ما حكم صورة", "topic": "dress", "style": "hukm", "expected_arabic_concepts": [["صورة", "تصوير", "صور"]], "contemporary": true, "notes": ""}
+{"id": "ar0612", "query": "صورة في المذهب الحنبلي", "topic": "dress", "style": "school", "expected_arabic_concepts": [["صورة", "تصوير", "صور"]], "contemporary": true, "notes": ""}
+{"id": "ar0613", "query": "شطرنج", "topic": "recreation", "style": "keywords", "expected_arabic_concepts": [["شطرنج"]], "contemporary": false, "notes": ""}
+{"id": "ar0614", "query": "ما حكم شطرنج", "topic": "recreation", "style": "hukm", "expected_arabic_concepts": [["شطرنج"]], "contemporary": false, "notes": ""}
+{"id": "ar0615", "query": "شطرنج في المذهب الحنفي", "topic": "recreation", "style": "school", "expected_arabic_concepts": [["شطرنج"]], "contemporary": false, "notes": ""}
+{"id": "ar0616", "query": "نرد", "topic": "recreation", "style": "keywords", "expected_arabic_concepts": [["نرد"]], "contemporary": false, "notes": ""}
+{"id": "ar0617", "query": "ما حكم نرد", "topic": "recreation", "style": "hukm", "expected_arabic_concepts": [["نرد"]], "contemporary": false, "notes": ""}
+{"id": "ar0618", "query": "نرد في المذهب المالكي", "topic": "recreation", "style": "school", "expected_arabic_concepts": [["نرد"]], "contemporary": false, "notes": ""}
+{"id": "ar0619", "query": "غناء", "topic": "recreation", "style": "keywords", "expected_arabic_concepts": [["غناء", "معازف", "ملاهي", "سماع"]], "contemporary": false, "notes": ""}
+{"id": "ar0620", "query": "ما حكم غناء", "topic": "recreation", "style": "hukm", "expected_arabic_concepts": [["غناء", "معازف", "ملاهي", "سماع"]], "contemporary": false, "notes": ""}
+{"id": "ar0621", "query": "غناء في المذهب الشافعي", "topic": "recreation", "style": "school", "expected_arabic_concepts": [["غناء", "معازف", "ملاهي", "سماع"]], "contemporary": false, "notes": ""}
+{"id": "ar0622", "query": "دف", "topic": "recreation", "style": "keywords", "expected_arabic_concepts": [["دف"]], "contemporary": false, "notes": ""}
+{"id": "ar0623", "query": "ما حكم دف", "topic": "recreation", "style": "hukm", "expected_arabic_concepts": [["دف"]], "contemporary": false, "notes": ""}
+{"id": "ar0624", "query": "دف في المذهب الحنبلي", "topic": "recreation", "style": "school", "expected_arabic_concepts": [["دف"]], "contemporary": false, "notes": ""}
+{"id": "ar0625", "query": "غناء", "topic": "recreation", "style": "keywords", "expected_arabic_concepts": [["غناء"]], "contemporary": false, "notes": ""}
+{"id": "ar0626", "query": "ما حكم غناء", "topic": "recreation", "style": "hukm", "expected_arabic_concepts": [["غناء"]], "contemporary": false, "notes": ""}
+{"id": "ar0627", "query": "غناء في المذهب الحنفي", "topic": "recreation", "style": "school", "expected_arabic_concepts": [["غناء"]], "contemporary": false, "notes": ""}
+{"id": "ar0628", "query": "قمار", "topic": "recreation", "style": "keywords", "expected_arabic_concepts": [["قمار", "ميسر"]], "contemporary": false, "notes": ""}
+{"id": "ar0629", "query": "ما حكم قمار", "topic": "recreation", "style": "hukm", "expected_arabic_concepts": [["قمار", "ميسر"]], "contemporary": false, "notes": ""}
+{"id": "ar0630", "query": "قمار في المذهب المالكي", "topic": "recreation", "style": "school", "expected_arabic_concepts": [["قمار", "ميسر"]], "contemporary": false, "notes": ""}
+{"id": "ar0631", "query": "سبق", "topic": "recreation", "style": "keywords", "expected_arabic_concepts": [["سبق", "مسابقة"]], "contemporary": false, "notes": ""}
+{"id": "ar0632", "query": "ما حكم سبق", "topic": "recreation", "style": "hukm", "expected_arabic_concepts": [["سبق", "مسابقة"]], "contemporary": false, "notes": ""}
+{"id": "ar0633", "query": "سبق في المذهب الشافعي", "topic": "recreation", "style": "school", "expected_arabic_concepts": [["سبق", "مسابقة"]], "contemporary": false, "notes": ""}
+{"id": "ar0634", "query": "سباحة", "topic": "recreation", "style": "keywords", "expected_arabic_concepts": [["سباحة"]], "contemporary": false, "notes": ""}
+{"id": "ar0635", "query": "ما حكم سباحة", "topic": "recreation", "style": "hukm", "expected_arabic_concepts": [["سباحة"]], "contemporary": false, "notes": ""}
+{"id": "ar0636", "query": "سباحة في المذهب الحنبلي", "topic": "recreation", "style": "school", "expected_arabic_concepts": [["سباحة"]], "contemporary": false, "notes": ""}
+{"id": "ar0637", "query": "رمي", "topic": "recreation", "style": "keywords", "expected_arabic_concepts": [["رمي"]], "contemporary": false, "notes": ""}
+{"id": "ar0638", "query": "ما حكم رمي", "topic": "recreation", "style": "hukm", "expected_arabic_concepts": [["رمي"]], "contemporary": false, "notes": ""}
+{"id": "ar0639", "query": "رمي في المذهب الحنفي", "topic": "recreation", "style": "school", "expected_arabic_concepts": [["رمي"]], "contemporary": false, "notes": ""}
+{"id": "ar0640", "query": "رقص", "topic": "recreation", "style": "keywords", "expected_arabic_concepts": [["رقص"]], "contemporary": false, "notes": ""}
+{"id": "ar0641", "query": "ما حكم رقص", "topic": "recreation", "style": "hukm", "expected_arabic_concepts": [["رقص"]], "contemporary": false, "notes": ""}
+{"id": "ar0642", "query": "رقص في المذهب المالكي", "topic": "recreation", "style": "school", "expected_arabic_concepts": [["رقص"]], "contemporary": false, "notes": ""}
+{"id": "ar0643", "query": "حمام", "topic": "recreation", "style": "keywords", "expected_arabic_concepts": [["حمام"]], "contemporary": false, "notes": ""}
+{"id": "ar0644", "query": "ما حكم حمام", "topic": "recreation", "style": "hukm", "expected_arabic_concepts": [["حمام"]], "contemporary": false, "notes": ""}
+{"id": "ar0645", "query": "حمام في المذهب الشافعي", "topic": "recreation", "style": "school", "expected_arabic_concepts": [["حمام"]], "contemporary": false, "notes": ""}
+{"id": "ar0646", "query": "سرقة", "topic": "crimes", "style": "keywords", "expected_arabic_concepts": [["سرقة", "سارق"]], "contemporary": false, "notes": ""}
+{"id": "ar0647", "query": "ما حكم سرقة", "topic": "crimes", "style": "hukm", "expected_arabic_concepts": [["سرقة", "سارق"]], "contemporary": false, "notes": ""}
+{"id": "ar0648", "query": "سرقة في المذهب الحنبلي", "topic": "crimes", "style": "school", "expected_arabic_concepts": [["سرقة", "سارق"]], "contemporary": false, "notes": ""}
+{"id": "ar0649", "query": "قطع نصاب", "topic": "crimes", "style": "keywords", "expected_arabic_concepts": [["قطع"], ["نصاب", "سرقة"]], "contemporary": false, "notes": ""}
+{"id": "ar0650", "query": "ما حكم قطع نصاب", "topic": "crimes", "style": "hukm", "expected_arabic_concepts": [["قطع"], ["نصاب", "سرقة"]], "contemporary": false, "notes": ""}
+{"id": "ar0651", "query": "قطع نصاب في المذهب الحنفي", "topic": "crimes", "style": "school", "expected_arabic_concepts": [["قطع"], ["نصاب", "سرقة"]], "contemporary": false, "notes": ""}
+{"id": "ar0652", "query": "زنا", "topic": "crimes", "style": "keywords", "expected_arabic_concepts": [["زنا", "زاني"]], "contemporary": false, "notes": ""}
+{"id": "ar0653", "query": "ما حكم زنا", "topic": "crimes", "style": "hukm", "expected_arabic_concepts": [["زنا", "زاني"]], "contemporary": false, "notes": ""}
+{"id": "ar0654", "query": "زنا في المذهب المالكي", "topic": "crimes", "style": "school", "expected_arabic_concepts": [["زنا", "زاني"]], "contemporary": false, "notes": ""}
+{"id": "ar0655", "query": "حد شرب", "topic": "crimes", "style": "keywords", "expected_arabic_concepts": [["حد"], ["شرب", "خمر", "شارب"]], "contemporary": false, "notes": ""}
+{"id": "ar0656", "query": "ما حكم حد شرب", "topic": "crimes", "style": "hukm", "expected_arabic_concepts": [["حد"], ["شرب", "خمر", "شارب"]], "contemporary": false, "notes": ""}
+{"id": "ar0657", "query": "حد شرب في المذهب الشافعي", "topic": "crimes", "style": "school", "expected_arabic_concepts": [["حد"], ["شرب", "خمر", "شارب"]], "contemporary": false, "notes": ""}
+{"id": "ar0658", "query": "قذف", "topic": "crimes", "style": "keywords", "expected_arabic_concepts": [["قذف"]], "contemporary": false, "notes": ""}
+{"id": "ar0659", "query": "ما حكم قذف", "topic": "crimes", "style": "hukm", "expected_arabic_concepts": [["قذف"]], "contemporary": false, "notes": ""}
+{"id": "ar0660", "query": "قذف في المذهب الحنبلي", "topic": "crimes", "style": "school", "expected_arabic_concepts": [["قذف"]], "contemporary": false, "notes": ""}
+{"id": "ar0661", "query": "قصاص", "topic": "crimes", "style": "keywords", "expected_arabic_concepts": [["قصاص", "قود"]], "contemporary": false, "notes": ""}
+{"id": "ar0662", "query": "ما حكم قصاص", "topic": "crimes", "style": "hukm", "expected_arabic_concepts": [["قصاص", "قود"]], "contemporary": false, "notes": ""}
+{"id": "ar0663", "query": "قصاص في المذهب الحنفي", "topic": "crimes", "style": "school", "expected_arabic_concepts": [["قصاص", "قود"]], "contemporary": false, "notes": ""}
+{"id": "ar0664", "query": "دية", "topic": "crimes", "style": "keywords", "expected_arabic_concepts": [["دية"]], "contemporary": false, "notes": ""}
+{"id": "ar0665", "query": "ما حكم دية", "topic": "crimes", "style": "hukm", "expected_arabic_concepts": [["دية"]], "contemporary": false, "notes": ""}
+{"id": "ar0666", "query": "دية في المذهب المالكي", "topic": "crimes", "style": "school", "expected_arabic_concepts": [["دية"]], "contemporary": false, "notes": ""}
+{"id": "ar0667", "query": "ردة", "topic": "crimes", "style": "keywords", "expected_arabic_concepts": [["ردة", "مرتد"]], "contemporary": false, "notes": ""}
+{"id": "ar0668", "query": "ما حكم ردة", "topic": "crimes", "style": "hukm", "expected_arabic_concepts": [["ردة", "مرتد"]], "contemporary": false, "notes": ""}
+{"id": "ar0669", "query": "ردة في المذهب الشافعي", "topic": "crimes", "style": "school", "expected_arabic_concepts": [["ردة", "مرتد"]], "contemporary": false, "notes": ""}
+{"id": "ar0670", "query": "صائل", "topic": "crimes", "style": "keywords", "expected_arabic_concepts": [["صائل", "دفع"]], "contemporary": false, "notes": ""}
+{"id": "ar0671", "query": "ما حكم صائل", "topic": "crimes", "style": "hukm", "expected_arabic_concepts": [["صائل", "دفع"]], "contemporary": false, "notes": ""}
+{"id": "ar0672", "query": "صائل في المذهب الحنبلي", "topic": "crimes", "style": "school", "expected_arabic_concepts": [["صائل", "دفع"]], "contemporary": false, "notes": ""}
+{"id": "ar0673", "query": "شهادة نساء", "topic": "judiciary", "style": "keywords", "expected_arabic_concepts": [["شهادة"], ["نساء", "امرأة", "مرأة"]], "contemporary": false, "notes": ""}
+{"id": "ar0674", "query": "ما حكم شهادة نساء", "topic": "judiciary", "style": "hukm", "expected_arabic_concepts": [["شهادة"], ["نساء", "امرأة", "مرأة"]], "contemporary": false, "notes": ""}
+{"id": "ar0675", "query": "شهادة نساء في المذهب الحنفي", "topic": "judiciary", "style": "school", "expected_arabic_concepts": [["شهادة"], ["نساء", "امرأة", "مرأة"]], "contemporary": false, "notes": ""}
+{"id": "ar0676", "query": "قاضي", "topic": "judiciary", "style": "keywords", "expected_arabic_concepts": [["قاضي", "قضاء"]], "contemporary": false, "notes": ""}
+{"id": "ar0677", "query": "ما حكم قاضي", "topic": "judiciary", "style": "hukm", "expected_arabic_concepts": [["قاضي", "قضاء"]], "contemporary": false, "notes": ""}
+{"id": "ar0678", "query": "قاضي في المذهب المالكي", "topic": "judiciary", "style": "school", "expected_arabic_concepts": [["قاضي", "قضاء"]], "contemporary": false, "notes": ""}
+{"id": "ar0679", "query": "يمين مدعى", "topic": "judiciary", "style": "keywords", "expected_arabic_concepts": [["يمين"], ["مدعى", "عليه"]], "contemporary": false, "notes": ""}
+{"id": "ar0680", "query": "ما حكم يمين مدعى", "topic": "judiciary", "style": "hukm", "expected_arabic_concepts": [["يمين"], ["مدعى", "عليه"]], "contemporary": false, "notes": ""}
+{"id": "ar0681", "query": "يمين مدعى في المذهب الشافعي", "topic": "judiciary", "style": "school", "expected_arabic_concepts": [["يمين"], ["مدعى", "عليه"]], "contemporary": false, "notes": ""}
+{"id": "ar0682", "query": "جهاد", "topic": "jihad", "style": "keywords", "expected_arabic_concepts": [["جهاد"]], "contemporary": false, "notes": ""}
+{"id": "ar0683", "query": "ما حكم جهاد", "topic": "jihad", "style": "hukm", "expected_arabic_concepts": [["جهاد"]], "contemporary": false, "notes": ""}
+{"id": "ar0684", "query": "جهاد في المذهب الحنبلي", "topic": "jihad", "style": "school", "expected_arabic_concepts": [["جهاد"]], "contemporary": false, "notes": ""}
+{"id": "ar0685", "query": "هدنة", "topic": "jihad", "style": "keywords", "expected_arabic_concepts": [["هدنة", "صلح"]], "contemporary": false, "notes": ""}
+{"id": "ar0686", "query": "ما حكم هدنة", "topic": "jihad", "style": "hukm", "expected_arabic_concepts": [["هدنة", "صلح"]], "contemporary": false, "notes": ""}
+{"id": "ar0687", "query": "هدنة في المذهب الحنفي", "topic": "jihad", "style": "school", "expected_arabic_concepts": [["هدنة", "صلح"]], "contemporary": false, "notes": ""}
+{"id": "ar0688", "query": "أسرى", "topic": "jihad", "style": "keywords", "expected_arabic_concepts": [["أسرى", "أسير"]], "contemporary": false, "notes": ""}
+{"id": "ar0689", "query": "ما حكم أسرى", "topic": "jihad", "style": "hukm", "expected_arabic_concepts": [["أسرى", "أسير"]], "contemporary": false, "notes": ""}
+{"id": "ar0690", "query": "أسرى في المذهب المالكي", "topic": "jihad", "style": "school", "expected_arabic_concepts": [["أسرى", "أسير"]], "contemporary": false, "notes": ""}
+{"id": "ar0691", "query": "جزية", "topic": "jihad", "style": "keywords", "expected_arabic_concepts": [["جزية"]], "contemporary": false, "notes": ""}
+{"id": "ar0692", "query": "ما حكم جزية", "topic": "jihad", "style": "hukm", "expected_arabic_concepts": [["جزية"]], "contemporary": false, "notes": ""}
+{"id": "ar0693", "query": "جزية في المذهب الشافعي", "topic": "jihad", "style": "school", "expected_arabic_concepts": [["جزية"]], "contemporary": false, "notes": ""}
+{"id": "ar0694", "query": "سلام كافر", "topic": "conduct", "style": "keywords", "expected_arabic_concepts": [["سلام"], ["كافر", "ذمي", "كفار", "ذمة"]], "contemporary": false, "notes": ""}
+{"id": "ar0695", "query": "ما حكم سلام كافر", "topic": "conduct", "style": "hukm", "expected_arabic_concepts": [["سلام"], ["كافر", "ذمي", "كفار", "ذمة"]], "contemporary": false, "notes": ""}
+{"id": "ar0696", "query": "سلام كافر في المذهب الحنبلي", "topic": "conduct", "style": "school", "expected_arabic_concepts": [["سلام"], ["كافر", "ذمي", "كفار", "ذمة"]], "contemporary": false, "notes": ""}
+{"id": "ar0697", "query": "غيبة", "topic": "conduct", "style": "keywords", "expected_arabic_concepts": [["غيبة"]], "contemporary": false, "notes": ""}
+{"id": "ar0698", "query": "ما حكم غيبة", "topic": "conduct", "style": "hukm", "expected_arabic_concepts": [["غيبة"]], "contemporary": false, "notes": ""}
+{"id": "ar0699", "query": "غيبة في المذهب الحنفي", "topic": "conduct", "style": "school", "expected_arabic_concepts": [["غيبة"]], "contemporary": false, "notes": ""}
+{"id": "ar0700", "query": "كذب", "topic": "conduct", "style": "keywords", "expected_arabic_concepts": [["كذب"]], "contemporary": false, "notes": ""}
+{"id": "ar0701", "query": "ما حكم كذب", "topic": "conduct", "style": "hukm", "expected_arabic_concepts": [["كذب"]], "contemporary": false, "notes": ""}
+{"id": "ar0702", "query": "كذب في المذهب المالكي", "topic": "conduct", "style": "school", "expected_arabic_concepts": [["كذب"]], "contemporary": false, "notes": ""}
+{"id": "ar0703", "query": "جار", "topic": "conduct", "style": "keywords", "expected_arabic_concepts": [["جار"]], "contemporary": false, "notes": ""}
+{"id": "ar0704", "query": "ما حكم جار", "topic": "conduct", "style": "hukm", "expected_arabic_concepts": [["جار"]], "contemporary": false, "notes": ""}
+{"id": "ar0705", "query": "جار في المذهب الشافعي", "topic": "conduct", "style": "school", "expected_arabic_concepts": [["جار"]], "contemporary": false, "notes": ""}
+{"id": "ar0706", "query": "والدين", "topic": "conduct", "style": "keywords", "expected_arabic_concepts": [["والدين", "والد", "بر"]], "contemporary": false, "notes": ""}
+{"id": "ar0707", "query": "ما حكم والدين", "topic": "conduct", "style": "hukm", "expected_arabic_concepts": [["والدين", "والد", "بر"]], "contemporary": false, "notes": ""}
+{"id": "ar0708", "query": "والدين في المذهب الحنبلي", "topic": "conduct", "style": "school", "expected_arabic_concepts": [["والدين", "والد", "بر"]], "contemporary": false, "notes": ""}
+{"id": "ar0709", "query": "عيادة", "topic": "conduct", "style": "keywords", "expected_arabic_concepts": [["عيادة", "مريض"]], "contemporary": false, "notes": ""}
+{"id": "ar0710", "query": "ما حكم عيادة", "topic": "conduct", "style": "hukm", "expected_arabic_concepts": [["عيادة", "مريض"]], "contemporary": false, "notes": ""}
+{"id": "ar0711", "query": "عيادة في المذهب الحنفي", "topic": "conduct", "style": "school", "expected_arabic_concepts": [["عيادة", "مريض"]], "contemporary": false, "notes": ""}
+{"id": "ar0712", "query": "مصافحة", "topic": "conduct", "style": "keywords", "expected_arabic_concepts": [["مصافحة"]], "contemporary": false, "notes": ""}
+{"id": "ar0713", "query": "ما حكم مصافحة", "topic": "conduct", "style": "hukm", "expected_arabic_concepts": [["مصافحة"]], "contemporary": false, "notes": ""}
+{"id": "ar0714", "query": "مصافحة في المذهب المالكي", "topic": "conduct", "style": "school", "expected_arabic_concepts": [["مصافحة"]], "contemporary": false, "notes": ""}
+{"id": "ar0715", "query": "نظر أجنبية", "topic": "conduct", "style": "keywords", "expected_arabic_concepts": [["نظر"], ["أجنبية", "مرأة", "امرأة"]], "contemporary": false, "notes": ""}
+{"id": "ar0716", "query": "ما حكم نظر أجنبية", "topic": "conduct", "style": "hukm", "expected_arabic_concepts": [["نظر"], ["أجنبية", "مرأة", "امرأة"]], "contemporary": false, "notes": ""}
+{"id": "ar0717", "query": "نظر أجنبية في المذهب الشافعي", "topic": "conduct", "style": "school", "expected_arabic_concepts": [["نظر"], ["أجنبية", "مرأة", "امرأة"]], "contemporary": false, "notes": ""}
+{"id": "ar0718", "query": "هرة", "topic": "conduct", "style": "keywords", "expected_arabic_concepts": [["هرة", "سنور"]], "contemporary": false, "notes": ""}
+{"id": "ar0719", "query": "ما حكم هرة", "topic": "conduct", "style": "hukm", "expected_arabic_concepts": [["هرة", "سنور"]], "contemporary": false, "notes": ""}
+{"id": "ar0720", "query": "هرة في المذهب الحنبلي", "topic": "conduct", "style": "school", "expected_arabic_concepts": [["هرة", "سنور"]], "contemporary": false, "notes": ""}
+{"id": "ar0721", "query": "دخان", "topic": "conduct", "style": "keywords", "expected_arabic_concepts": [["دخان", "تدخين"]], "contemporary": true, "notes": ""}
+{"id": "ar0722", "query": "ما حكم دخان", "topic": "conduct", "style": "hukm", "expected_arabic_concepts": [["دخان", "تدخين"]], "contemporary": true, "notes": ""}
+{"id": "ar0723", "query": "دخان في المذهب الحنفي", "topic": "conduct", "style": "school", "expected_arabic_concepts": [["دخان", "تدخين"]], "contemporary": true, "notes": ""}
