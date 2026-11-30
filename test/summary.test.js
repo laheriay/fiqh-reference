@@ -65,3 +65,20 @@ test("summary: output parsing strips thinking and markdown", () => {
   assert.equal(p.summary, "All agree.");
   assert.equal(p.schools[0].text, "yes");
 });
+
+test("today's questions: only general fiqh wording is listed publicly", async () => {
+  const { shareable, todayList } = await import("../src/summary.js");
+  assert.ok(shareable("is chess haram"));
+  assert.ok(shareable("Does touching my wife break wudu?"));
+  assert.ok(shareable("بیوی کو چھونے سے وضو"));
+  assert.ok(!shareable("my husband Ahmed said talaq"), "names / unrecognised words never shown");
+  assert.ok(!shareable("zakat on 5000 rand"), "numbers never shown");
+  assert.ok(!shareable("email me at a@b.com wudu"));
+  assert.ok(!shareable("مس المرأة"), "Arabic queries cannot be checked for names, so not listed");
+  const { ns } = budgetNamespace();
+  await handleSummary(url("is chess haram", E), { AI: fakeAI(OUT), AI_BUDGET: ns }, net());
+  await handleSummary(url("my husband Ahmed said talaq", E), { AI: fakeAI(OUT), AI_BUDGET: ns }, net());
+  const t = await todayList({ AI_BUDGET: ns });
+  assert.deepEqual(t.items.map((i) => i.q), ["is chess haram"]);
+  assert.match(t.items[0].summary, /differ/);
+});

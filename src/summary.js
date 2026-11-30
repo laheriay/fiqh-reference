@@ -2,7 +2,7 @@
 // Free-only: runs on Cloudflare Workers AI inside the daily free allowance, with a hard stop
 // enforced by the AiBudget Durable Object so it can never be billed. Summaries are written only
 // from the passages the visitor's search found, are cached, and are labelled as AI output.
-import { SCHOOLS, SCHOOL_NAMES, passage, normalize } from "./engine.js";
+import { SCHOOLS, SCHOOL_NAMES, passage, normalize, parseQuery } from "./engine.js";
 
 export const MODEL = "@cf/qwen/qwen3-30b-a3b-fp8";
 // Workers AI price list (Nov 2026): neurons per million tokens for this model.
@@ -19,7 +19,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 export class AiBudget {
   constructor(ctx) { this.ctx = ctx; }
   async fetch(request) {
-    const { op, neurons = 0, limit = DAILY_NEURON_LIMIT } = await request.json().catch(() => ({}));
+    const { op, neurons = 0, limit = DAILY_NEURON_LIMIT, entry = {} } = await request.json().catch(() => ({}));
     const key = "used:" + today();
     const used = (await this.ctx.storage.get(key)) || 0;
     if (op === "reserve") {
@@ -27,6 +27,17 @@ export class AiBudget {
       await this.ctx.storage.put(key, used + neurons);
       return Response.json({ ok: true, used: used + neurons });
     }
+    if (op === "log") {
+      const lkey = "today:" + today();
+      const list = (await this.ctx.storage.get(lkey)) || [];
+      const k = String(entry.q).toLowerCase();
+      const next = [entry, ...list.filter((x) => String(x.q).toLowerCase() !== k)].slice(0, 20);
+      await this.ctx.storage.put(lkey, next);
+      const old = "today:" + new Date(Date.now() - 2 * 86400e3).toISOString().slice(0, 10);
+      await this.ctx.storage.delete?.(old);
+      return Response.json({ ok: true });
+    }
+    if (op === "today") return Response.json({ date: today(), items: (await this.ctx.storage.get("today:" + today())) || [] });
     if (op === "adjust") {
       await this.ctx.storage.put(key, Math.max(0, used + neurons));
       return Response.json({ ok: true });
@@ -35,11 +46,34 @@ export class AiBudget {
   }
 }
 
-async function budget(env, op, neurons) {
+async function budget(env, op, neurons, entry) {
   if (!env.AI_BUDGET) return { ok: false };            // no counter → never call the model
   const stub = env.AI_BUDGET.get(env.AI_BUDGET.idFromName("global"));
-  const r = await stub.fetch("https://budget/", { method: "POST", body: JSON.stringify({ op, neurons }) });
+  const r = await stub.fetch("https://budget/", { method: "POST", body: JSON.stringify({ op, neurons, entry }) });
   return r.json();
+}
+
+// "Questions asked today" shows a question only if it is made entirely of general fiqh words the
+// site recognises (English or Urdu glossary) — so names, personal details, numbers or emails never appear.
+export function shareable(q) {
+  const t = String(q || "").trim();
+  if (t.length < 3 || t.length > 80 || /[0-9@٠-٩۰-۹]|https?:/i.test(t)) return false;
+  const p = parseQuery(t);
+  if (!p.groups.length) return false;
+  if (p.english) return p.english.unrecognised.length === 0 && p.arabicTokens.length === 0;
+  return p.script.isUrdu && p.script.groups.every((g) => g.glossary);
+}
+
+export async function todayList(env) {
+  if (!env.AI_BUDGET) return { date: today(), items: [] };
+  return budget(env, "today", 0);
+}
+async function logToday(env, q, lang, out) {
+  if (!shareable(q)) return;
+  try {
+    await budget(env, "log", 0, { q: q.replace(/\s+/g, " ").slice(0, 80), lang, summary: out.summary.slice(0, 400),
+      schools: out.schools.filter((s) => s.text).map((s) => ({ school: s.school, text: s.text.slice(0, 200) })), at: new Date().toISOString() });
+  } catch { /* the list is optional */ }
 }
 
 function parseEntries(raw) {
@@ -98,7 +132,10 @@ export async function handleSummary(url, env, net, cache = null) {
 
   const key = cache ? new Request("https://fiqhreference.org/__summary/" + lang + "/" +
     encodeURIComponent(normalize(q).toLowerCase()) + "/" + entries.map((e) => `${e.school}:${e.shard}:${e.entry}`).join(",")) : null;
-  if (cache) { const hit = await cache.match(key); if (hit) return { status: 200, body: { ...(await hit.json()), cached: true } }; }
+  if (cache) {
+    const hit = await cache.match(key);
+    if (hit) { const b = await hit.json(); await logToday(env, q, lang, b); return { status: 200, body: { ...b, cached: true } }; }
+  }
 
   const items = [];
   for (const e of entries) {
@@ -132,5 +169,6 @@ export async function handleSummary(url, env, net, cache = null) {
     model: MODEL, generated: new Date().toISOString(),
   };
   if (cache) await cache.put(key, new Response(JSON.stringify(body), { headers: { "Cache-Control": "public, max-age=86400" } }));
+  await logToday(env, q, lang, body);
   return { status: 200, body };
 }
