@@ -82,3 +82,13 @@ test("today's questions: only general fiqh wording is listed publicly", async ()
   assert.deepEqual(t.items.map((i) => i.q), ["is chess haram"]);
   assert.match(t.items[0].summary, /differ/);
 });
+
+test("question queue: general-wording questions are kept permanently with a count", async () => {
+  const { questionQueue } = await import("../src/summary.js");
+  const { ns } = budgetNamespace();
+  for (const q of ["is chess haram", "Is chess haram", "my husband Ahmed said talaq"]) await handleSummary(url(q, E), { AI: fakeAI(OUT), AI_BUDGET: ns }, net());
+  const r = await questionQueue({ AI_BUDGET: ns });
+  assert.equal(r.count, 1);
+  assert.equal(r.items[0].n, 2);
+  assert.equal(r.items[0].summary, undefined, "only the question is kept, not the AI summary");
+});

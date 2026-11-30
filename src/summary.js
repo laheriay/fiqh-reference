@@ -37,6 +37,20 @@ export class AiBudget {
       await this.ctx.storage.delete?.(old);
       return Response.json({ ok: true });
     }
+    if (op === "queue-add") {
+      // Permanent list of general-wording questions, to be turned into verified library answers.
+      const queue = (await this.ctx.storage.get("queue")) || [];
+      const k = String(entry.q).toLowerCase();
+      const hit = queue.find((x) => x.k === k);
+      if (hit) { hit.n = (hit.n || 1) + 1; hit.last = entry.at; }
+      else if (queue.length < 5000) queue.push({ k, q: entry.q, lang: entry.lang, n: 1, first: entry.at, last: entry.at });
+      await this.ctx.storage.put("queue", queue);
+      return Response.json({ ok: true });
+    }
+    if (op === "queue") {
+      const queue = (await this.ctx.storage.get("queue")) || [];
+      return Response.json({ count: queue.length, items: queue.map(({ q, lang, n, first, last }) => ({ q, lang, n, first, last })).sort((a, b) => b.n - a.n) });
+    }
     if (op === "today") return Response.json({ date: today(), items: (await this.ctx.storage.get("today:" + today())) || [] });
     if (op === "adjust") {
       await this.ctx.storage.put(key, Math.max(0, used + neurons));
@@ -64,6 +78,11 @@ export function shareable(q) {
   return p.script.isUrdu && p.script.groups.every((g) => g.glossary);
 }
 
+export async function questionQueue(env) {
+  if (!env.AI_BUDGET) return { count: 0, items: [] };
+  return budget(env, "queue", 0);
+}
+
 export async function todayList(env) {
   if (!env.AI_BUDGET) return { date: today(), items: [] };
   return budget(env, "today", 0);
@@ -71,6 +90,7 @@ export async function todayList(env) {
 async function logToday(env, q, lang, out) {
   if (!shareable(q)) return;
   try {
+    await budget(env, "queue-add", 0, { q: q.replace(/\s+/g, " ").slice(0, 80), lang, at: new Date().toISOString().slice(0, 10) });
     await budget(env, "log", 0, { q: q.replace(/\s+/g, " ").slice(0, 80), lang, summary: out.summary.slice(0, 400),
       schools: out.schools.filter((s) => s.text).map((s) => ({ school: s.school, text: s.text.slice(0, 200) })), at: new Date().toISOString() });
   } catch { /* the list is optional */ }

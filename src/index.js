@@ -2,7 +2,7 @@
 import { createNet } from "./net.js";
 import { handleRpc, rpcError, VERSION, SERVER_INFO } from "./mcp.js";
 import { handleApi } from "./api.js";
-import { handleSummary, todayList, AiBudget } from "./summary.js";
+import { handleSummary, todayList, questionQueue, AiBudget } from "./summary.js";
 export { AiBudget };
 
 const MAX_BODY = 64 * 1024;
@@ -51,6 +51,10 @@ export default {
       if (env.SERVICE_DISABLED === "true") return json({ error: "service_paused", message: "Search is temporarily paused for maintenance." }, 503);
       const { status, body } = await handleApi(url, getNet(env));
       return json(body, status, status === 200 ? { "Cache-Control": "public, max-age=300" } : {});
+    }
+    if (url.pathname === "/library/questions.json") {
+      // Public list of general-wording questions waiting to become verified library answers (no personal data).
+      return json(await questionQueue(env), 200, { "Cache-Control": "public, max-age=300" });
     }
     if (url.pathname === "/api/today") {
       if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405, { Allow: "GET" });
