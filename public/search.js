@@ -86,6 +86,30 @@
       .catch(function () { btn.disabled = false; btn.textContent = T.showPassage; box.textContent = T.networkError; box.hidden = false; });
   }
 
+  // Brief answer without clicking: the top result in each madhhab shows the opening of its passage.
+  function excerpt(t, n) {
+    t = String(t || "").replace(/\s+/g, " ").trim();
+    if (t.length <= n) return t;
+    var cut = t.lastIndexOf(" ", n);
+    return t.slice(0, cut > n * 0.6 ? cut : n) + " …";
+  }
+  function autoBrief(card, box, btn, school, shard, entry) {
+    var brief = el("div", { "class": "brief" });
+    brief.appendChild(el("p", { "class": "brief-label" }, T.briefLabel || "From the book:"));
+    var txt = el("p", { "class": "ar", lang: "ar", dir: "rtl" }, T.loading || "…");
+    brief.appendChild(txt);
+    card.insertBefore(brief, card.querySelector(".acts"));
+    fetch("/api/passage?madhhab=" + encodeURIComponent(school) + "&shard=" + encodeURIComponent(shard) + "&entry=" + encodeURIComponent(entry))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d.error || !d.arabic) { brief.remove(); return; }
+        txt.textContent = excerpt(d.arabic, 420);
+        box.textContent = d.arabic; box.setAttribute("lang", "ar"); box.setAttribute("dir", "rtl");
+        box.className = "passage ar"; box.dataset.loaded = "1"; btn.textContent = T.showPassage;
+      })
+      .catch(function () { brief.remove(); });
+  }
+
   function interpret(data) {
     ip.textContent = "";
     var first = null;
@@ -144,7 +168,10 @@
         acts.appendChild(btn);
         var u = safeUrl(x.url);
         if (u) acts.appendChild(el("a", { href: u, target: "_blank", rel: "noopener" }, T.openPage));
-        card.appendChild(acts); card.appendChild(box); sec.appendChild(card);
+        card.appendChild(acts); card.appendChild(box);
+        var firstInSchool = !sec.querySelector(".res");
+        sec.appendChild(card);
+        if (firstInSchool) autoBrief(card, box, btn, s, x.shard, x.entry_id);
       });
     });
     mw.style.display = canMore ? "block" : "none";

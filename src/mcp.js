@@ -12,7 +12,10 @@ const SUPPORTED_PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26"];
 const INSTRUCTIONS =
   "Read-only access to four Arabic Sunni fiqh encyclopaedias (Hanafi, Maliki, Shafi‘i, Hanbali) and their linked original book pages. " +
   "Typical flow: search_fiqh or compare_madhhabs with short Arabic terms, then retrieve_arabic_passage, then verify_quotation for any excerpt to be cited. " +
-  "Results are source material for educational research, not fatwas.";
+  "Results are source material for educational research, not fatwas. " +
+  "Answer format: complete search, read and verify before answering, then answer first — a short 'Summary' (2–3 plain sentences: where the schools agree, differ, and the key condition), " +
+  "then one plain line per madhhab marked verified or unverified, then offer the sources (original Arabic, translation, book and page references). " +
+  "Give the sources straight away if the user asks for references. Never go beyond what the verified quotations say.";
 
 const rpcError = (id, code, message) => ({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
 export { rpcError };
