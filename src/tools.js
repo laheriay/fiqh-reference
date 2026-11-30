@@ -112,11 +112,14 @@ export async function callTool(name, rawArgs, net) {
     }
     case "compare_madhhabs": {
       const schools = a.madhhabs || SCHOOLS;
-      const results = await searchSchools(net, schools, a.query, opts);
+      // Keep one request within memory and time limits: at most 16 index shards in total.
+      const perSchool = Math.max(1, Math.min(opts.count, Math.floor(16 / schools.length)));
+      const capped = perSchool < opts.count;
+      const results = await searchSchools(net, schools, a.query, { ...opts, count: perSchool });
       if (Object.values(results).every((r) => r.error)) {
         throw new SourceError(Object.entries(results).map(([s, r]) => `${s}: ${r.error}`).join("; "), "all_failed");
       }
-      return { query: a.query, results };
+      return { query: a.query, ...(capped ? { shard_count_capped_to: perSchool, note: `Searched ${perSchool} shard(s) per madhhab to stay within limits; continue with start_shard ${opts.start + perSchool}.` } : {}), results };
     }
     case "retrieve_arabic_passage": {
       const r = await passage(net, a.madhhab, a.shard, a.entry_id);

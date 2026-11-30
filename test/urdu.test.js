@@ -55,3 +55,8 @@ test("Arabic queries are not broadened by the Urdu list", async () => {
   assert.equal(r.query_language, "arabic");
   assert.equal(r.searched_for_arabic, undefined);
 });
+
+test("Urdu: شطرنج کھیلنا matches the live chess label", () => {
+  const words = labelWords("ما حكم لعب النرد والشطرنج؟");
+  for (const g of [["شطرنج"], ["لعب", "لهو"]]) assert.ok(g.some((t) => wordMatches(labelWords(t)[0], words)));
+});

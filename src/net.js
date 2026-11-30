@@ -14,8 +14,9 @@ export const DEFAULT_LIMITS = {
   maxBytes: 25_000_000,     // same ceiling as retrieve.py
   timeoutMs: 15_000,
   ttlMs: 900_000,           // 15 minutes, now enforced in memory AND edge cache
-  memEntries: 24,
-  memBytes: 64_000_000,     // well under the 128 MB isolate limit
+  memEntries: 48,
+  memBytes: 24_000_000,     // parsed objects are ~3x text size; keep well under the 128 MB isolate limit
+  memMaxEntryText: 400_000, // large index shards are not held in memory; the edge cache keeps them close
   breakerThreshold: 5,
   breakerWindowMs: 60_000,
   breakerCooldownMs: 30_000,
@@ -141,7 +142,7 @@ export function createNet({ fetchImpl = (...a) => fetch(...a), now = () => Date.
     if (inflight.has(key)) return inflight.get(key);
     const p = rawText(url).then((text) => {
       const value = transform(text);
-      memSet(key, value, text.length * 2);
+      if (text.length <= L.memMaxEntryText) memSet(key, value, text.length * 3);
       return value;
     }).finally(() => inflight.delete(key));
     inflight.set(key, p);

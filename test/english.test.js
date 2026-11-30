@@ -55,3 +55,14 @@ test("mixed Arabic + English works; nonsense gives a clear error", async () => {
   assert.equal(m.matches[0].entry_id, CASES.hanbali.entry);
   await assert.rejects(search(net(), "hanbali", "?? !!"), /searchable query/);
 });
+
+test("v0.2.5 vocabulary: chess / games / music / pictures match live labels", () => {
+  const hit = (english, label) => {
+    const words = labelWords(label);
+    const g = englishToArabic(english);
+    return g.unrecognised.length === 0 && g.groups.every((alts) => alts.some((t) => wordMatches(labelWords(t)[0] || t, words)));
+  };
+  assert.ok(hit("playing chess in islam", "ما حكم لعب النرد والشطرنج؟"));
+  assert.ok(hit("chess gambling", "ما حكم القمار بالشطرنج وإضاعة الصلاة في الفقه الحنفي؟"));
+  assert.ok(hit("chess", "ما حكم لعب النرد والشطرنج عند الحنفية؟"));
+});

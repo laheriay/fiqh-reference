@@ -145,6 +145,7 @@ export function wordMatches(term, words) {
   });
 }
 
+const opts_concurrency = (o) => (o && Number.isInteger(o.concurrency) ? o.concurrency : 2);
 export async function search(net, school, query, { start = 1, count = 1, limit = 8 } = {}) {
   const rawTerms = query.split(/\s+/u).filter(Boolean);
   const arabicTokens = rawTerms.filter(hasArabic);
@@ -167,44 +168,47 @@ export async function search(net, school, query, { start = 1, count = 1, limit =
     throw new InputError(`Choose start_shard between 1 and ${paths.length} and shard_count between 1 and 8`);
   }
   const batch = paths.slice(start - 1, start - 1 + count);
-  const shards = await Promise.all(batch.map((p) => data(net, school, p)));
-  const collect = (matcher) => {
-    const found = new Map();
-    shards.forEach((rows, idx) => {
-      const shard = start + idx;
-      for (const row of Array.isArray(rows) ? rows : []) {
-        if (!row || typeof row.label !== "string" || !ENTRY.test(row.entry_id || "")) continue;
-        if (!found.has(row.entry_id) && matcher(row)) found.set(row.entry_id, { shard, ...row });
+  // Match tests, by priority. Shards are loaded a few at a time and scanned once,
+  // so large index files are never all in memory together.
+  const relaxedOn = script.isUrdu && literalIdx.length && literalIdx.length < script.groups.length;
+  const keep = relaxedOn ? groups.filter((_, i) => !literalIdx.includes(i)) : [];
+  const fragmentsOn = terms.length && !english && !script.isUrdu;
+  const chapterRes = english && english.englishWords.length
+    ? english.englishWords.map((w) => new RegExp("\\b" + w.replace(/[^a-z']/g, "").replace(/s$/, ""), "i")) : null;
+  const found = { whole: new Map(), relaxed: new Map(), fragments: new Map(), chapters: new Map() };
+  const scan = (rows, shard) => {
+    for (const row of Array.isArray(rows) ? rows : []) {
+      if (!row || typeof row.label !== "string" || !ENTRY.test(row.entry_id || "")) continue;
+      const id = row.entry_id;
+      let words = null;
+      if (groups.length && !found.whole.has(id)) {
+        words = labelWords(row.label);
+        if (groups.every((alts) => alts.some((t) => wordMatches(t, words)))) { found.whole.set(id, { shard, ...row }); continue; }
       }
-    });
-    return found;
+      if (found.whole.size) continue;                  // fallbacks only matter while nothing matches fully
+      if (relaxedOn && !found.relaxed.has(id)) {
+        words = words || labelWords(row.label);
+        if (keep.every((alts) => alts.some((t) => wordMatches(t, words)))) found.relaxed.set(id, { shard, ...row });
+      }
+      if (fragmentsOn && !found.fragments.has(id)) {
+        const key = searchKey(row.label);
+        if (terms.every((t) => key.includes(t))) found.fragments.set(id, { shard, ...row });
+      }
+      if (chapterRes && !found.chapters.has(id)) {
+        const text = `${row.kitab_en || ""} ${row.bab_en || ""}`;
+        if (text.trim() !== "" && chapterRes.every((re) => re.test(text))) found.chapters.set(id, { shard, ...row });
+      }
+    }
   };
-  // 1. Whole words (Arabic words and glossary translations of English terms)
-  let matchMode = "whole_words";
-  let results = groups.length
-    ? collect((row) => { const words = labelWords(row.label); return groups.every((alts) => alts.some((t) => wordMatches(t, words))); })
-    : new Map();
-  // 1b. Urdu: if unrecognised words prevented any match, retry with the glossary words only
-  let dropped = [];
-  if (results.size === 0 && script.isUrdu && literalIdx.length && literalIdx.length < script.groups.length) {
-    const keep = groups.filter((_, i) => !literalIdx.includes(i));
-    const r2 = collect((row) => { const words = labelWords(row.label); return keep.every((alts) => alts.some((t) => wordMatches(t, words))); });
-    if (r2.size) { results = r2; matchMode = "relaxed"; dropped = literalIdx.map((i) => script.groups[i].typed); }
+  const conc = Math.max(1, Math.min(4, opts_concurrency(arguments[3])));
+  for (let i = 0; i < batch.length; i += conc) {
+    const part = await Promise.all(batch.slice(i, i + conc).map((p) => data(net, school, p)));
+    part.forEach((rows, j) => scan(rows, start + i + j));
   }
-  // 2. Arabic-only fallback: v0.1.4 letter-fragment matching
-  if (results.size === 0 && terms.length && !english && !script.isUrdu) {
-    matchMode = "fragments";
-    results = collect((row) => { const key = searchKey(row.label); return terms.every((t) => key.includes(t)); });
-  }
-  // 3. English fallback: match the encyclopaedias' English book/chapter names
-  if (results.size === 0 && english && english.englishWords.length) {
-    matchMode = "english_chapters";
-    const res = english.englishWords.map((w) => new RegExp("\\b" + w.replace(/[^a-z']/g, "").replace(/s$/, "") , "i"));
-    results = collect((row) => {
-      const text = `${row.kitab_en || ""} ${row.bab_en || ""}`;
-      return text.trim() !== "" && res.every((re) => re.test(text));
-    });
-  }
+  let matchMode = "whole_words", results = found.whole, dropped = [];
+  if (!results.size && relaxedOn && found.relaxed.size) { matchMode = "relaxed"; results = found.relaxed; dropped = literalIdx.map((i) => script.groups[i].typed); }
+  else if (!results.size && fragmentsOn) { matchMode = "fragments"; results = found.fragments; }
+  else if (!results.size && chapterRes) { matchMode = "english_chapters"; results = found.chapters; }
   const phrase = terms.join("");
   const ranked = [...results.values()].sort((a, b) => {
     const pa = searchKey(a.label).includes(phrase) ? 0 : 1;
@@ -231,7 +235,7 @@ export async function search(net, school, query, { start = 1, count = 1, limit =
 }
 
 export async function searchSchools(net, schools, query, opts) {
-  const settled = await Promise.allSettled(schools.map((s) => search(net, s, query, opts)));
+  const settled = await Promise.allSettled(schools.map((s) => search(net, s, query, { ...opts, concurrency: 1 })));
   const out = {};
   settled.forEach((r, i) => {
     const s = schools[i];

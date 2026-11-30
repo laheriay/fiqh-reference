@@ -30,10 +30,10 @@
 <h2>What happens next</h2><p>Report received → reviewed by a qualified scholar → technical correction if needed → regression test → release noted in the <a href="/releases">release history</a>. Reports are not published, and personal details are never shared.</p>
 <script>
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
-var body=['Fiqh Reference correction report','Version: 0.2.4','Platform: '+d.get('platform'),'Madhhab: '+d.get('madhhab'),'Issue: '+d.get('issue'),'Source: '+d.get('url'),'','Excerpt:',d.get('excerpt'),'','Proposed correction:',d.get('fix'),'','Reviewer: '+(d.get('who')||'(not given)')].join('\n');
+var body=['Fiqh Reference correction report','Version: 0.2.5','Platform: '+d.get('platform'),'Madhhab: '+d.get('madhhab'),'Issue: '+d.get('issue'),'Source: '+d.get('url'),'','Excerpt:',d.get('excerpt'),'','Proposed correction:',d.get('fix'),'','Reviewer: '+(d.get('who')||'(not given)')].join('\n');
 location.href='mailto:support@fiqhreference.org?subject='+encodeURIComponent('Correction: '+d.get('madhhab')+' – '+d.get('issue'))+'&body='+encodeURIComponent(body);});
 </script>
 </main>
-<footer><div class="bar"><span>A free South African Islamic educational initiative · Research beta v0.2.4</span>
+<footer><div class="bar"><span>A free South African Islamic educational initiative · Research beta v0.2.5</span>
 <span class="foot-links"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/releases">Release history</a><a href="mailto:support@fiqhreference.org" dir="ltr">support@fiqhreference.org</a></span></div></footer>
 </body></html>

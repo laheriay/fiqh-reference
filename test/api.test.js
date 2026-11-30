@@ -48,3 +48,18 @@ test("API rejects bad input with 400 and a clear message", async () => {
     assert.ok(body.message, path);
   }
 });
+
+test("all-schools search is capped to 16 shards in total and says how to continue", async () => {
+  const { callTool } = await import("../src/tools.js");
+  const r = await callTool("compare_madhhabs", { query: "لمس", shard_count: 8 }, net());
+  assert.equal(r.shard_count_capped_to, 4);
+  assert.match(r.note, /start_shard 5/);
+});
+
+test("large files are not kept in isolate memory", async () => {
+  const { createNet } = await import("../src/net.js");
+  const big = "x".repeat(500_000);
+  const n = createNet({ fetchImpl: async () => new Response(JSON.stringify(big)), limits: { retryDelayMs: 1 } });
+  await n.json("https://hanafi-fiqh-ar.pages.dev/data/search/search_index_001.json");
+  assert.equal(n._mem.size, 0);
+});

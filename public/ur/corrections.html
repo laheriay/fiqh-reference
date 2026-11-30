@@ -30,10 +30,10 @@
 <h2>اس کے بعد کیا ہوتا ہے</h2><p>رپورٹ موصول ← مستند عالم کا جائزہ ← ضرورت ہو تو تکنیکی اصلاح ← دوبارہ جانچ ← <a href="/ur/releases">ورژن کی تاریخ</a> میں اندراج۔ رپورٹس شائع نہیں کی جاتیں اور ذاتی تفصیلات کبھی شیئر نہیں کی جاتیں۔</p>
 <script>
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
-var body=['Fiqh Reference correction report (اصلاحی رپورٹ)','Version: 0.2.4','Language: Urdu','Platform: '+d.get('platform'),'Madhhab / مذہب: '+d.get('madhhab'),'Issue / نوعیت: '+d.get('issue'),'Source: '+d.get('url'),'','Excerpt / اقتباس:',d.get('excerpt'),'','Proposed correction / تجویز:',d.get('fix'),'','Reviewer / نام: '+(d.get('who')||'—')].join('\n');
+var body=['Fiqh Reference correction report (اصلاحی رپورٹ)','Version: 0.2.5','Language: Urdu','Platform: '+d.get('platform'),'Madhhab / مذہب: '+d.get('madhhab'),'Issue / نوعیت: '+d.get('issue'),'Source: '+d.get('url'),'','Excerpt / اقتباس:',d.get('excerpt'),'','Proposed correction / تجویز:',d.get('fix'),'','Reviewer / نام: '+(d.get('who')||'—')].join('\n');
 location.href='mailto:support@fiqhreference.org?subject='+encodeURIComponent('Correction (UR): '+d.get('madhhab')+' – '+d.get('issue'))+'&body='+encodeURIComponent(body);});
 </script>
 </main>
-<footer><div class="bar"><span>جنوبی افریقہ کا ایک مفت اسلامی تعلیمی منصوبہ · تحقیقی بیٹا v0.2.4</span>
+<footer><div class="bar"><span>جنوبی افریقہ کا ایک مفت اسلامی تعلیمی منصوبہ · تحقیقی بیٹا v0.2.5</span>
 <span class="foot-links"><a href="/ur/privacy">رازداری</a><a href="/ur/terms">شرائط</a><a href="/ur/releases">ورژن کی تاریخ</a><a href="mailto:support@fiqhreference.org" dir="ltr">support@fiqhreference.org</a></span></div></footer>
 </body></html>
