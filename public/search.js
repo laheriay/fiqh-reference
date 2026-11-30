@@ -40,11 +40,13 @@
     }
     return null;
   }
+  var libHit = false;
   function showAnswer(query) {
-    abox.textContent = ""; abox.hidden = true;
-    libLoad().then(function () {
+    abox.textContent = ""; abox.hidden = true; libHit = false;
+    return libLoad().then(function () {
       var a = findAnswer(query);
       if (!a) return;
+      libHit = true;
       abox.appendChild(el("h2", null, a.title || ""));
       abox.appendChild(el("p", { "class": "ab-label" }, T.summary || "Summary"));
       abox.appendChild(el("p", null, a.summary || ""));
@@ -60,6 +62,42 @@
       abox.appendChild(el("p", { "class": "small" }, T.aiNote || "Summarised by AI from verified quotations. Not a fatwa."));
       abox.hidden = false;
     });
+  }
+
+  // AI summary (free daily allowance only), shown when no verified library answer matches.
+  var aibox = document.createElement("div");
+  aibox.className = "answer-box ai-box"; aibox.hidden = true;
+  if (ip && ip.parentNode) ip.parentNode.insertBefore(aibox, ip);
+  var top = {};
+  function aiSummary(query) {
+    aibox.textContent = ""; aibox.hidden = true;
+    var e = Object.keys(top).map(function (k) { return k + ":" + top[k].shard + ":" + top[k].entry_id; });
+    if (!e.length || libHit) return;
+    aibox.appendChild(el("p", { "class": "ab-label" }, T.aiLabel || "AI summary — check the sources below"));
+    var wait = el("p", { "class": "small" }, T.aiWriting || "Writing a short summary from the passages found…");
+    aibox.appendChild(wait); aibox.hidden = false;
+    var lang = document.documentElement.lang === "ur" ? "ur" : "en";
+    fetch("/api/summary?q=" + encodeURIComponent(query) + "&lang=" + lang + "&e=" + encodeURIComponent(e.join(",")))
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (x) {
+        if (state.q !== query) return;
+        if (!x.ok || !x.d.summary) {
+          if (x.d && x.d.error === "daily_limit") { wait.textContent = T.aiLimit || "Today's free AI summaries are used up. The sources are below."; }
+          else { aibox.hidden = true; }
+          return;
+        }
+        wait.remove();
+        aibox.appendChild(el("p", null, x.d.summary));
+        var ul = el("ul");
+        (x.d.schools || []).forEach(function (sc) {
+          if (!sc.text) return;
+          var li = el("li"); li.appendChild(el("strong", null, (NAMES[sc.school] || sc.school) + ": "));
+          li.appendChild(document.createTextNode(sc.text)); ul.appendChild(li);
+        });
+        aibox.appendChild(ul);
+        aibox.appendChild(el("p", { "class": "small" }, T.aiNote2 || "Written by AI from the top passage found in each madhhab. It may contain mistakes — read the sources below. Not a fatwa."));
+      })
+      .catch(function () { aibox.hidden = true; });
   }
 
   function fmt(s, v) { return String(s).replace(/\{(\w+)\}/g, function (_, k) { return v[k] != null ? v[k] : ""; }); }
@@ -170,6 +208,7 @@
         if (u) acts.appendChild(el("a", { href: u, target: "_blank", rel: "noopener" }, T.openPage));
         card.appendChild(acts); card.appendChild(box);
         var firstInSchool = !sec.querySelector(".res");
+        if (firstInSchool && !top[s]) top[s] = { shard: x.shard, entry_id: x.entry_id };
         sec.appendChild(card);
         if (firstInSchool) autoBrief(card, box, btn, s, x.shard, x.entry_id);
       });
@@ -181,13 +220,15 @@
   function run(fresh) {
     if (fresh) { state.q = q.value.trim(); state.m = m.value; state.start = 1; }
     if (!state.q) { st.textContent = T.typeFirst; return; }
-    if (fresh) showAnswer(state.q);
+    var libReady = fresh ? showAnswer(state.q) : null;
+    if (fresh) { top = {}; aibox.hidden = true; }
     st.textContent = T.searching; st.className = "status"; more.disabled = true;
     var url = "/api/search?q=" + encodeURIComponent(state.q) + "&madhhab=" + state.m + "&start=" + state.start + "&count=" + state.count;
     fetch(url).then(function (r) { return r.json(); }).then(function (d) {
       more.disabled = false;
       if (d.error) { st.textContent = d.message || T.failed; st.className = "status err"; if (fresh) { out.textContent = ""; ip.textContent = ""; } mw.style.display = "none"; return; }
       var any = render(d, !fresh);
+      if (fresh && any) { var qq = state.q; (libReady || Promise.resolve()).then(function () { aiSummary(qq); }); }
       var shown = out.querySelectorAll(".res").length;
       st.textContent = shown ? fmt(shown === 1 ? T.oneResult : T.manyResults, { n: shown }) : (any ? "" : T.noneAtAll);
     }).catch(function () { more.disabled = false; st.textContent = T.networkError; st.className = "status err"; });

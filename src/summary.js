@@ -1,0 +1,136 @@
+// AI summary for the website (v0.4, owner-approved 30 Nov 2026).
+// Free-only: runs on Cloudflare Workers AI inside the daily free allowance, with a hard stop
+// enforced by the AiBudget Durable Object so it can never be billed. Summaries are written only
+// from the passages the visitor's search found, are cached, and are labelled as AI output.
+import { SCHOOLS, SCHOOL_NAMES, passage, normalize } from "./engine.js";
+
+export const MODEL = "@cf/qwen/qwen3-30b-a3b-fp8";
+// Workers AI price list (Nov 2026): neurons per million tokens for this model.
+const NEURONS_IN = 4625, NEURONS_OUT = 30475;
+export const DAILY_NEURON_LIMIT = 9000;   // free allowance is 10,000/day; stop well before it
+const RESERVE = 150;                      // reserved per call before usage is known
+const MAX_PASSAGE = 1800;                 // characters of each passage sent to the model
+const ENTRY = /^b[0-9]+_r[0-9]+$/;
+
+export const neuronsFor = (inTok, outTok) => (inTok * NEURONS_IN + outTok * NEURONS_OUT) / 1e6;
+const today = () => new Date().toISOString().slice(0, 10);
+
+// Global daily counter. One instance ("global"); resets at 00:00 UTC like the free allowance.
+export class AiBudget {
+  constructor(ctx) { this.ctx = ctx; }
+  async fetch(request) {
+    const { op, neurons = 0, limit = DAILY_NEURON_LIMIT } = await request.json().catch(() => ({}));
+    const key = "used:" + today();
+    const used = (await this.ctx.storage.get(key)) || 0;
+    if (op === "reserve") {
+      if (used + neurons > limit) return Response.json({ ok: false, used });
+      await this.ctx.storage.put(key, used + neurons);
+      return Response.json({ ok: true, used: used + neurons });
+    }
+    if (op === "adjust") {
+      await this.ctx.storage.put(key, Math.max(0, used + neurons));
+      return Response.json({ ok: true });
+    }
+    return Response.json({ used, limit });
+  }
+}
+
+async function budget(env, op, neurons) {
+  if (!env.AI_BUDGET) return { ok: false };            // no counter → never call the model
+  const stub = env.AI_BUDGET.get(env.AI_BUDGET.idFromName("global"));
+  const r = await stub.fetch("https://budget/", { method: "POST", body: JSON.stringify({ op, neurons }) });
+  return r.json();
+}
+
+function parseEntries(raw) {
+  const out = [];
+  for (const part of String(raw || "").split(",").slice(0, 4)) {
+    const [school, shard, entry] = part.split(":");
+    const s = Number(shard);
+    if (SCHOOLS.includes(school) && Number.isInteger(s) && s >= 1 && s <= 500 && ENTRY.test(entry || "")
+        && !out.some((e) => e.school === school)) out.push({ school, shard: s, entry });
+  }
+  return out;
+}
+
+export function buildPrompt(question, lang, items) {
+  const language = lang === "ur" ? "Urdu" : "English";
+  const system = [
+    `You summarise classical Arabic fiqh passages for ordinary readers. Write in ${language}.`,
+    "Use ONLY the passages provided. Do not add rulings, evidence, scholars or opinions that are not in them.",
+    "If a passage does not answer the question, say 'the passage shown does not answer this' for that madhhab.",
+    "Keep each madhhab's position separate and keep its conditions. Never give a personal fatwa.",
+    "Output exactly this format, plain text, no markdown:",
+    "Summary: <2-3 short sentences: where the schools agree, where they differ, key condition>",
+    ...items.map((i) => `${SCHOOL_NAMES[i.school]}: <one short line>`),
+  ].join("\n");
+  const user = `Question: ${question}\n\n` + items.map((i) =>
+    `[${SCHOOL_NAMES[i.school]}] Book: ${i.book}. Index question: ${i.label}\n${i.text}`).join("\n\n") + "\n\n/no_think";
+  return { system, user };
+}
+
+export function parseOutput(text, items) {
+  const clean = String(text || "").replace(/<think>[\s\S]*?<\/think>/g, "").replace(/[*#`]/g, "").trim();
+  const lines = clean.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+  const summaryLine = lines.find((l) => /^(summary|خلاصہ)\s*[:：]/i.test(l));
+  const summary = summaryLine ? summaryLine.replace(/^[^:：]+[:：]\s*/, "") : "";
+  const schools = items.map((i) => {
+    const l = lines.find((x) => x.toLowerCase().startsWith(SCHOOL_NAMES[i.school].toLowerCase()) || x.toLowerCase().startsWith(i.school));
+    return { school: i.school, text: l ? l.replace(/^[^:：]+[:：]\s*/, "").slice(0, 400) : "" };
+  });
+  return { summary: summary.slice(0, 700), schools };
+}
+
+const usageOf = (res) => {
+  const u = res && res.usage;
+  if (!u) return null;
+  return { in: u.prompt_tokens ?? u.input_tokens ?? 0, out: u.completion_tokens ?? u.output_tokens ?? 0 };
+};
+const textOf = (res) => (res && (res.response ?? res.choices?.[0]?.message?.content ?? res.output_text)) || "";
+
+// GET /api/summary?q=…&lang=en|ur&e=hanafi:3:b1259_r251,shafii:1:b2766_r313
+export async function handleSummary(url, env, net, cache = null) {
+  const q = (url.searchParams.get("q") || "").trim().slice(0, 200);
+  const lang = url.searchParams.get("lang") === "ur" ? "ur" : "en";
+  const entries = parseEntries(url.searchParams.get("e"));
+  if (q.length < 2 || !entries.length) return { status: 400, body: { error: "invalid_input" } };
+  if (!env.AI) return { status: 503, body: { error: "unavailable" } };
+
+  const key = cache ? new Request("https://fiqhreference.org/__summary/" + lang + "/" +
+    encodeURIComponent(normalize(q).toLowerCase()) + "/" + entries.map((e) => `${e.school}:${e.shard}:${e.entry}`).join(",")) : null;
+  if (cache) { const hit = await cache.match(key); if (hit) return { status: 200, body: { ...(await hit.json()), cached: true } }; }
+
+  const items = [];
+  for (const e of entries) {
+    try {
+      const p = await passage(net, e.school, e.shard, e.entry);
+      items.push({ ...e, book: p.book, label: p.label, url: p.url, text: String(p.arabic).slice(0, MAX_PASSAGE) });
+    } catch { /* skip unreadable entry */ }
+  }
+  if (!items.length) return { status: 502, body: { error: "no_passages" } };
+
+  const r = await budget(env, "reserve", RESERVE);
+  if (!r.ok) return { status: 429, body: { error: "daily_limit", message: "Today's free AI summaries are used up. The sources are below." } };
+
+  const { system, user } = buildPrompt(q, lang, items);
+  let res;
+  try {
+    res = await env.AI.run(MODEL, { messages: [{ role: "system", content: system }, { role: "user", content: user }], max_tokens: 400, temperature: 0.2 });
+  } catch {
+    await budget(env, "adjust", -RESERVE);
+    return { status: 502, body: { error: "ai_failed" } };
+  }
+  const u = usageOf(res);
+  const actual = u ? neuronsFor(u.in, u.out) : RESERVE;
+  await budget(env, "adjust", actual - RESERVE);
+
+  const out = parseOutput(textOf(res), items);
+  if (!out.summary) return { status: 502, body: { error: "ai_failed" } };
+  const body = {
+    ...out, label: "AI summary — check the sources below",
+    sources: items.map((i) => ({ school: i.school, book: i.book, label: i.label, url: i.url, entry_id: i.entry, shard: i.shard })),
+    model: MODEL, generated: new Date().toISOString(),
+  };
+  if (cache) await cache.put(key, new Response(JSON.stringify(body), { headers: { "Cache-Control": "public, max-age=86400" } }));
+  return { status: 200, body };
+}

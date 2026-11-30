@@ -1,7 +1,7 @@
 {
   "name": "fiqh-reference-sa",
   "displayName": "Fiqh Reference – South Africa",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Four Sunni Madhhabs. Research Islamic jurisprudence across the Hanafi, Maliki, Shafi‘i and Hanbali schools from four Arabic fiqh encyclopaedias, with original Arabic, verified quotations and printed and digital page references. Research beta; not a substitute for a qualified Mufti.",
   "author": { "name": "Fiqh Reference – South Africa" },
   "license": "MIT",

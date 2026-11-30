@@ -1,7 +1,9 @@
-// Worker entry point. Only the default handler may be exported from this module.
+// Worker entry point. Only the default handler and Durable Object classes may be exported from this module.
 import { createNet } from "./net.js";
 import { handleRpc, rpcError, VERSION, SERVER_INFO } from "./mcp.js";
 import { handleApi } from "./api.js";
+import { handleSummary, AiBudget } from "./summary.js";
+export { AiBudget };
 
 const MAX_BODY = 64 * 1024;
 // Generous: Claude and ChatGPT traffic arrives from a few shared provider IPs, so a tight
@@ -49,6 +51,16 @@ export default {
       if (env.SERVICE_DISABLED === "true") return json({ error: "service_paused", message: "Search is temporarily paused for maintenance." }, 503);
       const { status, body } = await handleApi(url, getNet(env));
       return json(body, status, status === 200 ? { "Cache-Control": "public, max-age=300" } : {});
+    }
+    if (url.pathname === "/api/summary") {
+      if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405, { Allow: "GET" });
+      if (env.AI_SUMMARY_ENABLED !== "true" || env.SERVICE_DISABLED === "true") return json({ error: "unavailable" }, 503);
+      if (rateLimited("sum:" + (request.headers.get("CF-Connecting-IP") || ""), Date.now(), 10)) {
+        return json({ error: "rate_limited" }, 429, { "Retry-After": "60" });
+      }
+      const edge = typeof caches !== "undefined" && caches.default ? caches.default : null;
+      const { status, body } = await handleSummary(url, env, getNet(env), edge);
+      return json(body, status);
     }
     if (url.pathname !== "/mcp") {
       // Unknown website path: serve the site's 404 page when assets are bound.
