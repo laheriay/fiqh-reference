@@ -393,8 +393,12 @@ export async function verify(net, row, rawQuote, now = () => new Date()) {
   if (canon.length !== 1) throw new SourceError("The reader did not identify a unique canonical book page", "identity");
   let actual;
   try { actual = new URL(canon[0]); } catch { throw new SourceError("The reader returned a different book, digital part or page", "identity"); }
+  // v0.3 (owner-approved 30 Nov 2026): ketabonline numbers digital pages through the whole book, so the
+  // reader may move a link to the volume that really holds that page (part=1&page=1050 → part=2&page=1050).
+  // Same book and same running page number are still required; the corrected part is reported.
+  const actualPart = actual.searchParams.getAll("part");
   if (actual.protocol !== link.protocol || actual.host !== link.host || actual.pathname !== link.pathname
-      || JSON.stringify(actual.searchParams.getAll("part")) !== JSON.stringify(part)
+      || actualPart.length !== 1 || !/^[1-9][0-9]*$/.test(actualPart[0])
       || JSON.stringify(actual.searchParams.getAll("page")) !== JSON.stringify(page)) {
     throw new SourceError("The reader returned a different book, digital part or page", "identity");
   }
@@ -424,8 +428,9 @@ export async function verify(net, row, rawQuote, now = () => new Date()) {
     url: row.url,
     printed_volume: printedVolume,
     printed_page: printedPage,
-    digital_part: Number(part[0]),
+    digital_part: Number(actualPart[0]),
     digital_page_index: Number(page[0]),
+    ...(actualPart[0] !== part[0] ? { link_part_corrected: { listed: Number(part[0]), reader: Number(actualPart[0]) } } : {}),
     retrieved_at: now().toISOString(),
     method: "exact match after collapsing layout whitespace; letters, diacritics and punctuation must match",
   };
