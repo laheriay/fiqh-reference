@@ -2,7 +2,7 @@
 import { createNet } from "./net.js";
 import { handleRpc, rpcError, VERSION, SERVER_INFO } from "./mcp.js";
 import { handleApi } from "./api.js";
-import { handleSummary, todayList, questionQueue, AiBudget } from "./summary.js";
+import { handleSummary, handleTranslate, todayList, questionQueue, AiBudget } from "./summary.js";
 import { reviewApi, approvedList, approvedPage, approvedSitemap } from "./review.js";
 export { AiBudget };
 
@@ -77,6 +77,14 @@ export default {
       if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405, { Allow: "GET" });
       if (env.AI_SUMMARY_ENABLED !== "true") return json({ items: [] }, 200, { "Cache-Control": "public, max-age=60" });
       return json(await todayList(env), 200, { "Cache-Control": "public, max-age=60" });
+    }
+    if (url.pathname === "/api/translate") {
+      if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405, { Allow: "GET" });
+      if (env.AI_SUMMARY_ENABLED !== "true" || env.SERVICE_DISABLED === "true") return json({ error: "unavailable" }, 503);
+      if (rateLimited("tr:" + (request.headers.get("CF-Connecting-IP") || ""), Date.now(), 30)) return json({ error: "rate_limited" }, 429, { "Retry-After": "60" });
+      const edge = typeof caches !== "undefined" && caches.default ? caches.default : null;
+      const { status, body } = await handleTranslate(url, env, getNet(env), edge);
+      return json(body, status);
     }
     if (url.pathname === "/api/summary") {
       if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405, { Allow: "GET" });

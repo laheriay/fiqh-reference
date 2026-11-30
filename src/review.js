@@ -31,7 +31,7 @@ export async function reviewApi(request, url, env) {
 }
 
 const publicItem = (i) => ({ slug: i.slug, q: i.q, lang: i.lang, summary: i.summary, schools: i.schools,
-  sources: (i.sources || []).map((s) => ({ school: s.school, book: s.book, label: s.label, url: safeUrl(s.url) })), reviewer: i.reviewer, reviewed_at: i.reviewed_at });
+  sources: (i.sources || []).map((s) => ({ school: s.school, book: s.book, label: s.label, label_en: s.label_en || "", url: safeUrl(s.url) })), reviewer: i.reviewer, reviewed_at: i.reviewed_at });
 
 export async function approvedList(env) {
   const r = await reviewOp(env, "approved", {});
@@ -43,7 +43,7 @@ export async function approvedPage(slug, env) {
   const a = items.find((i) => i.slug === slug);
   if (!a) return null;
   const lines = (a.schools || []).map((s) => `<li><strong>${esc(SN[s.school] || s.school)}:</strong> ${esc(s.text)}</li>`).join("");
-  const src = (a.sources || []).map((s) => `<li><strong>${esc(SN[s.school] || s.school)}</strong> — ${esc(s.book)}<br><span class="ar" lang="ar" dir="rtl">${esc(s.label)}</span>${s.url ? ` · <a href="${esc(s.url)}" target="_blank" rel="noopener">original page</a>` : ""}</li>`).join("");
+  const src = (a.sources || []).map((s) => `<li><strong>${esc(SN[s.school] || s.school)}</strong> — ${esc(s.book)}<br><span class="ar" lang="ar" dir="rtl">${esc(s.label)}</span>${s.label_en ? `<br><em>English translation (AI): ${esc(s.label_en)}</em>` : ""}${s.url ? ` · <a href="${esc(s.url)}" target="_blank" rel="noopener">original page</a>` : ""}</li>`).join("");
   const ld = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [{ "@type": "Question", name: a.q, acceptedAnswer: { "@type": "Answer", text: a.summary } }] }).replace(/</g, "\\u003c");
   const dir = a.lang === "ur" ? ' dir="rtl"' : "";
   return `<!doctype html><html lang="${a.lang === "ur" ? "ur" : "en"}"${dir}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
