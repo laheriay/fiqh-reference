@@ -53,6 +53,12 @@ export default {
       const { status, body } = await handleApi(url, getNet(env));
       return json(body, status, status === 200 ? { "Cache-Control": "public, max-age=300" } : {});
     }
+    if (url.pathname === "/.well-known/openai-apps-challenge") {
+      // OpenAI plugin portal domain verification: the exact token as plain text (set OPENAI_APPS_CHALLENGE).
+      const t = String(env.OPENAI_APPS_CHALLENGE || "").trim();
+      if (!t) return new Response("Not found", { status: 404, headers: { "Content-Type": "text/plain" } });
+      return new Response(t, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
+    }
     if (url.pathname.startsWith("/api/review/")) {
       if (rateLimited("rev:" + (request.headers.get("CF-Connecting-IP") || ""), Date.now(), 120)) return json({ error: "rate_limited" }, 429);
       const { status, body } = await reviewApi(request, url, env);

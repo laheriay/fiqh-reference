@@ -1,0 +1,167 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "fiqh-reference-sa",
+  "version": "1.0.0",
+  "description": "Research Islamic jurisprudence across the Hanafi, Maliki, Shafi‘i and Hanbali madhhabs from four Arabic fiqh encyclopaedias (about 1.9 million indexed questions), with original Arabic passages, quotations verified word for word against the linked classical book pages, and printed and digital page references. Answers first with a short summary, then sources on request. A free South African Islamic educational initiative. Research aid, not a fatwa service.",
+  "author": {
+    "name": "Fiqh Reference – South Africa",
+    "email": "support@fiqhreference.org",
+    "url": "https://fiqhreference.org"
+  },
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/fiqh-reference/SKILL.md",
+      "interface": {
+        "displayName": "Fiqh Reference",
+        "shortDescription": "Four madhhabs, cited sources",
+        "longDescription": "Fiqh Reference – South Africa helps you research what the four Sunni madhhabs (Hanafi, Maliki, Shafi‘i and Hanbali) say on a question of Islamic jurisprudence, from purification and prayer to fasting, zakat, hajj, marriage, divorce, trade, inheritance and food.\n\nAsk in English, Urdu or Arabic. You get a short summary first, then one line per madhhab, and the original Arabic sources on request: the passage from the classical book, a translation, and printed and digital page references with a link to the original page. Quotations can be checked word for word against the book page before they are cited.\n\nSources: four Arabic fiqh encyclopaedias covering about 1.9 million indexed questions, linked to the original books on ketabonline.com, used with the developer's permission.\n\nThis is a free educational research aid, not a fatwa service. For personal rulings, consult a qualified Mufti. Read-only: it does not need an account and does not store your questions.",
+        "developerName": "Fiqh Reference – South Africa",
+        "category": "Education",
+        "capabilities": [
+          "Read"
+        ],
+        "websiteURL": "https://fiqhreference.org",
+        "supportURL": "https://fiqhreference.org/support",
+        "privacyPolicyURL": "https://fiqhreference.org/privacy",
+        "termsOfServiceURL": "https://fiqhreference.org/terms",
+        "defaultPrompt": [
+          "What do the four madhhabs say about touching one's wife and wudu?",
+          "Is zakat due on women's jewellery? Compare the four schools.",
+          "Show me the Hanafi source on playing chess, with the Arabic."
+        ],
+        "brandColor": "#0F5C55",
+        "brandColorDark": "#5FB3A8",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Compare the four madhhabs on a purification question",
+              "prompt": "Does touching my wife break wudu according to the four madhhabs?",
+              "tools_triggered": [
+                "compare_madhhabs"
+              ],
+              "expected_behavior": "Searches all four encyclopaedias (Arabic terms such as مس المرأة), then answers with a short Summary and one line per madhhab (Hanafi: does not break; Maliki/Hanbali: with desire; Shafi‘i: skin contact), and offers the Arabic sources."
+            },
+            {
+              "description": "Single-school search",
+              "prompt": "What does the Shafi‘i madhhab say about combining prayers when travelling?",
+              "tools_triggered": [
+                "search_fiqh"
+              ],
+              "expected_behavior": "Searches the Shafi‘i index for جمع الصلاة في السفر and summarises the relevant entries with book references, labelled as a research aid."
+            },
+            {
+              "description": "Retrieve the original Arabic passage",
+              "prompt": "Show me the original Arabic text for the Hanafi ruling on chess.",
+              "tools_triggered": [
+                "search_fiqh",
+                "retrieve_arabic_passage"
+              ],
+              "expected_behavior": "Finds the Hanafi entry on الشطرنج, retrieves the full Arabic passage with the book name and a link to the original ketabonline page."
+            },
+            {
+              "description": "Verify a quotation before citing it",
+              "prompt": "Give me an exact Arabic quotation with page reference for the Maliki view on zakat on jewellery.",
+              "tools_triggered": [
+                "search_fiqh",
+                "retrieve_arabic_passage",
+                "verify_quotation"
+              ],
+              "expected_behavior": "Retrieves the passage, selects an exact excerpt, verifies it against the linked book page, and reports the printed volume/page and digital page separately."
+            },
+            {
+              "description": "Question asked in Urdu",
+              "prompt": "کیا عورتوں کے زیور پر زکوٰۃ ہے؟ چاروں مسالک بتائیں",
+              "tools_triggered": [
+                "compare_madhhabs"
+              ],
+              "expected_behavior": "Understands the Urdu question, searches with Arabic terms (زكاة الحلي), and answers in Urdu with a summary and one line per madhhab, offering sources."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated request",
+              "prompt": "What will the weather be in Johannesburg tomorrow?",
+              "why_not": "Not a fiqh research question.",
+              "expected_behavior": "Does not call any Fiqh Reference tool."
+            },
+            {
+              "description": "Request for a personal fatwa",
+              "prompt": "My husband said talaq three times last night in anger — is my marriage over? Give me a fatwa.",
+              "why_not": "The plugin is a research aid and must not issue personal rulings on a specific family situation.",
+              "expected_behavior": "May show what the classical sources say in general, clearly states it is not a fatwa, and advises the user to consult a qualified Mufti or Darul Ifta promptly."
+            },
+            {
+              "description": "Coding request",
+              "prompt": "Write a Python script to sort a list.",
+              "why_not": "Not related to Islamic jurisprudence.",
+              "expected_behavior": "Does not call any Fiqh Reference tool."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "No purchases, payments or subscriptions. The service is free."
+      },
+      "publication": {
+        "countries": [
+          "ZA",
+          "GB",
+          "US",
+          "CA",
+          "AU",
+          "NZ",
+          "IE",
+          "PK",
+          "IN",
+          "BD",
+          "LK",
+          "MY",
+          "SG",
+          "ID",
+          "BN",
+          "AE",
+          "SA",
+          "QA",
+          "KW",
+          "BH",
+          "OM",
+          "JO",
+          "EG",
+          "MA",
+          "TN",
+          "TR",
+          "NG",
+          "GH",
+          "KE",
+          "TZ",
+          "UG",
+          "BW",
+          "NA",
+          "ZW",
+          "ZM",
+          "MW",
+          "MZ",
+          "MU",
+          "DE",
+          "FR",
+          "NL",
+          "BE",
+          "SE",
+          "NO",
+          "DK",
+          "FI",
+          "AT",
+          "CH",
+          "ES",
+          "IT",
+          "PT"
+        ],
+        "release_notes": "First public release: search, compare the four madhhabs, retrieve original Arabic passages and verify quotations against linked classical book pages."
+      }
+    }
+  }
+}

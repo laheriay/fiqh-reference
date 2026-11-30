@@ -32,6 +32,8 @@ new_sqlite_classes = ["AiBudget"]
 [vars]
 # AI summaries on the website: set to "false" to switch them off.
 AI_SUMMARY_ENABLED = "true"
+# OpenAI plugin portal domain-verification token (public; shown at /.well-known/openai-apps-challenge)
+OPENAI_APPS_CHALLENGE = ""
 # Emergency shutdown: set to "true" and redeploy (or edit under Settings > Variables) to pause all tools.
 SERVICE_DISABLED = "false"
 
