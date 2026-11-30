@@ -55,7 +55,7 @@ test("summary: usage is recorded in neurons; bad input rejected", async () => {
   await handleSummary(url("touching wife wudu", E), { AI: fakeAI(OUT), AI_BUDGET: ns }, net());
   const used = store.get("used:" + new Date().toISOString().slice(0, 10));
   assert.ok(Math.abs(used - neuronsFor(3000, 200)) < 0.001, String(used));
-  assert.ok(neuronsFor(6000, 300) < 50, "a typical summary stays far below the 10,000 daily allowance");
+  assert.ok(neuronsFor(6000, 300) < 100, "a typical summary stays far below the 10,000 daily allowance");
   const bad = await handleSummary(url("x", "evil:1:b1_r1"), { AI: fakeAI(OUT), AI_BUDGET: ns }, net());
   assert.equal(bad.status, 400);
 });

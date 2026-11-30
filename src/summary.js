@@ -4,9 +4,9 @@
 // from the passages the visitor's search found, are cached, and are labelled as AI output.
 import { SCHOOLS, SCHOOL_NAMES, passage, normalize, parseQuery } from "./engine.js";
 
-export const MODEL = "@cf/qwen/qwen3-30b-a3b-fp8";
+export const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 // Workers AI price list (Nov 2026): neurons per million tokens for this model.
-const NEURONS_IN = 4625, NEURONS_OUT = 30475;
+const NEURONS_IN = 9091, NEURONS_OUT = 27273;
 export const DAILY_NEURON_LIMIT = 9000;   // free allowance is 10,000/day; stop well before it
 const RESERVE = 150;                      // reserved per call before usage is known
 const MAX_PASSAGE = 1800;                 // characters of each passage sent to the model
@@ -99,7 +99,7 @@ export function buildPrompt(question, lang, items) {
     ...items.map((i) => `${SCHOOL_NAMES[i.school]}: <one short line>`),
   ].join("\n");
   const user = `Question: ${question}\n\n` + items.map((i) =>
-    `[${SCHOOL_NAMES[i.school]}] Book: ${i.book}. Index question: ${i.label}\n${i.text}`).join("\n\n") + "\n\n/no_think";
+    `[${SCHOOL_NAMES[i.school]}] Book: ${i.book}. Index question: ${i.label}\n${i.text}`).join("\n\n");
   return { system, user };
 }
 
