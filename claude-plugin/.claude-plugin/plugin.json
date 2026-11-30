@@ -19,5 +19,7 @@
     "research"
   ],
   "homepage": "https://fiqhreference.org/claude",
-  "repository": "https://github.com/laheriay/fiqh-reference"
+  "repository": "https://github.com/laheriay/fiqh-reference",
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://fiqhreference.org/privacy"
 }
