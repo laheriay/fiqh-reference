@@ -1,0 +1,44 @@
+# Manual search-quality evaluation. Runs only when started by hand (Actions tab → Search evaluation → Run workflow).
+# Reads the public encyclopaedia indexes, compares engine versions, and saves the report to the
+# "eval-results" branch. It never deploys anything and changes nothing on main.
+name: Search evaluation
+on:
+  workflow_dispatch:
+    inputs:
+      baseline:
+        description: "Baseline commit to compare against"
+        default: "a6e50a8"
+      sample:
+        description: "Evaluate every Nth query (0 = all)"
+        default: "0"
+      full_sample:
+        description: "Queries searched across ALL index sections"
+        default: "200"
+permissions:
+  contents: write
+concurrency: search-eval
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Baseline engine
+        run: git worktree add /tmp/old ${{ inputs.baseline }}
+      - name: Offline understanding
+        run: node scripts/eval_understanding.mjs --out docs/search_eval_understanding.md
+      - name: Retrieval (real indexes)
+        run: >
+          node --max-old-space-size=6000 scripts/eval_retrieval.mjs
+          --engine new=./src/engine.js --engine old=/tmp/old/src/engine.js
+          --sample ${{ inputs.sample }} --full-sample ${{ inputs.full_sample }}
+          --out docs/search_eval_retrieval.md --json /tmp/retrieval.json
+      - name: Save report to eval-results branch
+        run: |
+          mkdir -p /tmp/out && cp docs/search_eval_*.md /tmp/out/ && gzip -c /tmp/retrieval.json > /tmp/out/retrieval.json.gz
+          git config user.name "search-eval" && git config user.email "actions@users.noreply.github.com"
+          git checkout --orphan eval-results && git rm -rqf . && cp /tmp/out/* . && git add -A
+          git commit -qm "Search evaluation ${{ github.sha }} vs ${{ inputs.baseline }}" && git push -f origin eval-results
