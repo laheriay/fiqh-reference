@@ -53,7 +53,8 @@ textarea{min-height:110px}button{margin-top:18px;font:inherit;font-weight:600;pa
 .hs-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .hs-chips a{color:#f3ecd9;border:1px solid #c9a45c88;border-radius:999px;padding:4px 12px;text-decoration:none;font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;font-size:16px}
 @media (max-width:560px){.hs-row{grid-template-columns:1fr 1fr}.hs-row input{grid-column:1/-1}}
-.interp{margin:6px 0 0;font-size:15px;color:var(--ink)}.chip:not([lang]){font-family:inherit;font-size:15px}.ar-term{display:inline-block;unicode-bidi:isolate;font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;font-size:18px;color:var(--teal)}.hs-chips a.en{font-family:inherit;font-size:14px}
+.interp{margin:6px 0 0;font-size:15px;color:var(--ink)}.chip:not([lang]){font-family:inherit;font-size:15px}.ar-term.ctx{opacity:.55}
+.ar-term{display:inline-block;unicode-bidi:isolate;font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;font-size:18px;color:var(--teal)}.hs-chips a.en{font-family:inherit;font-size:14px}
 @font-face{font-family:"Noto Nastaliq Urdu FR";src:url("/fonts/noto-nastaliq-urdu-arabic-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Noto Nastaliq Urdu FR";src:url("/fonts/noto-nastaliq-urdu-arabic-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
 html[lang=ur] body{font-family:"Noto Nastaliq Urdu FR","Noto Nastaliq Urdu","Jameel Noori Nastaleeq",-apple-system,"Segoe UI",sans-serif;line-height:2.15;font-size:17px}

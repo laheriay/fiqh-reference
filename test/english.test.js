@@ -66,3 +66,33 @@ test("v0.2.5 vocabulary: chess / games / music / pictures match live labels", ()
   assert.ok(hit("chess gambling", "ما حكم القمار بالشطرنج وإضاعة الصلاة في الفقه الحنفي؟"));
   assert.ok(hit("chess", "ما حكم لعب النرد والشطرنج عند الحنفية؟"));
 });
+
+test("v0.3 understanding: context words rank only; typos; fixed misreadings", async () => {
+  const { parseQuery } = await import("../src/engine.js");
+  const hit = (q, label) => {
+    const p = parseQuery(q), w = labelWords(label);
+    return p.core.every((alts) => alts.some((t) => wordMatches(t, w)));
+  };
+  // "permissible" and "play" only rank; the label need not contain حلال or لعب
+  assert.ok(hit("Is it permissible to play chess?", "ما حكم الشطرنج عند الحنابلة؟"));
+  // woman / wudu / break are context; touching is required
+  assert.ok(hit("Does touching my wife break my wudu?", "هل ينتقض الوضوء باللمس أو التقبيل في المذهب المالكي؟"));
+  assert.ok(!hit("Does touching my wife break my wudu?", "هل ينتقض الوضوء بالنوم؟"));
+  // queries made only of context words still require them all
+  assert.equal(parseQuery("what breaks the fast").core.length, 2);
+  // spelling slips
+  const t = englishToArabic("touchig wife wuzu");
+  assert.deepEqual(t.corrected, [{ typed: "touchig", read_as: "touching" }]);
+  assert.deepEqual(englishToArabic("zakt on gold").corrected, [{ typed: "zakt", read_as: "zakat" }]);
+  // fixed misreadings from the evaluation set
+  assert.ok(englishToArabic("salam contract").groups[0].includes("سلم"));
+  assert.ok(englishToArabic("wiping over socks").groups.some((g) => g.includes("مسح")));
+  assert.ok(englishToArabic("is vitr wajib").groups.some((g) => g.includes("وتر")));
+  assert.ok(!englishToArabic("used watr wudu").groups.some((g) => g.includes("وتر")));
+  assert.deepEqual(englishToArabic("difference between hanafi and shafi on zakat al-fitr").unrecognised, []);
+  // Urdu: "سونے سے" is sleeping, not gold
+  const u = parseQuery("سونے سے وضو");
+  assert.ok(u.groups.some((g) => g.includes("نوم")) && !u.groups.some((g) => g.includes("ذهب")));
+  // Urdu "شرط" is a condition, not a bet
+  assert.ok(!parseQuery("جمعہ کی شرائط").groups.some((g) => g.includes("قمار")));
+});

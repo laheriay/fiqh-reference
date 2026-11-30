@@ -50,10 +50,15 @@
     });
     if (!first) return;
     ip.appendChild(el("span", null, T.translatedTo + " "));
+    var ctx = (first.ranking_only_terms || []).map(function (g) { return g.join("|"); });
     (first.searched_for_arabic || []).forEach(function (g, i) {
       if (i) ip.appendChild(el("span", null, " + "));
-      ip.appendChild(el("span", { "class": "ar-term", lang: "ar", dir: "rtl" }, g.slice(0, 3).join(" / ")));
+      var isCtx = ctx.indexOf(g.join("|")) >= 0;
+      ip.appendChild(el("span", { "class": isCtx ? "ar-term ctx" : "ar-term", lang: "ar", dir: "rtl", title: isCtx ? (T.ctxTitle || "") : "" }, g.slice(0, 3).join(" / ")));
     });
+    if (ctx.length && T.ctxNote) ip.appendChild(el("div", { "class": "cov" }, T.ctxNote));
+    var fx = first.english_spelling_corrected || [];
+    if (fx.length && T.corrected) ip.appendChild(el("div", { "class": "cov" }, fmt(T.corrected, { words: fx.map(function (f) { return f.typed + " → " + f.read_as; }).join(", ") })));
     var nr = first.terms_not_recognised || first.english_terms_not_recognised || [];
     if (nr.length) ip.appendChild(el("div", { "class": "cov" }, fmt(T.notRecognised, { words: nr.join("، ") })));
     if (first.words_ignored_to_find_matches && first.words_ignored_to_find_matches.length)
