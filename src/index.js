@@ -57,13 +57,6 @@ export default {
       if (env.AI_SUMMARY_ENABLED !== "true") return json({ items: [] }, 200, { "Cache-Control": "public, max-age=60" });
       return json(await todayList(env), 200, { "Cache-Control": "public, max-age=60" });
     }
-    if (url.pathname === "/diag/ai") {
-      // Temporary owner diagnostic: one fixed test summary, shows what the model returned.
-      if (rateLimited("diag", Date.now(), 3)) return json({ error: "rate_limited" }, 429);
-      const t = new URL("https://fiqhreference.org/api/summary?q=touching+wife+wudu&lang=en&e=hanafi:3:b1259_r251,shafii:1:b2766_r313");
-      const { status, body } = await handleSummary(t, env, getNet(env), null, true);
-      return json({ status, enabled: env.AI_SUMMARY_ENABLED, has_ai: Boolean(env.AI), has_budget: Boolean(env.AI_BUDGET), body });
-    }
     if (url.pathname === "/api/summary") {
       if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405, { Allow: "GET" });
       if (env.AI_SUMMARY_ENABLED !== "true" || env.SERVICE_DISABLED === "true") return json({ error: "unavailable" }, 503);
