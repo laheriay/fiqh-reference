@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://fiqhreference.org/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://fiqhreference.org/search</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://fiqhreference.org/answers</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://fiqhreference.org/about</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://fiqhreference.org/methodology</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://fiqhreference.org/sources</loc><lastmod>2026-11-29</lastmod></url>
@@ -14,6 +15,7 @@
   <url><loc>https://fiqhreference.org/releases</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://fiqhreference.org/ur/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://fiqhreference.org/ur/search</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://fiqhreference.org/ur/answers</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://fiqhreference.org/ur/about</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://fiqhreference.org/ur/methodology</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://fiqhreference.org/ur/sources</loc><lastmod>2026-11-29</lastmod></url>
