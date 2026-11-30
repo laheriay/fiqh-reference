@@ -1,0 +1,395 @@
+[
+ {
+  "slug": "does-touching-my-wife-break-wudu",
+  "topic": "taharah",
+  "question": "Does touching my wife break wudu?",
+  "keys": [
+   [
+    "touch",
+    "wud"
+   ],
+   [
+    "touch",
+    "wife",
+    "ablu"
+   ],
+   [
+    "مس",
+    "وضوء"
+   ],
+   [
+    "لمس",
+    "وضوء"
+   ]
+  ],
+  "summary": "The four madhhabs differ. The Hanafi school holds that a man and woman touching does not break wudu. The Maliki and Hanbali schools hold that it breaks wudu when it is for pleasure or with desire. The Shafi‘i school holds that skin-to-skin contact with no barrier breaks the wudu of the one who touches.",
+  "schools": {
+   "hanafi": {
+    "line": "Touching between a man and a woman does not break wudu.",
+    "verified": true,
+    "sources": [
+     {
+      "quote": "مَسُّ الرَّجُلِ الْمَرْأَةَ وَالْمَرْأَةِ الرَّجُلَ لَا يَنْقُضُ الْوُضُوءَ.",
+      "translation": "“A man touching a woman, or a woman touching a man, does not break wudu.”",
+      "book": "Al-Fatawa al-Hindiyyah",
+      "printed_volume": "1",
+      "printed_page": "13",
+      "digital_part": 1,
+      "digital_page_index": 11,
+      "url": "https://ketabonline.com/ar/books/2722/read?part=1&page=11",
+      "verified_on": "30 Nov 2026",
+      "context": "The passage attributes this to al-Muhit."
+     }
+    ]
+   },
+   "maliki": {
+    "line": "It breaks wudu only when the touch is for pleasure.",
+    "verified": true,
+    "sources": [
+     {
+      "quote": "قال: لا ينقض ذلك وضوءها، والرجل مثل ذلك لامرأته، وإنما ينقض الوضوء ما كان من ذلك للذة.",
+      "translation": "“He [Malik] said: that does not break her wudu, and the man is the same with his wife; wudu is broken only by what is done for pleasure.”",
+      "book": "Al-Bayan wa-al-Tahsil",
+      "printed_volume": "1",
+      "printed_page": "74",
+      "digital_part": 1,
+      "digital_page_index": 49,
+      "url": "https://ketabonline.com/ar/books/2778/read?part=1&page=49",
+      "verified_on": "30 Nov 2026",
+      "context": "The question concerns a wife massaging her sick husband. Ibn Rushd adds that if pleasure was intended but not felt, there are two views."
+     }
+    ]
+   },
+   "shafii": {
+    "line": "Skin-to-skin contact with no barrier, by any part of the body, breaks the wudu of the one who touches.",
+    "verified": true,
+    "sources": [
+     {
+      "quote": "بأي عضو كان من أبدانهما لا حائل بينهما، انتقض وضوء اللامس منهما،",
+      "translation": "“…by whatever part of their bodies, with no barrier between them, the wudu of the one of them who touches is broken.”",
+      "book": "Al-Bayan fi Madhhab al-Imam al-Shafi'i",
+      "printed_volume": "1",
+      "printed_page": "179",
+      "digital_part": 1,
+      "digital_page_index": 173,
+      "url": "https://ketabonline.com/ar/books/2766/read?part=1&page=173",
+      "verified_on": "30 Nov 2026",
+      "context": "The passage concerns a woman who is not a mahram («يحل له الاستمتاع بها بحال»)."
+     }
+    ]
+   },
+   "hanbali": {
+    "line": "Touching a woman with desire breaks wudu.",
+    "verified": true,
+    "sources": [
+     {
+      "quote": "الخامس: لمسه أنثى لشهوة",
+      "translation": "“The fifth [nullifier of wudu]: his touching a female with desire.”",
+      "book": "Al-Furu' wa Tashih al-Furu'",
+      "printed_volume": "1",
+      "printed_page": "230",
+      "digital_part": 1,
+      "digital_page_index": 231,
+      "url": "https://ketabonline.com/ar/books/1133/read?part=1&page=231",
+      "verified_on": "30 Nov 2026",
+      "context": "The passage says this is Imam Ahmad's stated position, and reports other narrations from him."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "slug": "is-zakat-due-on-women-s-jewellery",
+  "topic": "zakat",
+  "question": "Is zakat due on women's jewellery?",
+  "keys": [
+   [
+    "zakat",
+    "jewel"
+   ],
+   [
+    "zakah",
+    "jewel"
+   ],
+   [
+    "زكاة",
+    "حلي"
+   ]
+  ],
+  "summary": "The schools differ. The Hanafi school holds that zakat is due on women's gold and silver jewellery. The Maliki and Hanbali schools hold that no zakat is due on jewellery a woman wears (the Hanbali text adds: or lends). The Shafi‘i source reports two opinions from al-Shafi‘i, one of them that no zakat is due.",
+  "schools": {
+   "hanafi": {
+    "line": "Zakat is due on women's gold and silver jewellery; gems and pearls are not included.",
+    "verified": true,
+    "sources": [
+     {
+      "quote": "وَدَلِيلُ وُجُوبِ الزَّكَاةِ فِي الْحُلِيِّ أَحَادِيثُ فِي السُّنَنِ مِنْهَا «قَوْلُهُ - عَلَيْهِ الصَّلَاةُ وَالسَّلَامُ - لِعَائِشَةَ لَمَّا تَزَيَّنَتْ لَهُ بِالْفَتَخَاتِ أَتُؤَدِّينَ زَكَاتَهُنَّ قَالَتْ لَا قَالَ هُوَ حَسْبُك مِنْ النَّارِ» وَالْفَتَخَاتُ جَمْعُ فَتْخَةٍ،",
+      "translation": "“The evidence that zakat is obligatory on jewellery is hadiths in the Sunan, among them his saying to Aishah, when she adorned herself with rings: ‘Do you pay their zakat?’ She said no. He said: ‘That is enough for you of the Fire.’ (Fatakhat is the plural of fatkhah…)”",
+      "book": "Al-Bahr al-Ra'iq with Minhat al-Khaliq",
+      "printed_volume": "2",
+      "printed_page": "243",
+      "digital_part": 2,
+      "digital_page_index": 646,
+      "url": "https://ketabonline.com/ar/books/1259/read?part=1&page=646",
+      "verified_on": "30 Nov 2026"
+     },
+     {
+      "quote": "وَالْمُرَادُ بِالْحُلِيِّ هُنَا مَا تَتَحَلَّى بِهِ الْمَرْأَةُ مِنْ ذَهَبٍ أَوْ فِضَّةٍ،",
+      "translation": "“What is meant by jewellery here is what a woman adorns herself with of gold or silver,”",
+      "book": "Al-Bahr al-Ra'iq with Minhat al-Khaliq",
+      "printed_volume": "2",
+      "printed_page": "243",
+      "digital_part": 2,
+      "digital_page_index": 646,
+      "url": "https://ketabonline.com/ar/books/1259/read?part=1&page=646",
+      "verified_on": "30 Nov 2026",
+      "context": "The same passage continues that gems and pearls are not included here."
+     }
+    ]
+   },
+   "maliki": {
+    "line": "No zakat is due on jewellery that women wear; Malik and his followers did not differ on this.",
+    "verified": true,
+    "sources": [
+     {
+      "quote": "وَلَمْ يَخْتَلِفْ قَوْلُ مَالِكٍ وَأَصْحَابِهِ فِي أَنَّهُ لَا زَكَاةَ فِي الْحَلْيِ لِلنِّسَاءِ يَلْبَسْنَهُ",
+      "translation": "“The view of Malik and his followers did not differ that there is no zakat on jewellery that women wear.”",
+      "book": "Al-Istidhkar",
+      "printed_volume": "3",
+      "printed_page": "151",
+      "digital_part": 3,
+      "digital_page_index": 1209,
+      "url": "https://ketabonline.com/ar/books/2225/read?part=1&page=1209",
+      "verified_on": "30 Nov 2026"
+     }
+    ]
+   },
+   "shafii": {
+    "line": "Two opinions are reported from al-Shafi‘i; on one of them no zakat is due, and a group of Companions are reported to have held that view.",
+    "verified": true,
+    "sources": [
+     {
+      "quote": "وقد روى عن جماعة من الصحابة القول بنفي الزكاة على الحلي منهم:",
+      "translation": "“The view that there is no zakat on jewellery has been reported from a group of the Companions, among them:”",
+      "book": "Al-Istilam fi al-Khilaf bayna al-Imam al-Shafi'i wa-Abi Hanifah",
+      "printed_volume": "2",
+      "printed_page": "101",
+      "digital_part": 2,
+      "digital_page_index": 451,
+      "url": "https://ketabonline.com/ar/books/2391/read?part=1&page=451",
+      "verified_on": "30 Nov 2026",
+      "context": "The passage opens: no zakat on women's jewellery on one of al-Shafi‘i's two opinions; on the other it is due, which is the view of Abu Hanifah."
+     }
+    ]
+   },
+   "hanbali": {
+    "line": "No zakat is due on a woman's jewellery that she wears or lends; this is the apparent position of the school.",
+    "verified": true,
+    "sources": [
+     {
+      "quote": "(وَلَيْسَ فِي حُلِيِّ الْمَرْأَةِ زَكَاةٌ إذَا كَانَ مِمَّا تَلْبَسُهُ أَوْ تُعِيرُهُ) هَذَا ظَاهِرُ الْمَذْهَبِ.",
+      "translation": "“(There is no zakat on a woman's jewellery if it is something she wears or lends) — this is the apparent position of the school.”",
+      "book": "Al-Mughni",
+      "printed_volume": "3",
+      "printed_page": "41",
+      "digital_part": 3,
+      "digital_page_index": 999,
+      "url": "https://ketabonline.com/ar/books/6024/read?part=1&page=999",
+      "verified_on": "30 Nov 2026",
+      "context": "The passage also reports another narration from Ahmad that zakat is due."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "slug": "can-men-wear-gold",
+  "topic": "dress",
+  "question": "Can men wear gold?",
+  "keys": [
+   [
+    "men",
+    "gold"
+   ],
+   [
+    "gold",
+    "ring",
+    "man"
+   ],
+   [
+    "ذهب",
+    "رجال"
+   ],
+   [
+    "خاتم",
+    "ذهب"
+   ]
+  ],
+  "summary": "All four schools forbid gold for men. The Hanafi texts say a gold ring is forbidden on the correct view; the Maliki text says no leading jurist permitted gold rings for men; the Shafi‘i text forbids gold to men in small or large amounts; the Hanbali text reports that the Prophet ﷺ forbade men gold rings.",
+  "schools": {
+   "hanafi": {
+    "line": "Wearing a gold ring is forbidden on the correct view; men may not wear gold or silver ornaments except a ring, a belt and sword decoration of silver.",
+    "verified": true,
+    "sources": [
+     {
+      "quote": "وَالتَّخَتُّمُ بِالذَّهَبِ حَرَامٌ فِي الصَّحِيحِ، كَذَا فِي الْوَجِيزِ لِلْكَرْدَرِيِّ.",
+      "translation": "“Wearing a gold ring is forbidden on the correct view; so it is in al-Wajiz of al-Kardari.”",
+      "book": "Al-Fatawa al-Hindiyyah",
+      "printed_volume": "5",
+      "printed_page": "335",
+      "digital_part": 5,
+      "digital_page_index": 2569,
+      "url": "https://ketabonline.com/ar/books/2722/read?part=1&page=2569",
+      "verified_on": "30 Nov 2026"
+     },
+     {
+      "quote": "قَالَ - رَحِمَهُ اللَّهُ - (وَلَا يَتَحَلَّى الرَّجُلُ بِالذَّهَبِ وَالْفِضَّةِ إلَّا بِالْخَاتَمِ وَالْمِنْطَقَةِ، وَحِلْيَةُ السَّيْفِ مِنْ الْفِضَّةِ) لِمَا",
+      "translation": "“He said: (A man does not adorn himself with gold or silver except with the ring, the belt, and sword decoration of silver), because of what…”",
+      "book": "Al-Bahr al-Ra'iq with Minhat al-Khaliq",
+      "printed_volume": "8",
+      "printed_page": "216",
+      "digital_part": 8,
+      "digital_page_index": 2747,
+      "url": "https://ketabonline.com/ar/books/1259/read?part=1&page=2747",
+      "verified_on": "30 Nov 2026"
+     }
+    ]
+   },
+   "maliki": {
+    "line": "No leading jurist permitted gold rings for men.",
+    "verified": true,
+    "sources": [
+     {
+      "quote": "وَأَمَّا التَّخَتُّمُ بِالذَّهَبِ فَلَا أَعْلَمُ أَحَدًا مِنْ أَئِمَّةِ الْفَتْوَى أَجَازَ ذَلِكَ لِلرِّجَالِ وَكُلُّهُمْ يَكْرَهُونَهُ لِذُكُورِ الصِّبْيَانَ لِأَنَّ الْآبَاءَ مُتَعَبِّدُونَ فِيهِمْ",
+      "translation": "“As for wearing gold rings, I know of none of the leading jurists who permitted it for men, and all of them disliked it for young boys, because fathers are responsible for them.”",
+      "book": "Al-Istidhkar",
+      "printed_volume": "8",
+      "printed_page": "303",
+      "digital_part": 8,
+      "digital_page_index": 3838,
+      "url": "https://ketabonline.com/ar/books/2225/read?part=1&page=3838",
+      "verified_on": "30 Nov 2026"
+     }
+    ]
+   },
+   "shafii": {
+    "line": "Gold is forbidden to men, a little or a lot, pure or mixed.",
+    "verified": true,
+    "sources": [
+     {
+      "quote": "فَأَمَّا الذَّهَبُ فَمُحَرَّمٌ عَلَى الرِّجَالِ قَلِيلُهُ وَكَثِيرُهُ خَالِصًا مُنْفَرِدًا أَوْ مَشُوبًا مُخْتَلِطًا بِخِلَافِ الْحَرِيرِ الَّذِيِ يَجُوزُ اسْتِعْمَالُ يَسِيرِهِ إِذَا كَانَ مُسْتَهْلَكًا.",
+      "translation": "“As for gold, it is forbidden to men, little or much, pure or mixed — unlike silk, a small amount of which may be used when it is absorbed into the fabric.”",
+      "book": "Al-Hawi al-Kabir",
+      "printed_volume": "2",
+      "printed_page": "479",
+      "digital_part": 2,
+      "digital_page_index": 917,
+      "url": "https://ketabonline.com/ar/books/5118/read?part=1&page=917",
+      "verified_on": "30 Nov 2026"
+     }
+    ]
+   },
+   "hanbali": {
+    "line": "The Prophet ﷺ forbade men silk clothing and gold rings; silver ornament on a man's ring is permitted.",
+    "verified": true,
+    "sources": [
+     {
+      "quote": "ونهى رسول الله صلى الله عليه وسلم الرجال عن لباس الحرير وتختم الذهب وعن التختم بالحديد.",
+      "translation": "“The Messenger of Allah ﷺ forbade men from wearing silk, from wearing gold rings, and from wearing iron rings.”",
+      "book": "Al-Irshad ila Sabil al-Rashad",
+      "printed_volume": "1",
+      "printed_page": "534",
+      "digital_part": 1,
+      "digital_page_index": 534,
+      "url": "https://ketabonline.com/ar/books/1757/read?part=1&page=534",
+      "verified_on": "30 Nov 2026",
+      "context": "The passage continues: there is no harm in silver ornament on a man's ring."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "slug": "is-witr-wajib",
+  "topic": "salah",
+  "question": "Is witr wajib?",
+  "keys": [
+   [
+    "witr",
+    "wajib"
+   ],
+   [
+    "witr",
+    "obligat"
+   ],
+   [
+    "vitr"
+   ],
+   [
+    "وتر",
+    "واجب"
+   ]
+  ],
+  "summary": "The Maliki, Shafi‘i and Hanbali sources hold that witr is not obligatory: the Maliki text calls it an emphasised sunnah, the Shafi‘i text cites ‘Ali that it is not binding like the prescribed prayers but a sunnah, and the Hanbali text says it is not wajib, noting a minority view that it is. The Hanafi position is not yet verified from a quotation that states the ruling.",
+  "schools": {
+   "hanafi": {
+    "line": "Not yet verified — the Hanafi source found explains the evidence for witr, but the quoted words do not state the ruling.",
+    "verified": false,
+    "sources": []
+   },
+   "maliki": {
+    "line": "Witr is an emphasised sunnah and not obligatory.",
+    "verified": true,
+    "sources": [
+     {
+      "quote": "الوتر سنة مؤكدة وليس بواجب.",
+      "translation": "“Witr is an emphasised sunnah and not obligatory.”",
+      "book": "Al-Ishraf 'ala Nukat Masa'il al-Khilaf",
+      "printed_volume": "1",
+      "printed_page": "288",
+      "digital_part": 1,
+      "digital_page_index": 184,
+      "url": "https://ketabonline.com/ar/books/1882/read?part=1&page=184",
+      "verified_on": "30 Nov 2026",
+      "context": "The passage adds: contrary to Abu Hanifah."
+     }
+    ]
+   },
+   "shafii": {
+    "line": "Not binding like the prescribed prayers; the Prophet ﷺ made it a sunnah (report from ‘Ali).",
+    "verified": true,
+    "sources": [
+     {
+      "quote": "وَعَنْ عَلِيٍّ رضى الله عنه قال ليس الوتر بحتم كهيئة المكتوبة ولكنه سَنَّهَا رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ رَوَاهُ التِّرْمِذِيُّ وَالنَّسَائِيُّ وَآخَرُونَ قَالَ التِّرْمِذِيُّ حَدِيثٌ حَسَنٌ",
+      "translation": "“From ‘Ali: ‘Witr is not binding like the prescribed prayer, but the Messenger of Allah ﷺ made it a sunnah.’ Reported by al-Tirmidhi, al-Nasa'i and others; al-Tirmidhi said it is a hasan hadith.”",
+      "book": "Al-Majmu' Sharh al-Muhadhdhab",
+      "printed_volume": "4",
+      "printed_page": "20",
+      "digital_part": 4,
+      "digital_page_index": 1686,
+      "url": "https://ketabonline.com/ar/books/2831/read?part=1&page=1686",
+      "verified_on": "30 Nov 2026"
+     }
+    ]
+   },
+   "hanbali": {
+    "line": "Witr is not wajib; Abu Bakr (a scholar of the school) held that it is.",
+    "verified": true,
+    "sources": [
+     {
+      "quote": "الْوِتْرُ غَيْرُ وَاجِبٍ وَبِهَذَا قَالَ مَالِكٌ، وَالشَّافِعِيُّ، وَقَالَ أَبُو بَكْرٍ:",
+      "translation": "“Witr is not obligatory; Malik and al-Shafi‘i held this. Abu Bakr said:”",
+      "book": "Al-Mughni",
+      "printed_volume": "2",
+      "printed_page": "117",
+      "digital_part": 2,
+      "digital_page_index": 564,
+      "url": "https://ketabonline.com/ar/books/6024/read?part=1&page=564",
+      "verified_on": "30 Nov 2026",
+      "context": "The passage continues that Abu Bakr held it obligatory, as did Abu Hanifah."
+     }
+    ]
+   }
+  }
+ }
+]
