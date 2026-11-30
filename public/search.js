@@ -17,6 +17,51 @@
     if (text != null) e.textContent = text;
     return e;
   }
+  // Approved answer library (/answers/index.json). Empty until the owner approves answers.
+  // Each item: { slug, title, keys: [["touch","wud"], ["مس","وضوء"]], summary, lines: [{ school, text, verified }] }
+  var LIB = null, abox = document.createElement("div");
+  abox.className = "answer-box"; abox.hidden = true;
+  if (ip && ip.parentNode) ip.parentNode.insertBefore(abox, ip);
+  function libLoad() {
+    if (LIB) return Promise.resolve(LIB);
+    return fetch("/answers/index.json").then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (d) { LIB = Array.isArray(d) ? d : []; return LIB; }).catch(function () { LIB = []; return LIB; });
+  }
+  function norm(x) { return String(x).toLowerCase().replace(/[\u064B-\u0652\u0670]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه"); }
+  function findAnswer(query) {
+    var nq = norm(query);
+    for (var i = 0; i < LIB.length; i++) {
+      var a = LIB[i];
+      if (!a || !/^[a-z0-9-]+$/.test(a.slug || "") || !Array.isArray(a.keys)) continue;
+      for (var j = 0; j < a.keys.length; j++) {
+        var ks = a.keys[j];
+        if (Array.isArray(ks) && ks.length && ks.every(function (k) { return nq.indexOf(norm(k)) >= 0; })) return a;
+      }
+    }
+    return null;
+  }
+  function showAnswer(query) {
+    abox.textContent = ""; abox.hidden = true;
+    libLoad().then(function () {
+      var a = findAnswer(query);
+      if (!a) return;
+      abox.appendChild(el("h2", null, a.title || ""));
+      abox.appendChild(el("p", { "class": "ab-label" }, T.summary || "Summary"));
+      abox.appendChild(el("p", null, a.summary || ""));
+      var ul = el("ul");
+      (a.lines || []).forEach(function (l) {
+        var li = el("li"); li.appendChild(el("strong", null, (NAMES[l.school] || l.school) + ": "));
+        li.appendChild(document.createTextNode(l.text + (l.verified ? "" : " (" + (T.notVerified || "not yet verified") + ")")));
+        ul.appendChild(li);
+      });
+      abox.appendChild(ul);
+      var link = el("a", { href: "/answers/" + a.slug }, T.fullAnswer || "Full answer with sources");
+      abox.appendChild(link);
+      abox.appendChild(el("p", { "class": "small" }, T.aiNote || "Summarised by AI from verified quotations. Not a fatwa."));
+      abox.hidden = false;
+    });
+  }
+
   function fmt(s, v) { return String(s).replace(/\{(\w+)\}/g, function (_, k) { return v[k] != null ? v[k] : ""; }); }
   function safeUrl(u) { return typeof u === "string" && u.indexOf("https://ketabonline.com/") === 0 ? u : null; }
 
@@ -109,6 +154,7 @@
   function run(fresh) {
     if (fresh) { state.q = q.value.trim(); state.m = m.value; state.start = 1; }
     if (!state.q) { st.textContent = T.typeFirst; return; }
+    if (fresh) showAnswer(state.q);
     st.textContent = T.searching; st.className = "status"; more.disabled = true;
     var url = "/api/search?q=" + encodeURIComponent(state.q) + "&madhhab=" + state.m + "&start=" + state.start + "&count=" + state.count;
     fetch(url).then(function (r) { return r.json(); }).then(function (d) {
